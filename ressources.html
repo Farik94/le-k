@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ressources — Le K</title>
+  <meta name="description" content="Guides, webinaires, templates et conseils pratiques pour votre stratégie digitale en Afrique.">
+  <link rel="stylesheet" href="css/main.css">
+  <script>(function(){var t=localStorage.getItem("lek_theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <style>
+    .res-hero { background:var(--navy); padding:80px 0 100px; position:relative; overflow:hidden; }
+    .res-hero::before { content:''; position:absolute; width:600px; height:600px; background:radial-gradient(circle,rgba(233,30,140,.1),transparent 70%); bottom:-200px; right:-100px; }
+    .res-hero h1 { font-size:clamp(44px,5vw,68px); letter-spacing:-2px; margin-bottom:20px; }
+    .res-hero p { font-size:18px; color:rgba(255,255,255,.65); line-height:1.7; max-width:560px; }
+
+    /* resources categories */
+    .res-category { margin-bottom:80px; }
+    .res-cat-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; flex-wrap:wrap; gap:16px; }
+    .res-cat-title { font-family:var(--font-heading); font-weight:700; font-size:24px; }
+    .res-cat-link { font-size:14px; color:var(--pink); }
+
+    /* resource cards */
+    .res-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .res-card { border-radius:24px; overflow:hidden; background:var(--navy-light); border:1px solid rgba(255,255,255,.07); transition:transform .22s,border-color .22s; }
+    .res-card:hover { transform:translateY(-4px); border-color:rgba(233,30,140,.3); }
+    .res-thumb { aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; font-size:48px; position:relative; }
+    .res-thumb.guide { background:linear-gradient(135deg,var(--purple-deep),var(--navy)); }
+    .res-thumb.webinaire { background:linear-gradient(135deg,#0d2b45,#1a4a6b); }
+    .res-thumb.template { background:linear-gradient(135deg,#1a2b1a,#2d4a2d); }
+    .res-type { position:absolute; top:12px; left:12px; background:var(--pink); color:#fff; border-radius:100px; padding:4px 12px; font-size:11px; font-weight:700; }
+    .res-body { padding:22px; }
+    .res-title { font-family:var(--font-heading); font-weight:600; font-size:16px; margin-bottom:8px; }
+    .res-desc { font-size:13px; color:rgba(255,255,255,.55); line-height:1.6; margin-bottom:16px; }
+    .res-meta { display:flex; justify-content:space-between; align-items:center; }
+    .res-tag { background:rgba(255,255,255,.06); border-radius:100px; padding:4px 10px; font-size:11px; color:rgba(255,255,255,.5); }
+    .res-cta { font-size:13px; color:var(--pink); font-weight:600; }
+
+    /* Newsletter section */
+    .newsletter-section { background:var(--purple-deep); }
+    .newsletter-inner { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; padding:80px 0; }
+    .nl-h2 { font-size:clamp(28px,3vw,42px); letter-spacing:-1px; margin-bottom:16px; }
+    .nl-desc { font-size:16px; color:rgba(255,255,255,.7); line-height:1.7; }
+    .nl-form { display:flex; flex-direction:column; gap:16px; }
+    .nl-input-row { display:flex; gap:0; background:var(--purple-mid); border:2px solid rgba(255,255,255,.2); border-radius:100px; padding:6px 6px 6px 22px; }
+    .nl-input-row input { flex:1; background:none; border:none; outline:none; font-size:15px; color:#fff; font-family:var(--font-body); }
+    .nl-input-row input::placeholder { color:rgba(255,255,255,.4); }
+    .nl-perks { display:flex; flex-direction:column; gap:8px; }
+    .nl-perk { font-size:13px; color:rgba(255,255,255,.7); display:flex; gap:8px; align-items:center; }
+    .nl-perk::before { content:'✓'; color:var(--pink); font-weight:700; }
+
+    @media(max-width:900px) {
+      .res-grid { grid-template-columns:1fr 1fr; }
+      .newsletter-inner { grid-template-columns:1fr; padding:60px 0; }
+    }
+    @media(max-width:600px) {
+      .res-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<section class="res-hero">
+  <div class="container">
+    <p class="label fade-up">Outils &amp; savoirs</p>
+    <h1 class="fade-up d1">Ressources pour <span class="pink">Kroître</span> plus vite</h1>
+    <p class="fade-up d2">Guides pratiques, webinaires, templates et conseils d'experts pour accélérer votre stratégie digitale en Afrique.</p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--navy)">
+  <div class="container">
+
+    <!-- Guides -->
+    <div class="res-category">
+      <div class="res-cat-header reveal">
+        <div class="res-cat-title">📚 Guides Pratiques</div>
+        <a href="#" class="res-cat-link">Voir tous →</a>
+      </div>
+      <div class="res-grid">
+        <div class="res-card reveal">
+          <div class="res-thumb guide"><span>📱</span><span class="res-type">Guide</span></div>
+          <div class="res-body">
+            <div class="res-title">Le Guide Complet du Social Media en Afrique 2025</div>
+            <p class="res-desc">Stratégies, formats et bonnes pratiques pour Facebook, Instagram et LinkedIn dans le contexte africain.</p>
+            <div class="res-meta"><span class="res-tag">32 pages</span><a href="#" class="res-cta">Télécharger →</a></div>
+          </div>
+        </div>
+        <div class="res-card reveal">
+          <div class="res-thumb guide"><span>💰</span><span class="res-type">Guide</span></div>
+          <div class="res-body">
+            <div class="res-title">Facebook Ads pour les Marchés Africains</div>
+            <p class="res-desc">Comment configurer, cibler et optimiser vos publicités Facebook pour les audiences d'Afrique de l'Ouest.</p>
+            <div class="res-meta"><span class="res-tag">24 pages</span><a href="#" class="res-cta">Télécharger →</a></div>
+          </div>
+        </div>
+        <div class="res-card reveal">
+          <div class="res-thumb guide"><span>🎨</span><span class="res-type">Guide</span></div>
+          <div class="res-body">
+            <div class="res-title">Créer une Identité Visuelle Forte</div>
+            <p class="res-desc">Les fondamentaux du branding pour les marques africaines : logo, couleurs, typographie et cohérence visuelle.</p>
+            <div class="res-meta"><span class="res-tag">18 pages</span><a href="#" class="res-cta">Télécharger →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Webinaires -->
+    <div class="res-category" id="webinaires">
+      <div class="res-cat-header reveal">
+        <div class="res-cat-title">🎥 Webinaires &amp; Formations</div>
+        <a href="#" class="res-cat-link">Voir tous →</a>
+      </div>
+      <div class="res-grid">
+        <div class="res-card reveal">
+          <div class="res-thumb webinaire"><span>🚀</span><span class="res-type">Replay</span></div>
+          <div class="res-body">
+            <div class="res-title">Growth Hacking pour Startups Africaines</div>
+            <p class="res-desc">Comment acquérir vos 1 000 premiers clients avec un budget limité. Retours d'expérience réels.</p>
+            <div class="res-meta"><span class="res-tag">1h 24min</span><a href="#" class="res-cta">Voir le replay →</a></div>
+          </div>
+        </div>
+        <div class="res-card reveal">
+          <div class="res-thumb webinaire"><span>📊</span><span class="res-type">Replay</span></div>
+          <div class="res-body">
+            <div class="res-title">Mesurer le ROI de votre Communication Digitale</div>
+            <p class="res-desc">Les bons indicateurs, les bons outils, la bonne fréquence. Un cadre concret pour les décideurs.</p>
+            <div class="res-meta"><span class="res-tag">58min</span><a href="#" class="res-cta">Voir le replay →</a></div>
+          </div>
+        </div>
+        <div class="res-card reveal">
+          <div class="res-thumb webinaire" style="background:linear-gradient(135deg,var(--purple-deep),#3d0030)"><span>📅</span><span class="res-type" style="background:rgba(233,30,140,.5)">Prochain</span></div>
+          <div class="res-body">
+            <div class="res-title">LinkedIn pour les Professionnels Africains</div>
+            <p class="res-desc">Construire votre personal brand et générer des opportunités B2B sur LinkedIn. En live le 20 mai 2025.</p>
+            <div class="res-meta"><span class="res-tag">Live · 18h GMT</span><a href="kontact.html" class="res-cta">S'inscrire →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Templates -->
+    <div class="res-category">
+      <div class="res-cat-header reveal">
+        <div class="res-cat-title">⚡ Templates &amp; Outils</div>
+        <a href="#" class="res-cat-link">Voir tous →</a>
+      </div>
+      <div class="res-grid">
+        <div class="res-card reveal">
+          <div class="res-thumb template"><span>📋</span><span class="res-type" style="background:#22c55e">Gratuit</span></div>
+          <div class="res-body">
+            <div class="res-title">Calendrier Éditorial 2025</div>
+            <p class="res-desc">Template Google Sheets pour planifier votre contenu sur 12 mois. Marroniers africains inclus.</p>
+            <div class="res-meta"><span class="res-tag">Google Sheets</span><a href="#" class="res-cta">Copier →</a></div>
+          </div>
+        </div>
+        <div class="res-card reveal">
+          <div class="res-thumb template"><span>📊</span><span class="res-type" style="background:#22c55e">Gratuit</span></div>
+          <div class="res-body">
+            <div class="res-title">Rapport de Performance Social Media</div>
+            <p class="res-desc">Template de reporting professionnel à partager avec votre management. Formules automatiques incluses.</p>
+            <div class="res-meta"><span class="res-tag">Google Slides</span><a href="#" class="res-cta">Copier →</a></div>
+          </div>
+        </div>
+        <div class="res-card reveal">
+          <div class="res-thumb template"><span>🎯</span><span class="res-type" style="background:#22c55e">Gratuit</span></div>
+          <div class="res-body">
+            <div class="res-title">Brief Créatif — Kampagne Digitale</div>
+            <p class="res-desc">Le template que nous utilisons en interne pour briefer nos créatifs. Adapté à tous les secteurs.</p>
+            <div class="res-meta"><span class="res-tag">Notion + PDF</span><a href="#" class="res-cta">Télécharger →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-inner">
+      <div class="reveal">
+        <p class="label" style="color:rgba(255,255,255,.6)">La Lettre du K</p>
+        <h2 class="nl-h2">Chaque semaine, le meilleur du <span class="pink">digital africain</span></h2>
+        <p class="nl-desc">Stratégies, tendances, études de cas et outils pratiques. Direct dans votre boîte mail, sans filtre.</p>
+      </div>
+      <div class="reveal">
+        <div class="nl-form">
+          <div class="nl-perks">
+            <div class="nl-perk">1 analyse stratégique approfondie par semaine</div>
+            <div class="nl-perk">Les meilleures kampagnes décortiquées</div>
+            <div class="nl-perk">Outils et templates exclusifs aux abonnés</div>
+          </div>
+          <form class="nl-input-row newsletter-form">
+            <input type="email" placeholder="Votre email professionnel" required>
+            <button type="submit" class="btn btn-primary" data-label="S'abonner">S'abonner →</button>
+          </form>
+          <p style="font-size:11px;color:rgba(255,255,255,.3)">2 400+ professionnels déjà abonnés · Désabonnement en 1 clic</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="js/components.js"></script>
+</body>
+</html>

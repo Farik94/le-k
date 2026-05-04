@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À Propos — Le K</title>
+  <meta name="description" content="Découvrez l'histoire, les valeurs et l'équipe de Le K, votre agence de Kommunication Digitale 360° en Afrique.">
+  <link rel="stylesheet" href="css/main.css">
+  <script>(function(){var t=localStorage.getItem("lek_theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <style>
+    .about-hero { background: var(--navy); padding: 96px 0 100px; position: relative; overflow: hidden; }
+    .about-hero::before { content:''; position:absolute; width:700px; height:700px; background:radial-gradient(circle,rgba(233,30,140,0.1),transparent 70%); top:-200px; right:-150px; }
+    .hero-cols { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+    .hero-h1 { font-size:clamp(44px,5vw,72px); letter-spacing:-2px; margin-bottom:24px; }
+    .hero-p { font-size:18px; color:rgba(255,255,255,.65); line-height:1.75; max-width:540px; margin-bottom:36px; }
+    .stats-section { background:var(--navy-light); padding:64px 0; }
+    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+    .stat-card { text-align:center; padding:32px 16px; }
+    .stat-num { font-family:var(--font-heading); font-weight:900; font-size:clamp(40px,4vw,60px); color:var(--pink); letter-spacing:-2px; line-height:1; }
+    .stat-label { font-size:14px; color:rgba(255,255,255,.55); margin-top:8px; }
+
+    .story-section { background:#fff; }
+    .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .story-visual { background:var(--purple-deep); border-radius:40px; height:500px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+    .story-inner { width:80%; text-align:center; }
+    .story-year { font-family:var(--font-heading); font-weight:900; font-size:120px; color:rgba(233,30,140,.15); line-height:1; }
+    .story-tag { background:var(--pink); border-radius:100px; padding:8px 18px; font-size:13px; font-weight:600; display:inline-block; }
+    .story-text h2 { font-size:clamp(32px,3.5vw,48px); color:#000; margin-bottom:24px; }
+    .story-text p { font-size:16px; color:rgba(0,0,0,.65); line-height:1.75; margin-bottom:20px; }
+
+    .valeurs-section { background:var(--navy); }
+    .valeurs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:56px; }
+    .valeur-card { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:28px; padding:36px 28px; transition:border-color .22s,transform .22s; }
+    .valeur-card:hover { border-color:var(--pink); transform:translateY(-4px); }
+    .valeur-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px; border-radius: 16px;
+      background: rgba(233,30,140,.1);
+      font-family: var(--font-heading); font-weight: 900;
+      font-size: 15px; color: var(--pink); letter-spacing: -0.5px;
+      margin-bottom: 20px;
+    }
+    .valeur-title { font-family:var(--font-heading); font-weight:700; font-size:20px; margin-bottom:12px; }
+    .valeur-body { font-size:14px; color:rgba(255,255,255,.6); line-height:1.7; }
+
+    .equipe-section { background:#fff; }
+    .equipe-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-top:56px; }
+    .membre-card { text-align:center; }
+    .membre-photo { width:100%; aspect-ratio:1; border-radius:28px; background:var(--navy); display:flex; align-items:center; justify-content:center; font-size:64px; margin-bottom:20px; overflow:hidden; position:relative; }
+    .membre-photo img { width:100%; height:100%; object-fit:cover; }
+    .membre-photo-placeholder {
+      font-family: var(--font-heading); font-weight: 900;
+      font-size: 28px; color: rgba(255,255,255,.4);
+      letter-spacing: -1px;
+    }
+    .membre-name { font-family:var(--font-heading); font-weight:700; font-size:18px; color:#000; }
+    .membre-role { font-size:14px; color:var(--pink); margin:4px 0 10px; }
+    .membre-bio { font-size:13px; color:rgba(0,0,0,.6); line-height:1.6; }
+
+    .process-section { background:var(--navy); }
+    .process-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:56px; position:relative; }
+    .process-steps::before { content:''; position:absolute; top:32px; left:10%; right:10%; height:2px; background:rgba(233,30,140,.25); }
+    .step { text-align:center; position:relative; z-index:1; }
+    .step-num { width:64px; height:64px; border-radius:50%; background:var(--pink); display:grid; place-items:center; font-family:var(--font-heading); font-weight:900; font-size:22px; margin:0 auto 20px; }
+    .step-title { font-family:var(--font-heading); font-weight:700; font-size:16px; margin-bottom:10px; }
+    .step-body { font-size:13px; color:rgba(255,255,255,.55); line-height:1.65; }
+
+    @media(max-width:900px) {
+      .hero-cols,.story-grid { grid-template-columns:1fr; }
+      .story-visual { height:300px; }
+      .stats-grid,.valeurs-grid,.equipe-grid,.process-steps { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:600px) {
+      .stats-grid,.process-steps { grid-template-columns:1fr; }
+      .valeurs-grid,.equipe-grid { grid-template-columns:1fr; }
+    }
+    @media(max-width:420px) {
+      .hero-h1 { letter-spacing:-1px; }
+    }
+  </style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- HERO -->
+<section class="about-hero">
+  <div class="container">
+    <div class="hero-cols">
+      <div>
+        <p class="label fade-up">Notre histoire</p>
+        <h1 class="hero-h1 fade-up d1">L'Agence qui fait <span class="pink">Kroître</span> l'Afrique Digitale</h1>
+        <p class="hero-p fade-up d2">Fondée avec une vision simple : donner aux marques africaines les outils et l'expertise pour performer sur le digital mondial. Depuis notre création, nous kombinons kreativité, technologie et data pour délivrer des résultats concrets.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;" class="fade-up d3">
+          <a href="kontact.html" class="btn btn-primary">Travailler avec nous →</a>
+          <a href="realisations.html" class="btn btn-outline">Voir nos réalisations</a>
+        </div>
+      </div>
+      <div class="fade-up d2">
+        <div style="background:var(--navy-light);border-radius:32px;padding:40px;border:1px solid rgba(255,255,255,.08)">
+          <div style="font-family:var(--font-heading);font-weight:900;font-size:42px;letter-spacing:-2px;color:var(--pink);margin-bottom:16px">LK</div>
+          <div style="font-family:var(--font-heading);font-weight:900;font-size:36px;letter-spacing:-1px;margin-bottom:8px">Le <span style="color:var(--pink)">K</span></div>
+          <div style="font-size:14px;color:rgba(255,255,255,.5);margin-bottom:24px">Communication Digitale 360°</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div style="background:rgba(255,255,255,.04);border-radius:16px;padding:18px;text-align:center;">
+              <div style="font-family:var(--font-heading);font-weight:800;font-size:28px;color:var(--pink)">3</div>
+              <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:4px">Experts</div>
+            </div>
+            <div style="background:rgba(255,255,255,.04);border-radius:16px;padding:18px;text-align:center;">
+              <div style="font-family:var(--font-heading);font-weight:800;font-size:28px;color:var(--pink)">14+</div>
+              <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:4px">Secteurs</div>
+            </div>
+            <div style="background:rgba(255,255,255,.04);border-radius:16px;padding:18px;text-align:center;">
+              <div style="font-family:var(--font-heading);font-weight:800;font-size:28px;color:var(--pink)">360°</div>
+              <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:4px">Couverture</div>
+            </div>
+            <div style="background:rgba(255,255,255,.04);border-radius:16px;padding:18px;text-align:center;">
+              <div style="font-family:var(--font-heading);font-weight:800;font-size:28px;color:var(--pink)">∞</div>
+              <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:4px">Passion</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal"><div class="stat-num">3</div><div class="stat-label">Membres fondateurs</div></div>
+      <div class="stat-card reveal"><div class="stat-num">14+</div><div class="stat-label">Secteurs accompagnés</div></div>
+      <div class="stat-card reveal"><div class="stat-num">360°</div><div class="stat-label">Couverture digitale</div></div>
+      <div class="stat-card reveal"><div class="stat-num" style="font-size:28px;letter-spacing:-1px">NOW</div><div class="stat-label">Agence en lancement</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="section story-section">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-visual reveal">
+        <div class="story-inner">
+          <div class="story-year">Le K</div>
+          <div class="story-tag">Fondée avec passion</div>
+        </div>
+      </div>
+      <div class="story-text reveal">
+        <p class="label">Notre histoire</p>
+        <h2>Une vision née <span style="color:var(--pink)">au cœur de l'Afrique</span></h2>
+        <p>Le K est né d’une conviction partagée par trois professionnels passionnés : les marques africaines méritent une agence qui comprend leurs réalités, leurs codes culturels et leurs ambitions de croissance. Pas une copie de ce qui marche ailleurs, mais une approche authentiquement africaine.</p>
+        <p>Nous avons réuni des compétences complémentaires en stratégie digitale, gestion des réseaux sociaux, création de contenu et design UX/UI. Nous travaillons également avec des prestataires externes sélectionnés pour renforcer notre offre selon les besoins spécifiques de chaque projet.</p>
+        <p>Notre approche combine la rigueur des standards internationaux avec la connaissance intime des marchés locaux. C’est ce qu’on appelle <strong style="color:var(--pink)">l’Expérience Le K</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALEURS -->
+<section class="section valeurs-section">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="label" style="justify-content:center">Ce qui nous définit</p>
+      <h2 class="display-md">Nos <span class="pink">Valeurs</span></h2>
+      <p style="font-size:16px;color:rgba(255,255,255,.55);max-width:560px;margin:16px auto 0;line-height:1.7">Chaque décision, chaque livrables, chaque kampagne est guidée par ces principes fondamentaux.</p>
+    </div>
+    <div class="valeurs-grid">
+      <div class="valeur-card reveal">
+        <div class="valeur-icon">R.</div>
+        <div class="valeur-title">Résultats d'abord</div>
+        <p class="valeur-body">Nous ne croyons pas aux vanity metrics. Chaque action doit générer un impact mesurable sur votre business. KPIs concrets, reporting transparent.</p>
+      </div>
+      <div class="valeur-card reveal">
+        <div class="valeur-icon">P.</div>
+        <div class="valeur-title">Partenariat réel</div>
+        <p class="valeur-body">Nous ne sommes pas des prestataires, nous sommes des partenaires. Votre succès est notre succès. On s'investit comme si c'était notre propre marque.</p>
+      </div>
+      <div class="valeur-card reveal">
+        <div class="valeur-icon">IN</div>
+        <div class="valeur-title">Innovation locale</div>
+        <p class="valeur-body">Les meilleures solutions pour l'Afrique naissent en Afrique. Nous innovons à partir de la réalité de nos marchés, pas en copiant des modèles importés.</p>
+      </div>
+      <div class="valeur-card reveal">
+        <div class="valeur-icon">DD</div>
+        <div class="valeur-title">Data-Driven</div>
+        <p class="valeur-body">L'intuition est précieuse, la data est indispensable. Chaque kampagne est optimisée en continu grâce à nos dashboards de suivi en temps réel.</p>
+      </div>
+      <div class="valeur-card reveal">
+        <div class="valeur-icon">V.</div>
+        <div class="valeur-title">Réactivité</div>
+        <p class="valeur-body">Le digital ne dort jamais. Nos équipes sont disponibles et réactives pour saisir les opportunités et gérer les situations qui nécessitent une réponse rapide.</p>
+      </div>
+      <div class="valeur-card reveal">
+        <div class="valeur-icon">WA</div>
+        <div class="valeur-title">Vision Kontinentale</div>
+        <p class="valeur-body">Nous pensons global, nous agissons local. Notre réseau couvre 8 pays et continue de s'étendre pour accompagner vos ambitions panafricaines.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉQUIPE -->
+<section class="section equipe-section" id="equipe">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="label" style="justify-content:center;color:var(--pink)">Les visages du K</p>
+      <h2 class="display-md" style="color:#000">Notre <span style="color:var(--pink)">Équipe</span></h2>
+      <p style="font-size:16px;color:rgba(0,0,0,.55);max-width:560px;margin:16px auto 0;line-height:1.7">Trois professionnels passionnés, unis par une mission commune : faire rayonner les marques africaines sur le digital.</p>
+    </div>
+    <div class="equipe-grid">
+      <div class="membre-card reveal">
+        <div class="membre-photo"><div class="membre-photo-placeholder">FS</div></div>
+        <div class="membre-name">Farik Sanogo</div>
+        <div class="membre-role">Digital &amp; Social Media Manager — Gérant</div>
+        <p class="membre-bio">Responsable de la vision stratégique et de la gestion opérationnelle de l'agence. Expert en management des réseaux sociaux et en communication digitale.</p>
+      </div>
+      <div class="membre-card reveal">
+        <div class="membre-photo"><div class="membre-photo-placeholder">LR</div></div>
+        <div class="membre-name">Lionel Romaric</div>
+        <div class="membre-role">Digital &amp; Social Media Strategist — Content Manager</div>
+        <p class="membre-bio">Spécialiste de la stratégie digitale et de la création de contenu. Il conçoit les plans éditoriaux et les campagnes qui font la différence pour nos clients.</p>
+      </div>
+      <div class="membre-card reveal">
+        <div class="membre-photo"><div class="membre-photo-placeholder">KE</div></div>
+        <div class="membre-name">Kouassi Ernest</div>
+        <div class="membre-role">UX/UI Designer</div>
+        <p class="membre-bio">Créateur de l'expérience visuelle et digitale des marques. Il transforme les idées en interfaces belles, intuitives et efficaces.</p>
+      </div>
+      <div class="membre-card reveal">
+        <div class="membre-photo" style="background:var(--pink-soft);border:2px dashed rgba(233,30,140,.3)">
+          <div style="font-family:var(--font-heading);font-weight:900;font-size:48px;color:rgba(233,30,140,.5);line-height:1">+</div>
+        </div>
+        <div class="membre-name" style="color:#000">Vous ?</div>
+        <div class="membre-role">Prestataire ou partenaire</div>
+        <p class="membre-bio" style="color:rgba(0,0,0,.55)">Nous travaillons avec des prestataires externes sélectionnés. Vous avez une compétence complémentaire ? Contactez-nous.</p>
+        <a href="kontact.html" class="btn btn-dark btn-sm mt-16">Nous contacter →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process-section">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="label" style="justify-content:center">Comment on travaille</p>
+      <h2 class="display-md">Notre <span class="pink">Processus</span></h2>
+    </div>
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <div class="step-title">Découverte</div>
+        <p class="step-body">Audit de votre situation actuelle, vos objectifs et votre marché. On prend le temps de comprendre avant d'agir.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <div class="step-title">Stratégie</div>
+        <p class="step-body">Élaboration d'une feuille de route personnalisée avec des KPIs clairs et un budget optimisé.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <div class="step-title">Exécution</div>
+        <p class="step-body">Production, déploiement et optimisation en continu. Vous validez, on exécute avec excellence.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <div class="step-title">Mesure</div>
+        <p class="step-body">Reporting transparent et itérations régulières basées sur la data pour maximiser vos résultats.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BROCHURE SECTION -->
+<section style="background:var(--navy);padding:100px 0;position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(233,30,140,.12),transparent 70%);pointer-events:none"></div>
+  <div class="container" style="position:relative;z-index:2;text-align:center">
+    <p class="label" style="justify-content:center">Ressource gratuite</p>
+    <h2 class="display-lg" style="margin-bottom:20px">Notre <span class="pink">Plaquette Commerciale</span></h2>
+    <p style="font-size:18px;color:rgba(255,255,255,.55);max-width:560px;margin:0 auto 48px;line-height:1.7">
+      Téléchargez notre brochure complète avec nos services, notre approche, nos réalisations et nos tarifs. Parfait pour mieux comprendre notre agence.
+    </p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;max-width:500px;margin:0 auto">
+      <a href="assets/documents/plaquette-lek.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="gap:8px">
+        <span>Télécharger PDF</span>
+        <span style="font-size:16px">↓</span>
+      </a>
+      <a href="kontact.html" class="btn btn-outline">Demander plus d'infos</a>
+    </div>
+    <div style="margin-top:36px;font-size:13px;color:rgba(255,255,255,.4)">
+      Format: PDF — Taille: 3.2 MB — Mise à jour: Avril 2026
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="js/components.js"></script>
+</body>
+</html>

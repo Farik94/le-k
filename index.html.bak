@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le K — L'Agence Digitale & L'Expérience Kreative</title>
+  <meta name="description" content="Le K — Agence de Kommunication Digitale 360°. Branding, stratégie, contenu et tech pour les marques africaines ambitieuses.">
+  <meta property="og:title" content="Le K — L'Agence Digitale">
+  <meta property="og:image" content="assets/og/og-image.svg">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    /* ── HERO ── */
+    .hero {
+      padding: 80px 0 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      min-height: calc(100vh - 72px);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(230,4,112,0.1) 0%, transparent 70%);
+      top: -200px; right: -200px;
+      pointer-events: none;
+    }
+    .hero-left { padding-bottom: 80px; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(230,4,112,0.12);
+      border: 1px solid rgba(230,4,112,0.25);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--pink);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-h1 {
+      font-size: clamp(48px, 5vw, 72px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+    .hero-input-row {
+      display: flex;
+      gap: 0;
+      background: var(--purple-mid);
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 100px;
+      padding: 6px 6px 6px 24px;
+      max-width: 460px;
+      margin-bottom: 20px;
+    }
+    .hero-input-row input {
+      flex: 1; background: none; border: none; outline: none;
+      font-size: 15px; color: var(--white); font-family: var(--font-body);
+    }
+    .hero-input-row input::placeholder { color: rgba(255,255,255,0.4); }
+    .hero-konsultation {
+      font-size: 14px; color: var(--pink); font-weight: 500;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .reviews-strip {
+      display: flex; align-items: center; gap: 14px; margin-top: 36px;
+    }
+    .avatars { display: flex; }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 2px solid var(--navy);
+      background: var(--purple-deep);
+      display: grid; place-items: center; font-size: 18px;
+      margin-left: -10px; overflow: hidden;
+    }
+    .avatar:first-child { margin-left: 0; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .star-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px; padding: 8px 14px;
+    }
+    .star-row { display: flex; align-items: center; gap: 4px; }
+    .stars { color: var(--pink); font-size: 12px; }
+    .rating { font-family: var(--font-heading); font-weight: 700; font-size: 15px; }
+    .reviews-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+    /* hero right */
+    .hero-right {
+      display: flex; justify-content: flex-end; align-items: center;
+      padding-bottom: 80px; position: relative; z-index: 1;
+    }
+    .hero-visual {
+      width: 100%; max-width: 540px;
+      position: relative;
+    }
+    .hero-dashboard {
+      width: 100%; border-radius: 24px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    }
+    .float-card {
+      position: absolute;
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 14px 18px;
+    }
+    .fc-revenue {
+      left: -56px; bottom: 120px;
+      background: var(--pink);
+      border: none; min-width: 180px;
+    }
+    .fc-revenue .fc-title { font-size: 11px; opacity: .75; margin-bottom: 6px; }
+    .fc-revenue .fc-amount { font-family: var(--font-heading); font-weight: 800; font-size: 20px; }
+    .fc-clients {
+      top: 20px; right: -30px;
+      min-width: 170px;
+    }
+    .fc-clients .fc-label { font-size: 11px; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+    .fc-clients .fc-num { font-family: var(--font-heading); font-weight: 700; font-size: 24px; color: var(--pink); }
+
+    /* ── MARQUEE ── */
+    .marquee-section { background: var(--navy); }
+
+    /* ── SERVICES ── */
+    .services-section { background: #fff; }
+    .services-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; flex-wrap: wrap; gap: 24px; }
+    .services-head h2 { color: #000; max-width: 560px; }
+    .services-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .svc-card {
+      border-radius: 28px;
+      border: 1px solid var(--pink);
+      padding: 32px 24px 28px;
+      min-height: 340px;
+      display: flex; flex-direction: column; gap: 16px;
+      transition: transform .22s, box-shadow .22s;
+      cursor: default;
+    }
+    .svc-card:hover { transform: translateY(-5px); box-shadow: 0 20px 60px rgba(230,4,112,0.15); }
+    .svc-card.primary { background: var(--purple-deep); }
+    .svc-card.secondary { background: var(--navy); }
+    .svc-icon {
+      width: 72px; height: 72px; border-radius: 18px;
+      background: rgba(255,255,255,0.08); display: grid; place-items: center; font-size: 30px;
+    }
+    .svc-card.secondary .svc-icon { opacity: .55; }
+    .svc-divider { width: 4px; height: 26px; background: var(--grey); border-radius: 2px; }
+    .svc-title { font-family: var(--font-heading); font-weight: 600; font-size: 17px; color: #fff; }
+    .svc-body { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.65; flex: 1; }
+
+    /* ── KROÎTRE ── */
+    .kroitre-section { background: #fff; }
+    .kroitre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .kroitre-visual {
+      background: var(--navy);
+      border-radius: 52px; height: 600px;
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .kroitre-phone {
+      width: 190px; background: #000;
+      border-radius: 32px; border: 3px solid rgba(255,255,255,0.12);
+      padding: 18px 14px; z-index: 2; position: relative;
+    }
+    .kp-screen {
+      background: var(--navy); border-radius: 16px; height: 270px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    }
+    .kp-icon { font-size: 42px; }
+    .kp-label { font-size: 11px; color: var(--grey); text-align: center; line-height: 1.5; }
+    .kroitre-float {
+      position: absolute;
+      background: rgba(155,146,226,0.2);
+      border: 1px solid rgba(155,146,226,0.3);
+      border-radius: 20px; padding: 14px 18px;
+    }
+    .kf-top { top: 40px; right: 28px; width: 200px; }
+    .kf-label { font-size: 11px; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+    .kf-val { font-family: var(--font-heading); font-weight: 700; font-size: 20px; }
+    .remote-card {
+      position: absolute; bottom: 36px; left: 28px;
+      background: var(--purple-deep);
+      border: 1.5px solid rgba(255,255,255,0.25);
+      border-radius: 22px; padding: 18px; width: 190px;
+    }
+    .rc-title { font-size: 11px; font-weight: 700; margin-bottom: 8px; }
+    .rc-video { background: var(--grey-dark); border-radius: 10px; height: 64px; display: grid; place-items: center; font-size: 22px; margin-bottom: 10px; }
+    .rc-btn { background: var(--pink); color: #fff; border-radius: 50px; padding: 8px 14px; font-size: 11px; font-weight: 600; text-align: center; cursor: pointer; transition: opacity .2s; }
+    .rc-btn:hover { opacity: .85; }
+
+    .kroitre-right { color: #000; }
+    .kroitre-right .label { color: var(--pink); }
+    .kroitre-h2 { font-size: clamp(32px,3.5vw,50px); color: #000; margin-bottom: 16px; }
+    .kroitre-h2 .pink { color: var(--pink); }
+    .kroitre-sub { font-size: 16px; color: rgba(0,0,0,0.6); line-height: 1.7; margin-bottom: 32px; }
+    .audience-list { display: flex; flex-direction: column; border-top: 1px solid rgba(0,0,0,0.08); }
+    .audience-item { display: flex; gap: 18px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
+    .audience-ico { width: 52px; height: 52px; border-radius: 50%; background: #f0f0f0; display: grid; place-items: center; font-size: 22px; flex-shrink: 0; }
+    .audience-title { font-family: var(--font-heading); font-weight: 700; font-size: 16px; margin-bottom: 5px; }
+    .audience-desc { font-size: 14px; color: rgba(0,0,0,0.6); line-height: 1.55; }
+
+    /* ── KONTINENT ── */
+    .kontinent-section {
+      background: linear-gradient(170deg, #CF84CB 0%, #9C6499 40%, #694367 100%);
+    }
+    .kontinent-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .kontinent-h2 { font-size: clamp(36px,3.5vw,54px); line-height: 1.08; letter-spacing: -1px; margin-bottom: 20px; }
+    .kontinent-sub { font-size: 17px; opacity: .85; line-height: 1.7; margin-bottom: 32px; }
+    .world-visual {
+      height: 400px; border-radius: 24px;
+      background: rgba(0,0,0,0.15); position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .world-grid {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.35) 1px, transparent 1px);
+      background-size: 30px 30px; opacity: .3;
+    }
+    .pin {
+      position: absolute; width: 10px; height: 10px;
+      background: var(--pink); border-radius: 50%;
+      box-shadow: 0 0 18px var(--pink);
+    }
+    .world-legend {
+      position: absolute; bottom: 20px; left: 0; right: 0;
+      text-align: center; font-size: 12px; color: rgba(255,255,255,0.5);
+      letter-spacing: 1px;
+    }
+
+    /* ── EXPERTISE ── */
+    .expertise-section { background: #fff; }
+    .expertise-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .expertise-left { color: #000; }
+    .expertise-left .label { color: var(--pink); }
+    .expertise-h2 { font-size: clamp(32px,3.5vw,52px); color: #000; margin-bottom: 20px; }
+    .expertise-h2 .pink { color: var(--pink); }
+    .expertise-sub { font-size: 16px; color: rgba(0,0,0,0.6); line-height: 1.7; margin-bottom: 32px; }
+    .check-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+    .check-item { display: flex; gap: 12px; align-items: flex-start; }
+    .check-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--pink); display: grid; place-items: center; font-size: 11px; color: #fff; flex-shrink: 0; margin-top: 1px; }
+    .check-text { font-size: 15px; color: rgba(0,0,0,0.75); line-height: 1.55; }
+    .proof-strip { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .proof-item {
+      background: rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 100px; padding: 10px 20px;
+      font-size: 13px; color: rgba(0,0,0,0.6);
+    }
+    .expertise-visual {
+      background: var(--purple-deep); border-radius: 52px;
+      height: 560px; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ev-inner {
+      width: 78%; height: 72%;
+      background: linear-gradient(135deg, rgba(230,4,112,0.15), rgba(0,0,0,0.6));
+      border-radius: 28px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px;
+    }
+    .ev-icon { font-size: 56px; }
+    .ev-text { font-family: var(--font-heading); font-weight: 700; font-size: 18px; text-align: center; }
+    .ev-badge {
+      position: absolute;
+      background: var(--pink); border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 100px; padding: 10px 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .ev-badge.right { top: 80px; right: -10px; background: #000; }
+    .ev-badge.left  { bottom: 80px; left: -10px; }
+    .evb-av { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.2); display: grid; place-items: center; font-size: 16px; flex-shrink: 0; }
+    .evb-av img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .evb-name { font-family: var(--font-heading); font-weight: 700; font-size: 12px; }
+    .evb-sub  { font-size: 10px; opacity: .65; margin-top: 1px; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section { background: #fff; }
+    .test-head { text-align: center; margin-bottom: 60px; }
+    .test-head h2 { color: #000; }
+    .test-head h2 .pink { color: var(--pink); }
+    .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .test-card {
+      background: #f0f0f0; border-radius: 52px; padding: 40px 32px;
+      position: relative; overflow: hidden;
+      transition: transform .22s;
+    }
+    .test-card:hover { transform: translateY(-5px); }
+    .test-num {
+      position: absolute; top: 28px; right: 32px;
+      font-family: var(--font-heading); font-weight: 900; font-size: 32px;
+      color: rgba(0,0,0,0.1);
+    }
+    .test-av {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: var(--purple-deep); display: grid; place-items: center;
+      font-size: 24px; margin-bottom: 18px; overflow: hidden;
+    }
+    .test-av img { width: 100%; height: 100%; object-fit: cover; }
+    .test-name { font-family: var(--font-heading); font-weight: 700; font-size: 15px; color: #000; }
+    .test-role { font-size: 12px; color: rgba(0,0,0,0.45); margin: 4px 0 18px; }
+    .test-quote { font-size: 15px; font-style: italic; color: rgba(0,0,0,0.7); line-height: 1.65; }
+    .test-stars { display: flex; gap: 2px; margin-bottom: 16px; color: var(--pink); font-size: 13px; }
+    .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 44px; }
+    .pag-dot { height: 10px; border-radius: 10px; background: #ccc; transition: all .3s; cursor: pointer; }
+    .pag-dot.active { width: 32px; background: var(--pink); }
+    .pag-dot:not(.active) { width: 10px; }
+
+    /* ── CTA SECTION ── */
+    .cta-section { background: #fff; padding: 0 0 100px; }
+    .cta-box {
+      background: var(--purple-deep);
+      border-radius: 48px; padding: 72px 80px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+      align-items: center; position: relative; overflow: hidden;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute; width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(230,4,112,0.18), transparent 70%);
+      right: -100px; bottom: -100px;
+    }
+    .cta-h2 { font-size: clamp(40px,4vw,64px); line-height: 1.05; letter-spacing: -1.5px; position: relative; z-index: 1; }
+    .cta-right { display: flex; flex-direction: column; gap: 20px; position: relative; z-index: 1; }
+    .cta-sub { font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.65; }
+    .cta-input {
+      display: flex; gap: 0;
+      background: var(--purple-mid);
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 100px; padding: 6px 6px 6px 24px;
+    }
+    .cta-input input { flex: 1; background: none; border: none; outline: none; font-size: 15px; color: #fff; font-family: var(--font-body); }
+    .cta-input input::placeholder { color: rgba(255,255,255,0.35); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .services-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-bottom: 60px; }
+      .hero-right { display: none; }
+      .kroitre-grid, .kontinent-grid, .expertise-grid { grid-template-columns: 1fr; }
+      .kroitre-visual, .expertise-visual { height: 380px; }
+      .test-grid { grid-template-columns: 1fr; }
+      .cta-box { grid-template-columns: 1fr; padding: 48px 32px; }
+    }
+    @media (max-width: 600px) {
+      .services-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div style="background:var(--navy)">
+  <div class="container">
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hero-eyebrow fade-up">✦ Agence Digitale 360°</div>
+        <h1 class="hero-h1 fade-up d1">
+          L'Agence Digitale &amp;<br>
+          <span class="pink">L'Expérience Kreative</span>
+        </h1>
+        <p class="hero-sub fade-up d2">
+          Kombiner une technologie de pointe avec une équipe d'experts pour un modèle simple, efficace et scalable en communication 360°.
+        </p>
+        <form class="hero-input-row newsletter-form fade-up d3" style="max-width:460px">
+          <input type="email" placeholder="Votre adresse Email" required>
+          <button type="submit" class="btn btn-primary" data-label="Démarrer" style="border-radius:100px">Démarrer</button>
+        </form>
+        <p class="hero-konsultation fade-up d4">→ Essayez 30 min de Konsultation gratuite</p>
+        <div class="reviews-strip fade-up d5">
+          <div class="avatars">
+            <div class="avatar">👤</div>
+            <div class="avatar">👤</div>
+            <div class="avatar">👤</div>
+          </div>
+          <div class="star-card">
+            <div class="star-row">
+              <span class="stars">★★★★★</span>
+              <span class="rating">4.8</span>
+            </div>
+            <div class="reviews-label">Avis Klients</div>
+          </div>
+          <span style="font-size:13px;color:rgba(255,255,255,0.45)">Plus de 60 marques satisfaites</span>
+        </div>
+      </div>
+
+      <div class="hero-right float-anim">
+        <div class="hero-visual">
+          <img src="assets/images/heroes/hero-dashboard.svg" alt="Dashboard Le K" class="hero-dashboard">
+          <div class="float-card fc-clients">
+            <div class="fc-label">Nouveaux clients</div>
+            <div class="fc-num counter" data-target="321" data-suffix="">0</div>
+          </div>
+          <div class="float-card fc-revenue glow-anim">
+            <div class="fc-title">💰 Revenus générés</div>
+            <div class="fc-amount">2 000 000 F</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ MARQUEE ═══════════════ -->
+<div class="marquee-band marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item">Y'Cab <span>✦</span></div>
+    <div class="marquee-item">Bramali <span>✦</span></div>
+    <div class="marquee-item">Vimto <span>✦</span></div>
+    <div class="marquee-item">LC PRADO <span>✦</span></div>
+    <div class="marquee-item">World Cola <span>✦</span></div>
+    <div class="marquee-item">Startup Konnect <span>✦</span></div>
+    <div class="marquee-item">223 Boisson <span>✦</span></div>
+    <div class="marquee-item">Y'Cab <span>✦</span></div>
+    <div class="marquee-item">Bramali <span>✦</span></div>
+    <div class="marquee-item">Vimto <span>✦</span></div>
+    <div class="marquee-item">LC PRADO <span>✦</span></div>
+    <div class="marquee-item">World Cola <span>✦</span></div>
+    <div class="marquee-item">Startup Konnect <span>✦</span></div>
+    <div class="marquee-item">223 Boisson <span>✦</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section class="section services-section">
+  <div class="container">
+    <div class="services-head reveal">
+      <h2 class="display-md" style="color:#000">
+        <span class="pink">De bout en bout</span>, vos services<br>Digitaux &amp; Kommunikation
+      </h2>
+      <a href="services.html" class="btn btn-outline-dark btn-sm">En savoir plus →</a>
+    </div>
+    <div class="services-cards">
+      <div class="svc-card primary reveal">
+        <div class="svc-icon">🎨</div>
+        <div class="svc-divider"></div>
+        <div class="svc-title">Expérience Kreative</div>
+        <p class="svc-body">Konstruisez votre identité visuelle. Accédez à vos livrables et validez vos projets facilement.</p>
+        <a href="services.html#kreative" class="btn btn-primary btn-sm" style="margin-top:auto">Explorer →</a>
+      </div>
+      <div class="svc-card secondary reveal">
+        <div class="svc-icon">📊</div>
+        <div class="svc-divider"></div>
+        <div class="svc-title">Transformation Digitale</div>
+        <p class="svc-body">Personnalisez vos Kampagnes en temps réel. Suivi de performance. Kreation de contenus dynamiques.</p>
+        <a href="services.html#digital" class="btn btn-outline btn-sm" style="margin-top:auto">Explorer →</a>
+      </div>
+      <div class="svc-card secondary reveal">
+        <div class="svc-icon">👥</div>
+        <div class="svc-divider"></div>
+        <div class="svc-title">Équipe Dédiée</div>
+        <p class="svc-body">Accédez à une équipe avec des décennies d'expérience dans la Kommunikation digitale 360°.</p>
+        <a href="a-propos.html#equipe" class="btn btn-outline btn-sm" style="margin-top:auto">Explorer →</a>
+      </div>
+      <div class="svc-card secondary reveal">
+        <div class="svc-icon">⚙️</div>
+        <div class="svc-divider"></div>
+        <div class="svc-title">Intégration Tech</div>
+        <p class="svc-body">Intégrez vos systèmes et développez des workflows sur mesure grâce à notre API ouverte.</p>
+        <a href="services.html#tech" class="btn btn-outline btn-sm" style="margin-top:auto">Explorer →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ KROÎTRE ═══════════════ -->
+<section class="section kroitre-section" id="kroitre">
+  <div class="container">
+    <div class="kroitre-grid">
+      <div class="kroitre-visual reveal">
+        <div class="kroitre-phone">
+          <div class="kp-screen">
+            <div class="kp-icon">📱</div>
+            <div class="kp-label">Tableau de bord<br>Remote Coach</div>
+          </div>
+        </div>
+        <div class="kroitre-float kf-top">
+          <div class="kf-label">Kampagnes actives</div>
+          <div class="kf-val">1 248+</div>
+        </div>
+        <div class="remote-card">
+          <div class="rc-title">🎯 Je suis ton coach Remote</div>
+          <div class="rc-video">▶</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.55);margin-bottom:8px">Concentre-toi sur le simulateur</div>
+          <div class="rc-btn">Cliquer pour Remote</div>
+        </div>
+      </div>
+      <div class="kroitre-right reveal">
+        <p class="label">Conçu pour performer</p>
+        <h2 class="kroitre-h2">Konçu pour <span class="pink">Kroître<br>&amp; Performer</span></h2>
+        <p class="kroitre-sub">Que vous gériez une ou 1 000 Kampagnes, la simplicité reste la clé. Nous avons bâti un modèle sans friction.</p>
+        <div class="audience-list">
+          <div class="audience-item">
+            <div class="audience-ico">🏢</div>
+            <div>
+              <div class="audience-title">Marques &amp; Entreprises</div>
+              <div class="audience-desc">Visibilité nationale grâce à une stratégie digitale sur mesure. Scalez avec Konfiance.</div>
+            </div>
+          </div>
+          <div class="audience-item">
+            <div class="audience-ico">🚀</div>
+            <div>
+              <div class="audience-title">Startups &amp; Scale-ups</div>
+              <div class="audience-desc">Lancez plus vite et délivrez la meilleure expérience à vos utilisateurs.</div>
+            </div>
+          </div>
+          <div class="audience-item" style="border:none">
+            <div class="audience-ico">🏗️</div>
+            <div>
+              <div class="audience-title">Proptech &amp; Innovation</div>
+              <div class="audience-desc">Automatisez vos processus et konstruisez des workflows performants.</div>
+            </div>
+          </div>
+        </div>
+        <a href="services.html" class="btn btn-dark mt-32">Voir tous les services →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ KONTINENT ═══════════════ -->
+<section class="section kontinent-section">
+  <div class="container">
+    <div class="kontinent-grid">
+      <div class="reveal">
+        <p class="label" style="color:rgba(255,255,255,0.7)">Présence Internationale</p>
+        <h2 class="kontinent-h2">
+          <span style="color:var(--pink)">De Kontinent</span><br>en Kontinent,<br>Notre Kouverture
+        </h2>
+        <p class="kontinent-sub">Une présence opérationnelle à travers toute l'Afrique francophone pour accompagner vos ambitions de croissance internationale.</p>
+        <a href="a-propos.html" class="btn btn-primary">En savoir plus →</a>
+      </div>
+      <div class="world-visual reveal">
+        <div class="world-grid"></div>
+        <div class="pin" style="top:52%;left:34%"></div>
+        <div class="pin" style="top:57%;left:40%"></div>
+        <div class="pin" style="top:54%;left:38%"></div>
+        <div class="pin" style="top:60%;left:44%"></div>
+        <div class="pin" style="top:55%;left:32%" class="glow-anim"></div>
+        <div style="position:absolute;top:36%;left:30%;font-family:var(--font-heading);font-weight:700;font-size:12px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:2px">Afrique<br>de l'Ouest</div>
+        <div class="world-legend">Côte d'Ivoire · Sénégal · Mali · Burkina · Guinée</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ EXPERTISE ═══════════════ -->
+<section class="section expertise-section">
+  <div class="container">
+    <div class="expertise-grid">
+      <div class="expertise-left reveal">
+        <p class="label">Notre savoir-faire</p>
+        <h2 class="expertise-h2"><span class="pink">Une Expertise</span><br>Dédiée &amp; Kréative</h2>
+        <p class="expertise-sub">Une équipe passionnée, des outils de pointe et une méthode éprouvée pour des résultats concrets et mesurables.</p>
+        <div class="check-list">
+          <div class="check-item"><div class="check-dot">✓</div><div class="check-text">Stratégie digitale 360° personnalisée pour chaque client</div></div>
+          <div class="check-item"><div class="check-dot">✓</div><div class="check-text">Kreation de contenus visuels haute performance</div></div>
+          <div class="check-item"><div class="check-dot">✓</div><div class="check-text">Suivi de performance en temps réel avec tableaux de bord</div></div>
+          <div class="check-item"><div class="check-dot">✓</div><div class="check-text">Intégration tech &amp; automatisation des workflows</div></div>
+        </div>
+        <div class="proof-strip">
+          <div class="proof-item">🏆 60+ marques</div>
+          <div class="proof-item">🌍 8 pays</div>
+          <div class="proof-item">⭐ 4.8/5</div>
+        </div>
+        <a href="a-propos.html" class="btn btn-dark mt-32">Découvrir l'équipe →</a>
+      </div>
+      <div class="expertise-visual reveal">
+        <div class="ev-inner">
+          <div class="ev-icon">🎯</div>
+          <div class="ev-text">Performance &amp;<br>Kreativité</div>
+        </div>
+        <div class="ev-badge left">
+          <div class="evb-av">👤</div>
+          <div><div class="evb-name">Kelrus Truis</div><div class="evb-sub">Le K c'est kool</div></div>
+        </div>
+        <div class="ev-badge right">
+          <div class="evb-av">👤</div>
+          <div><div class="evb-name" style="color:var(--pink)">Nico King</div><div class="evb-sub">Le K c'est Koncrèt</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="test-head reveal">
+      <p class="label" style="justify-content:center">Témoignages</p>
+      <h2 class="display-md"><span class="pink">Ke disent</span> Nos Klients Satisfaits</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="test-num">1</div>
+        <div class="test-av">👤</div>
+        <div class="test-stars">★★★★★</div>
+        <div class="test-name">Sassandra Faduza</div>
+        <div class="test-role">Fondateur, Startup Konnect</div>
+        <p class="test-quote">Notre site et notre application ont été livrés en un temps Rekord. L'équipe du K maîtrise parfaitement les enjeux des startups. Résultats concrets dès le premier mois.</p>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-num">2</div>
+        <div class="test-av">👤</div>
+        <div class="test-stars">★★★★★</div>
+        <div class="test-name">Marc Diallo</div>
+        <div class="test-role">Directeur Marketing, Y'Cab</div>
+        <p class="test-quote">Leur approche data-driven a transformé notre stratégie digitale. +84% d'engagement sur nos réseaux sociaux en seulement 3 mois. Partenaire incontournable.</p>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-num">3</div>
+        <div class="test-av">👤</div>
+        <div class="test-stars">★★★★★</div>
+        <div class="test-name">Aminata Koné</div>
+        <div class="test-role">CEO, Proptech Bamako</div>
+        <p class="test-quote">Le K a su kapter l'essence de notre marque et la transformer en une identité digitale puissante. Leurs livrables dépassent toujours les attentes.</p>
+      </div>
+    </div>
+    <div class="pagination">
+      <div class="pag-dot"></div>
+      <div class="pag-dot"></div>
+      <div class="pag-dot active"></div>
+      <div class="pag-dot"></div>
+      <div class="pag-dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA ═══════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box reveal">
+      <h2 class="cta-h2">Rejoignez-Nous<br>Pour Une<br><span style="color:var(--pink)">Offre Spéciale</span></h2>
+      <div class="cta-right">
+        <p class="cta-sub">Démarrez votre transformation digitale dès aujourd'hui avec l'équipe Le K. Première konsultation gratuite.</p>
+        <form class="cta-input newsletter-form">
+          <input type="email" placeholder="Entrer Votre Email" required>
+          <button type="submit" class="btn btn-primary" data-label="Démarrer">Démarrer</button>
+        </form>
+        <a href="kontact.html" style="color:rgba(255,255,255,0.6);font-size:13px">Ou prendre un rendez-vous →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="js/components.js"></script>
+</body>
+</html>

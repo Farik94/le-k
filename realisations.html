@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réalisations — Le K</title>
+  <meta name="description" content="Découvrez les réalisations et études de cas de Le K — campagnes, identités visuelles, et projets digitaux pour les marques africaines.">
+  <link rel="stylesheet" href="css/main.css">
+  <script>(function(){var t=localStorage.getItem("lek_theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <style>
+    .real-hero { background:var(--navy); padding:96px 0 100px; position:relative; overflow:hidden; }
+    .real-hero::before { content:''; position:absolute; width:700px; height:700px; background:radial-gradient(circle,rgba(233,30,140,0.1),transparent 70%); top:-200px; left:-100px; }
+    .real-hero h1 { font-size:clamp(48px,5vw,72px); letter-spacing:-2px; margin-bottom:24px; }
+    .real-hero p { font-size:18px; color:rgba(255,255,255,.65); line-height:1.7; max-width:580px; }
+
+    /* Filter pills */
+    .filter-pills { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:48px; }
+    .pill { padding:8px 20px; border-radius:100px; border:1.5px solid rgba(255,255,255,.15); background:none; color:rgba(255,255,255,.6); font-family:var(--font-body); font-size:13px; cursor:pointer; transition:all .22s; }
+    .pill.active { background:var(--pink); border-color:var(--pink); color:#fff; }
+    .pill:hover:not(.active) { border-color:rgba(255,255,255,.4); color:#fff; }
+
+    /* Case cards */
+    .cases-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:28px; }
+    .case-card { border-radius:28px; overflow:hidden; background:var(--navy-light); border:1px solid rgba(255,255,255,.07); transition:transform .22s,box-shadow .22s; cursor:pointer; }
+    .case-card:hover { transform:translateY(-6px); box-shadow:0 24px 60px rgba(0,0,0,.4); }
+    .case-card.featured { grid-column:span 2; display:grid; grid-template-columns:1fr 1fr; }
+    .case-thumb { background:var(--purple-deep); aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; font-size:64px; position:relative; overflow:hidden; }
+    .case-thumb img { width:100%; height:100%; object-fit:cover; }
+    .case-thumb-placeholder { font-size:64px; }
+    .case-card.featured .case-thumb { aspect-ratio:unset; min-height:300px; }
+    .case-tag { position:absolute; top:16px; left:16px; background:var(--pink); color:#fff; border-radius:100px; padding:5px 12px; font-size:11px; font-weight:700; }
+    .case-body { padding:28px; }
+    .case-client { font-size:12px; color:var(--pink); font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-bottom:8px; }
+    .case-title { font-family:var(--font-heading); font-weight:700; font-size:20px; margin-bottom:10px; }
+    .case-desc { font-size:14px; color:rgba(255,255,255,.6); line-height:1.65; margin-bottom:20px; }
+    .case-metrics { display:flex; gap:20px; margin-bottom:20px; }
+    .case-metric { text-align:center; }
+    .case-metric .val { font-family:var(--font-heading); font-weight:800; font-size:22px; color:var(--pink); }
+    .case-metric .lbl { font-size:11px; color:rgba(255,255,255,.45); margin-top:2px; }
+    .case-tags { display:flex; gap:8px; flex-wrap:wrap; }
+    .ctag { background:rgba(255,255,255,.07); border-radius:100px; padding:4px 10px; font-size:11px; color:rgba(255,255,255,.55); }
+
+    /* Modal overlay */
+    .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:2000; display:none; align-items:center; justify-content:center; padding:24px; }
+    .modal-overlay.open { display:flex; }
+    .modal { background:var(--navy-light); border-radius:28px; border:1px solid rgba(255,255,255,.1); max-width:780px; width:100%; max-height:90vh; overflow-y:auto; }
+    .modal-header { display:flex; justify-content:space-between; align-items:flex-start; padding:32px 32px 24px; border-bottom:1px solid rgba(255,255,255,.07); }
+    .modal-close { width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.08); border:none; color:#fff; font-size:18px; display:grid; place-items:center; cursor:pointer; transition:background .2s; }
+    .modal-close:hover { background:var(--pink); }
+    .modal-body { padding:32px; }
+    .modal-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:24px 0; }
+    .modal-stat { background:rgba(255,255,255,.04); border-radius:16px; padding:20px; text-align:center; }
+    .modal-stat .v { font-family:var(--font-heading); font-weight:800; font-size:28px; color:var(--pink); }
+    .modal-stat .l { font-size:12px; color:rgba(255,255,255,.5); margin-top:4px; }
+    .modal-section { margin-bottom:24px; }
+    .modal-section h4 { font-family:var(--font-heading); font-size:16px; margin-bottom:10px; }
+    .modal-section p { font-size:14px; color:rgba(255,255,255,.65); line-height:1.75; }
+
+    @media(max-width:900px) {
+      .cases-grid { grid-template-columns:1fr; }
+      .case-card.featured { grid-column:span 1; display:block; }
+      .case-card.featured .case-thumb { min-height:200px; }
+      .modal-stats { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- HERO -->
+<section class="real-hero">
+  <div class="container">
+    <p class="label fade-up">Portfolio</p>
+    <h1 class="fade-up d1">Nos <span class="pink">Réalisations</span><br>Parlent pour Nous</h1>
+    <p class="fade-up d2">Des kampagnes, des identités, des produits digitaux qui ont généré des résultats concrets pour des marques africaines ambitieuses.</p>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="section" style="background:var(--navy)">
+  <div class="container">
+    <div class="filter-pills reveal">
+      <button class="pill active" data-filter="all">Tout voir</button>
+      <button class="pill" data-filter="branding">Branding</button>
+      <button class="pill" data-filter="social">Social Media</button>
+      <button class="pill" data-filter="digital">Digital</button>
+      <button class="pill" data-filter="tech">Tech</button>
+    </div>
+
+    <div class="cases-grid">
+      <!-- Featured -->
+      <div class="case-card featured reveal" data-category="social digital" onclick="openModal('bramali')">
+        <div class="case-thumb">
+          <div class="case-thumb-placeholder">🥤</div>
+          <span class="case-tag">★ Featured</span>
+        </div>
+        <div class="case-body">
+          <div class="case-client">Bramali / Vimto</div>
+          <div class="case-title">Campagne digitale Maouloud — World Cola &amp; Bramali</div>
+          <p class="case-desc">Stratégie de contenu gamifiée pour la célébration du Maouloud. Animation de communautés, jeux concours et activation influenceurs sur Facebook et Instagram.</p>
+          <div class="case-metrics">
+            <div class="case-metric"><div class="val">+340%</div><div class="lbl">Reach organique</div></div>
+            <div class="case-metric"><div class="val">12K</div><div class="lbl">Participations</div></div>
+            <div class="case-metric"><div class="val">4.2M</div><div class="lbl">Impressions</div></div>
+          </div>
+          <div class="case-tags">
+            <span class="ctag">Social Media</span>
+            <span class="ctag">Gamification</span>
+            <span class="ctag">Influenceurs</span>
+            <span class="ctag">Facebook</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-card reveal" data-category="social digital" onclick="openModal('lc-prado')">
+        <div class="case-thumb">
+          <div class="case-thumb-placeholder">🛋️</div>
+          <span class="case-tag">Branding</span>
+        </div>
+        <div class="case-body">
+          <div class="case-client">LC PRADO</div>
+          <div class="case-title">Campagne video-first avec intégration showroom</div>
+          <p class="case-desc">Stratégie contenu vidéo immersive pour le showroom LC PRADO. Tournages en conditions naturelles, teasers et mise en scène des espaces.</p>
+          <div class="case-metrics">
+            <div class="case-metric"><div class="val">+180%</div><div class="lbl">Visites showroom</div></div>
+            <div class="case-metric"><div class="val">28K</div><div class="lbl">Vues vidéo</div></div>
+          </div>
+          <div class="case-tags">
+            <span class="ctag">Vidéo</span>
+            <span class="ctag">Showroom</span>
+            <span class="ctag">Instagram</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-card reveal" data-category="digital branding" onclick="openModal('223')">
+        <div class="case-thumb" style="background:linear-gradient(135deg,#1a1a3e,#2d001f)">
+          <div class="case-thumb-placeholder">🍶</div>
+          <span class="case-tag">Lancement</span>
+        </div>
+        <div class="case-body">
+          <div class="case-client">223 Boisson</div>
+          <div class="case-title">Lancement digital de la boisson 223 au Mali</div>
+          <p class="case-desc">Activation terrain + digital pour le lancement de 223. Sampling influenceurs dans les 6 communes de Bamako avec couverture vidéo immersive.</p>
+          <div class="case-metrics">
+            <div class="case-metric"><div class="val">6</div><div class="lbl">Communes couvertes</div></div>
+            <div class="case-metric"><div class="val">50+</div><div class="lbl">Influenceurs</div></div>
+          </div>
+          <div class="case-tags">
+            <span class="ctag">Lancement</span>
+            <span class="ctag">Influenceurs</span>
+            <span class="ctag">Mali</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-card reveal" data-category="tech digital" onclick="openModal('carte-id')">
+        <div class="case-thumb" style="background:linear-gradient(135deg,#0d1b2a,#1a3a5c)">
+          <div class="case-thumb-placeholder">🪪</div>
+          <span class="case-tag">Tech</span>
+        </div>
+        <div class="case-body">
+          <div class="case-client">École de Bouaké</div>
+          <div class="case-title">Système de carte d'identité scolaire sécurisée</div>
+          <p class="case-desc">Développement d'un système complet de gestion et d'émission de cartes d'identité scolaires avec QR code et base de données sécurisée.</p>
+          <div class="case-metrics">
+            <div class="case-metric"><div class="val">2 000+</div><div class="lbl">Élèves enregistrés</div></div>
+            <div class="case-metric"><div class="val">100%</div><div class="lbl">Sécurisé</div></div>
+          </div>
+          <div class="case-tags">
+            <span class="ctag">Tech</span>
+            <span class="ctag">Base de données</span>
+            <span class="ctag">QR Code</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-card reveal" data-category="social" onclick="openModal('vimto')">
+        <div class="case-thumb" style="background:linear-gradient(135deg,#4a0a6b,#7b1fa2)">
+          <div class="case-thumb-placeholder">🎮</div>
+          <span class="case-tag">Animation</span>
+        </div>
+        <div class="case-body">
+          <div class="case-client">Vimto</div>
+          <div class="case-title">Animations Vimto Play — Contenu engageant</div>
+          <p class="case-desc">Série de contenus animés et interactifs pour Vimto Play. Concepts créatifs innovants pensés pour la jeunesse africaine connectée.</p>
+          <div class="case-metrics">
+            <div class="case-metric"><div class="val">+290%</div><div class="lbl">Engagement</div></div>
+            <div class="case-metric"><div class="val">35K</div><div class="lbl">Abonnés gagnés</div></div>
+          </div>
+          <div class="case-tags">
+            <span class="ctag">Animation</span>
+            <span class="ctag">Social Media</span>
+            <span class="ctag">Jeunesse</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <div class="modal-header">
+      <div>
+        <div id="modal-client" style="font-size:12px;color:var(--pink);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px"></div>
+        <h3 id="modal-title" style="font-size:22px"></h3>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats" id="modal-stats"></div>
+      <div class="modal-section">
+        <h4>Le défi</h4>
+        <p id="modal-challenge"></p>
+      </div>
+      <div class="modal-section">
+        <h4>Notre approche</h4>
+        <p id="modal-approach"></p>
+      </div>
+      <div class="modal-section">
+        <h4>Les résultats</h4>
+        <p id="modal-results"></p>
+      </div>
+      <div style="margin-top:28px">
+        <a href="kontact.html" class="btn btn-primary">Un projet similaire ? Parlons-en →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="section" style="background:#fff">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <p class="label" style="justify-content:center">Votre projet</p>
+      <h2 class="display-md" style="color:#000;margin-bottom:16px">Votre marque mérite <span style="color:var(--pink)">le même traitement</span></h2>
+      <p style="font-size:16px;color:rgba(0,0,0,.55);max-width:520px;margin:0 auto 36px;line-height:1.7">Ces résultats ne sont pas une exception, c'est notre standard. Découvrez comment nous pouvons transformer votre présence digitale.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a href="kontact.html" class="btn btn-primary btn-lg">Démarrer mon projet →</a>
+        <a href="services.html" class="btn btn-outline-dark">Voir nos services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="js/components.js"></script>
+<script>
+const caseData = {
+  bramali: {
+    client: 'Bramali / Vimto', title: 'Campagne digitale Maouloud — World Cola & Bramali',
+    stats: [{v:'+340%',l:'Reach organique'},{v:'12K',l:'Participations'},{v:'4.2M',l:'Impressions'}],
+    challenge: 'Bramali voulait capitaliser sur la célébration du Maouloud pour renforcer l\'engagement de ses communautés Facebook et Instagram, dans un contexte de forte concurrence sur les boissons.',
+    approach: 'Nous avons conçu une stratégie gamifiée avec jeux-concours, contenus éducatifs sur la signification de la fête et activation d\'un réseau de micro-influenceurs locaux. Les visuels étaient adaptés à chaque plateforme et à la sensibilité culturelle de l\'audience.',
+    results: 'La campagne a généré +340% de reach organique par rapport aux campagnes précédentes, 12 000 participations aux jeux-concours et 4,2 millions d\'impressions totales. Le compte Instagram de World Cola a gagné 8 000 abonnés en 3 semaines.'
+  },
+  'lc-prado': {
+    client: 'LC PRADO', title: 'Campagne video-first avec intégration showroom',
+    stats: [{v:'+180%',l:'Visites showroom'},{v:'28K',l:'Vues vidéo'},{v:'3.5x',l:'ROI campagne'}],
+    challenge: 'LC PRADO voulait driver du trafic qualifié vers son showroom physique en créant du désir autour de ses produits à travers une présence digitale premium.',
+    approach: 'Production de vidéos immersives tournées dans le showroom avec une direction artistique soignée. Teasers mystère, before/after et contenus lifestyle pour créer l\'aspiration. Distribution organique et paid sur Instagram et Facebook.',
+    results: '+180% de visites showroom attribuées aux campagnes digitales. 28 000 vues organiques sur les vidéos. Le compte Instagram LC PRADO a doublé son taux d\'engagement moyen.'
+  },
+  '223': {
+    client: '223 Boisson', title: 'Lancement digital de la boisson 223 au Mali',
+    stats: [{v:'6',l:'Communes couvertes'},{v:'50+',l:'Influenceurs activés'},{v:'800K+',l:'Personnes touchées'}],
+    challenge: 'Lancer une nouvelle boisson sur un marché compétitif au Mali, avec une awareness zéro et un budget maîtrisé. L\'enjeu était de créer rapidement de la notoriété et de la désirabilité.',
+    approach: 'Stratégie de sampling influenceurs dans les 6 communes de Bamako, couplée à une production vidéo immersive documentant les réactions authentiques. Activation progressive par quartier avec relais sur les réseaux sociaux.',
+    results: 'Couverture des 6 communes en 2 semaines. Plus de 50 influenceurs activés, générant 800 000+ impressions organiques. La boisson 223 est devenue un sujet de conversation dans les cercles urbains de Bamako.'
+  },
+  'carte-id': {
+    client: 'École de Bouaké', title: 'Système de carte d\'identité scolaire sécurisée',
+    stats: [{v:'2 000+',l:'Élèves enregistrés'},{v:'99.9%',l:'Disponibilité système'},{v:'0',l:'Incidents sécurité'}],
+    challenge: 'L\'école avait besoin d\'un système moderne et sécurisé pour gérer les identités de ses élèves, remplacer les cartes papier facilement falsifiables et faciliter le contrôle d\'accès.',
+    approach: 'Développement d\'un système complet : base de données sécurisée, interface d\'administration, génération de QR codes uniques par élève et impression des cartes plastiques. Formation du personnel administratif incluse.',
+    results: 'Plus de 2 000 élèves enregistrés. Le système tourne avec 99.9% de disponibilité depuis son lancement. Aucun incident de sécurité signalé. La direction a étendu le système à une seconde école.'
+  },
+  vimto: {
+    client: 'Vimto', title: 'Animations Vimto Play — Contenu engageant',
+    stats: [{v:'+290%',l:'Engagement'},{v:'35K',l:'Abonnés gagnés'},{v:'15',l:'Contenus viraux'}],
+    challenge: 'Vimto voulait toucher la jeunesse africaine avec des contenus innovants qui sortent des formats publicitaires classiques et créent une vraie connexion émotionnelle avec la marque.',
+    approach: 'Création d\'une série de formats originaux : animations courtes sur les codes culturels locaux, challenges musicaux, contenus participatifs. Chaque contenu était conçu nativement pour les plateformes cibles.',
+    results: '+290% d\'engagement moyen par post. 35 000 nouveaux abonnés sur les 6 mois de collaboration. 15 contenus ont dépassé les 100 000 vues organiques. La page Vimto Play est devenue une référence de contenu brand en Afrique de l\'Ouest.'
+  }
+};
+
+function openModal(id) {
+  const d = caseData[id];
+  if (!d) return;
+  document.getElementById('modal-client').textContent = d.client;
+  document.getElementById('modal-title').textContent = d.title;
+  document.getElementById('modal-stats').innerHTML = d.stats.map(s => `<div class="modal-stat"><div class="v">${s.v}</div><div class="l">${s.l}</div></div>`).join('');
+  document.getElementById('modal-challenge').textContent = d.challenge;
+  document.getElementById('modal-approach').textContent = d.approach;
+  document.getElementById('modal-results').textContent = d.results;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modal-overlay') && !e.target.classList.contains('modal-close')) return;
+  if (!e || e.target === document.getElementById('modal-overlay') || e.target.classList.contains('modal-close')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+// Filter
+document.querySelectorAll('.pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    const filter = pill.dataset.filter;
+    document.querySelectorAll('.case-card').forEach(card => {
+      const cats = card.dataset.category || 'all';
+      card.style.display = (filter === 'all' || cats.includes(filter)) ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>

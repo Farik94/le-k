@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — Le K</title>
+  <meta name="description" content="Découvrez tous les services de Le K : branding, communication digitale, tech, et accompagnement stratégique 360°.">
+  <link rel="stylesheet" href="css/main.css">
+  <script>(function(){var t=localStorage.getItem("lek_theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <style>
+    .svc-hero { background:var(--navy); padding:96px 0 100px; position:relative; overflow:hidden; }
+    .svc-hero::before { content:''; position:absolute; width:700px; height:700px; background:radial-gradient(circle,rgba(233,30,140,0.1),transparent 70%); top:-150px; right:-100px; }
+    .svc-hero h1 { font-size:clamp(48px,5vw,72px); letter-spacing:-2px; margin-bottom:24px; }
+    .svc-hero p { font-size:18px; color:rgba(255,255,255,.65); line-height:1.7; max-width:580px; }
+
+    /* tabs */
+    .tabs-nav { display:flex; gap:4px; background:rgba(255,255,255,.05); border-radius:100px; padding:4px; margin:56px 0 48px; width:fit-content; }
+    .tab-btn { padding:10px 24px; border-radius:100px; border:none; background:none; color:rgba(255,255,255,.6); font-family:var(--font-body); font-size:14px; font-weight:500; cursor:pointer; transition:all .22s; }
+    .tab-btn.active { background:var(--pink); color:#fff; }
+    .tab-btn:hover:not(.active) { color:#fff; background:rgba(255,255,255,.08); }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+
+    /* service detail */
+    .svc-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+    .svc-detail-visual { background:var(--navy-light); border-radius:32px; padding:48px; border:1px solid rgba(255,255,255,.08); aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:80px; }
+    .svc-detail-h2 { font-size:clamp(28px,3vw,44px); margin-bottom:20px; }
+    .svc-detail-p { font-size:16px; color:rgba(255,255,255,.65); line-height:1.75; margin-bottom:32px; }
+    .svc-feature-list { display:flex; flex-direction:column; gap:14px; margin-bottom:40px; }
+    .svc-feature { display:flex; gap:12px; align-items:flex-start; }
+    .svc-feature-dot { width:8px; height:8px; border-radius:50%; background:var(--pink); margin-top:7px; flex-shrink:0; }
+    .svc-feature-text { font-size:15px; color:rgba(255,255,255,.75); line-height:1.55; }
+
+    /* services cards grid */
+    .all-services { background:#fff; }
+    .svc-all-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .svc-all-card { border-radius:28px; padding:32px 26px; border:1px solid rgba(0,0,0,.08); background:#fff; transition:transform .22s,border-color .22s,box-shadow .22s; }
+    .svc-all-card:hover { transform:translateY(-4px); border-color:var(--pink); box-shadow:0 16px 48px rgba(233,30,140,.12); }
+    .sa-icon { font-size:36px; margin-bottom:16px; }
+    .sa-title { font-family:var(--font-heading); font-weight:700; font-size:18px; color:#000; margin-bottom:10px; }
+    .sa-body { font-size:14px; color:rgba(0,0,0,.6); line-height:1.65; margin-bottom:16px; }
+    .sa-link { font-size:13px; color:var(--pink); font-weight:600; }
+
+    /* pricing */
+    .pricing-section { background:var(--navy); }
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:56px; }
+    .price-card { border-radius:28px; padding:36px 28px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.03); transition:border-color .22s,transform .22s; }
+    .price-card:hover { border-color:var(--pink); transform:translateY(-4px); }
+    .price-card.featured { background:var(--purple-deep); border-color:var(--pink); }
+    .pc-badge { background:var(--pink); color:#fff; border-radius:100px; padding:4px 14px; font-size:11px; font-weight:700; display:inline-block; margin-bottom:20px; }
+    .pc-plan { font-family:var(--font-heading); font-weight:700; font-size:20px; margin-bottom:8px; }
+    .pc-price { font-family:var(--font-heading); font-weight:900; font-size:clamp(32px,3.5vw,48px); letter-spacing:-2px; margin-bottom:4px; }
+    .pc-period { font-size:13px; color:rgba(255,255,255,.45); margin-bottom:28px; }
+    .pc-features { display:flex; flex-direction:column; gap:12px; margin-bottom:32px; }
+    .pc-feature { display:flex; gap:10px; align-items:center; font-size:14px; color:rgba(255,255,255,.7); }
+    .pc-feature::before { content:'✓'; color:var(--pink); font-weight:700; font-size:13px; flex-shrink:0; }
+    .pc-feature.off { color:rgba(255,255,255,.3); }
+    .pc-feature.off::before { content:'×'; color:rgba(255,255,255,.2); }
+
+    /* FAQ */
+    .faq-section { background:#fff; }
+    .faq-list { display:flex; flex-direction:column; gap:0; margin-top:56px; border-top:1px solid rgba(0,0,0,.08); }
+    .accordion-item { border-bottom:1px solid rgba(0,0,0,.08); }
+    .accordion-header { display:flex; justify-content:space-between; align-items:center; padding:24px 0; cursor:pointer; font-family:var(--font-heading); font-weight:600; font-size:16px; color:#000; }
+    .accordion-header .icon { width:32px; height:32px; border-radius:50%; border:1.5px solid rgba(0,0,0,.15); display:grid; place-items:center; font-size:18px; transition:transform .3s; flex-shrink:0; }
+    .accordion-item.open .accordion-header .icon { transform:rotate(45deg); border-color:var(--pink); color:var(--pink); }
+    .accordion-body { max-height:0; overflow:hidden; transition:max-height .35s ease; }
+    .accordion-body-inner { padding:0 0 24px; font-size:15px; color:rgba(0,0,0,.65); line-height:1.75; }
+
+    @media(max-width:900px) {
+      .svc-detail-grid { grid-template-columns:1fr; }
+      .svc-all-grid,.pricing-grid { grid-template-columns:1fr; }
+      .tabs-nav { width:100%; overflow-x:auto; }
+    }
+    @media(max-width:600px) {
+      .svc-all-grid { grid-template-columns:1fr; }
+    }
+    @media(max-width:480px) {
+      .tabs-nav { gap:4px; }
+      .tab-btn { padding:8px 14px; font-size:12px; }
+    }
+  </style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- HERO -->
+<section class="svc-hero">
+  <div class="container">
+    <p class="label fade-up">Nos offres</p>
+    <h1 class="fade-up d1">Des services <span class="pink">Digitaux<br>360°</span> pour votre marque</h1>
+    <p class="fade-up d2">De la stratégie à l'exécution, nous couvrons l'ensemble de votre écosystème digital avec une équipe dédiée et des outils de pointe.</p>
+  </div>
+</section>
+
+<!-- SERVICE TABS -->
+<section class="section" style="background:var(--navy)">
+  <div class="container">
+    <div class="tabs">
+      <nav class="tabs-nav reveal">
+        <button class="tab-btn active" data-tab="kreative">Kreative</button>
+        <button class="tab-btn" data-tab="digital">Digital</button>
+        <button class="tab-btn" data-tab="tech">Tech</button>
+        <button class="tab-btn" data-tab="equipe">Équipe</button>
+      </nav>
+
+      <div data-panel="kreative" class="tab-panel active">
+        <div class="svc-detail-grid" id="kreative">
+          <div class="svc-detail-visual reveal">🎨</div>
+          <div class="reveal">
+            <p class="label">Identité &amp; Kreation</p>
+            <h2 class="svc-detail-h2">Expérience <span class="pink">Kreative</span></h2>
+            <p class="svc-detail-p">Construisez une identité visuelle forte et mémorable. Nos créatifs transforment votre vision en assets visuels qui parlent à votre audience et se démarquent dans un marché saturé.</p>
+            <div class="svc-feature-list">
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Identité visuelle complète (logo, charte graphique, brand book)</div></div>
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Création de contenus pour réseaux sociaux (Instagram, Facebook, LinkedIn)</div></div>
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Motion design et animations pour campagnes digitales</div></div>
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Production vidéo et direction artistique</div></div>
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Espace client pour valider et télécharger vos livrables</div></div>
+            </div>
+            <a href="kontact.html" class="btn btn-primary">Démarrer un projet →</a>
+          </div>
+        </div>
+      </div>
+
+      <div data-panel="digital" class="tab-panel">
+        <div class="svc-detail-grid" id="digital">
+          <div class="svc-detail-visual reveal">📊</div>
+          <div class="reveal">
+            <p class="label">Stratégie &amp; Performance</p>
+            <h2 class="svc-detail-h2">Transformation <span class="pink">Digitale</span></h2>
+            <p class="svc-detail-p">Maximisez votre présence digitale avec une stratégie data-driven. Nous gérons vos kampagnes, analysons les performances et optimisons en continu pour des résultats mesurables.</p>
+            <div class="svc-feature-list">
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Stratégie réseaux sociaux et gestion de communauté</div></div>
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Publicité digitale (Facebook Ads, Instagram Ads, Google Ads)</div></div>
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">SEO, content marketing et inbound marketing</div></div>
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Email marketing et automation</div></div>
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Reporting mensuel détaillé avec recommandations</div></div>
+            </div>
+            <a href="kontact.html" class="btn btn-primary">Démarrer un projet →</a>
+          </div>
+        </div>
+      </div>
+
+      <div data-panel="tech" class="tab-panel">
+        <div class="svc-detail-grid" id="tech">
+          <div class="svc-detail-visual reveal">⚙️</div>
+          <div class="reveal">
+            <p class="label">Développement &amp; Intégration</p>
+            <h2 class="svc-detail-h2">Intégration <span class="pink">Tech</span></h2>
+            <p class="svc-detail-p">Des solutions techniques sur mesure pour automatiser, intégrer et scaler votre infrastructure digitale. Notre équipe tech construit des outils qui font vraiment la différence.</p>
+            <div class="svc-feature-list">
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Développement web et applications mobiles</div></div>
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Intégration API et connectivité systèmes</div></div>
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Automatisation de workflows et processus métier</div></div>
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">CRM, e-commerce et solutions de paiement mobiles</div></div>
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Dashboards et tableaux de bord personnalisés</div></div>
+            </div>
+            <a href="kontact.html" class="btn btn-primary">Démarrer un projet →</a>
+          </div>
+        </div>
+      </div>
+
+      <div data-panel="equipe" class="tab-panel">
+        <div class="svc-detail-grid">
+          <div class="svc-detail-visual reveal">👥</div>
+          <div class="reveal">
+            <p class="label">Expertise Humaine</p>
+            <h2 class="svc-detail-h2">Équipe <span class="pink">Dédiée</span></h2>
+            <p class="svc-detail-p">Accédez à une équipe complète sans les contraintes du recrutement. Nos experts s'intègrent à votre équipe et portent vos ambitions comme les leurs.</p>
+            <div class="svc-feature-list">
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Chef de projet dédié disponible 6j/7</div></div>
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Équipe pluridisciplinaire (créatifs, stratèges, développeurs)</div></div>
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Konsultation stratégique mensuelle avec le management</div></div>
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Formation et transfert de compétences</div></div>
+              <div class="svc-feature"><div class="svc-feature-dot"></div><div class="svc-feature-text">Accès à notre réseau de partenaires et fournisseurs</div></div>
+            </div>
+            <a href="kontact.html" class="btn btn-primary">Démarrer un projet →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL SERVICES -->
+<section class="section all-services">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="label" style="justify-content:center;color:var(--pink)">Tous nos services</p>
+      <h2 class="display-md" style="color:#000">Ce qu'on fait <span style="color:var(--pink)">pour vous</span></h2>
+    </div>
+    <div class="svc-all-grid mt-48">
+      <div class="svc-all-card reveal" id="marques">
+        <div class="sa-icon">🏢</div>
+        <div class="sa-title">Marques &amp; Entreprises</div>
+        <p class="sa-body">Stratégies digitales sur mesure pour les grandes marques qui veulent dominer leur marché.</p>
+        <a href="kontact.html" class="sa-link">En savoir plus →</a>
+      </div>
+      <div class="svc-all-card reveal" id="startups">
+        <div class="sa-icon">🚀</div>
+        <div class="sa-title">Startups &amp; Scale-ups</div>
+        <p class="sa-body">Accélération de croissance et acquisition d'utilisateurs pour les entreprises en pleine expansion.</p>
+        <a href="kontact.html" class="sa-link">En savoir plus →</a>
+      </div>
+      <div class="svc-all-card reveal" id="entreprises">
+        <div class="sa-icon">📈</div>
+        <div class="sa-title">E-commerce</div>
+        <p class="sa-body">Création de boutiques en ligne, optimisation des conversions et stratégies d'acquisition client.</p>
+        <a href="kontact.html" class="sa-link">En savoir plus →</a>
+      </div>
+      <div class="svc-all-card reveal" id="agences">
+        <div class="sa-icon">🤝</div>
+        <div class="sa-title">Agences &amp; Intermédiaires</div>
+        <p class="sa-body">Partenariats de sous-traitance et white-label pour les agences qui veulent élargir leur offre.</p>
+        <a href="kontact.html" class="sa-link">En savoir plus →</a>
+      </div>
+      <div class="svc-all-card reveal">
+        <div class="sa-icon">🎨</div>
+        <div class="sa-title">Créateurs &amp; Talents</div>
+        <p class="sa-body">Personal branding, monétisation de contenu et stratégie digitale pour les créateurs, influenceurs et talents.</p>
+        <a href="kontact.html" class="sa-link">En savoir plus →</a>
+      </div>
+      <div class="svc-all-card reveal">
+        <div class="sa-icon">🎓</div>
+        <div class="sa-title">Formation</div>
+        <p class="sa-body">Ateliers et formations en marketing digital pour vos équipes internes. Webinaires et guides pratiques.</p>
+        <a href="ressources.html" class="sa-link">Voir les formations →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing-section">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="label" style="justify-content:center">Investissez dans votre croissance</p>
+      <h2 class="display-md">Nos <span class="pink">Offres</span></h2>
+      <p style="font-size:16px;color:rgba(255,255,255,.55);max-width:520px;margin:16px auto 0;line-height:1.7">Des forfaits adaptés à chaque taille d'ambition. Tous incluent un accompagnement dédié.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="pc-plan">Starter</div>
+        <div class="pc-price">Sur mesure</div>
+        <div class="pc-period">Devis personnalisé</div>
+        <div class="pc-features">
+          <div class="pc-feature">Identité visuelle de base</div>
+          <div class="pc-feature">Gestion 2 réseaux sociaux</div>
+          <div class="pc-feature">8 posts/mois</div>
+          <div class="pc-feature">Rapport mensuel</div>
+          <div class="pc-feature class">1 campagne publicitaire/mois</div>
+          <div class="pc-feature off">Équipe dédiée</div>
+          <div class="pc-feature off">Développement tech</div>
+        </div>
+        <a href="kontact.html" class="btn btn-outline btn-sm" style="width:100%;justify-content:center">Demander un devis</a>
+      </div>
+      <div class="price-card featured reveal">
+        <div class="pc-badge">⭐ Recommandé</div>
+        <div class="pc-plan">Growth</div>
+        <div class="pc-price">Sur mesure</div>
+        <div class="pc-period">Le plus populaire</div>
+        <div class="pc-features">
+          <div class="pc-feature">Identité visuelle complète</div>
+          <div class="pc-feature">Gestion 4 réseaux sociaux</div>
+          <div class="pc-feature">20 posts/mois</div>
+          <div class="pc-feature">Rapport hebdomadaire</div>
+          <div class="pc-feature">3 campagnes/mois</div>
+          <div class="pc-feature">Account manager dédié</div>
+          <div class="pc-feature off">Développement tech</div>
+        </div>
+        <a href="kontact.html" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">Démarrer maintenant</a>
+      </div>
+      <div class="price-card reveal">
+        <div class="pc-plan">Enterprise</div>
+        <div class="pc-price">Sur mesure</div>
+        <div class="pc-period">Pour les grandes ambitions</div>
+        <div class="pc-features">
+          <div class="pc-feature">Tout Growth +</div>
+          <div class="pc-feature">Développement web/app</div>
+          <div class="pc-feature">Intégration tech sur mesure</div>
+          <div class="pc-feature">Équipe dédiée complète</div>
+          <div class="pc-feature">Konsultation stratégique</div>
+          <div class="pc-feature">Formation équipes internes</div>
+          <div class="pc-feature">Support prioritaire 24/7</div>
+        </div>
+        <a href="kontact.html" class="btn btn-outline btn-sm" style="width:100%;justify-content:center">Nous contacter</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="label" style="color:var(--pink)">Questions fréquentes</p>
+      <h2 class="display-md" style="color:#000;max-width:560px">Tout ce que vous voulez <span style="color:var(--pink)">savoir</span></h2>
+    </div>
+    <div class="faq-list mt-48">
+      <div class="accordion-item reveal">
+        <div class="accordion-header">Combien de temps pour démarrer un projet ? <span class="icon">+</span></div>
+        <div class="accordion-body"><div class="accordion-body-inner">Après notre premier échange, nous pouvons démarrer sous 5 à 7 jours ouvrables. Pour les projets urgents, une accélération est possible. La première étape est toujours un appel de découverte de 30 minutes, gratuit et sans engagement.</div></div>
+      </div>
+      <div class="accordion-item reveal">
+        <div class="accordion-header">Travaillez-vous avec des entreprises hors Côte d'Ivoire ? <span class="icon">+</span></div>
+        <div class="accordion-body"><div class="accordion-body-inner">Absolument. Nous intervenons dans toute l'Afrique francophone et au-delà. Notre équipe est habituée au travail à distance et aux décalages horaires. Nous avons des clients au Sénégal, Mali, Burkina Faso, Guinée, Cameroun et en France.</div></div>
+      </div>
+      <div class="accordion-item reveal">
+        <div class="accordion-header">Comment se passe le suivi et le reporting ? <span class="icon">+</span></div>
+        <div class="accordion-body"><div class="accordion-body-inner">Chaque client dispose d'un tableau de bord en ligne actualisé en temps réel. Nous organisons des points réguliers selon la formule choisie (hebdomadaire ou mensuelle) et vous recevez un rapport complet avec analyses et recommandations.</div></div>
+      </div>
+      <div class="accordion-item reveal">
+        <div class="accordion-header">Quelle est votre politique de confidentialité ? <span class="icon">+</span></div>
+        <div class="accordion-body"><div class="accordion-body-inner">Tous nos clients signent un accord de confidentialité (NDA). Nous ne partageons jamais vos informations stratégiques, vos données ou vos contenus avec des tiers. La konfidentialité est une valeur fondamentale chez Le K.</div></div>
+      </div>
+      <div class="accordion-item reveal">
+        <div class="accordion-header">Proposez-vous des contrats sans engagement ? <span class="icon">+</span></div>
+        <div class="accordion-body"><div class="accordion-body-inner">Nos formules de gestion continue sont en contrat mensuel renouvelable. Pour les projets one-shot (création d'identité visuelle, développement web), des contrats à la mission sont disponibles. Nous préférons vous garder par la qualité de notre travail, pas par des clauses contractuelles contraignantes.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="background:var(--navy);padding-bottom:100px">
+  <div class="container">
+    <div style="background:var(--purple-deep);border-radius:40px;padding:64px;text-align:center;position:relative;overflow:hidden;" class="reveal">
+      <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(233,30,140,.15),transparent 60%)"></div>
+      <p class="label" style="justify-content:center;position:relative;z-index:1">Prêt à démarrer ?</p>
+      <h2 style="font-size:clamp(32px,3.5vw,52px);position:relative;z-index:1;margin-bottom:16px">Parlons de votre <span class="pink">projet</span></h2>
+      <p style="font-size:16px;color:rgba(255,255,255,.6);position:relative;z-index:1;margin-bottom:36px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7">30 minutes de konsultation gratuite. Pas de discours commercial, juste un échange honnête sur vos objectifs.</p>
+      <div style="display:flex;gap:12px;justify-content:center;position:relative;z-index:1;flex-wrap:wrap;">
+        <a href="kontact.html" class="btn btn-primary btn-lg">Réserver ma konsultation →</a>
+        <a href="realisations.html" class="btn btn-outline">Voir nos réalisations</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="js/components.js"></script>
+</body>
+</html>

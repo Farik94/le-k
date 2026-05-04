@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le K — Performance Digitale | Agence Digitale Abidjan</title>
+  <meta name="description" content="Le K — Agence de communication digitale 360°. Stratégie, contenu, diffusion au K par K. Abidjan.">
+  <meta property="og:title" content="Le K — Performance Digitale">
+  <meta property="og:image" content="assets/og/og-image.svg">
+  <link rel="stylesheet" href="css/main.css">
+  <script>
+    /* ── Theme init: runs before paint to prevent flash ── */
+    (function(){
+      var t = localStorage.getItem('lek_theme') ||
+              (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    /* ══ LIGHT THEME OVERRIDES ══════════════════════════════════════ */
+    [data-theme="light"] .hero-wrap { background: #c8c2be; }
+    [data-theme="light"] .hero-h1 { color: #1c1c25; }
+    [data-theme="light"] .hero-sub { color: rgba(28,28,37,.6); }
+    [data-theme="light"] .hero-eyebrow { color: rgba(28,28,37,.5); }
+    [data-theme="light"] .hero-left::before { background: radial-gradient(ellipse 70% 60% at 20% 50%, rgba(233,30,140,.08) 0%, transparent 70%); }
+    [data-theme="light"] .avatar { border-color: #c8c2be; }
+    [data-theme="light"] .reviews-label { color: rgba(28,28,37,.7); }
+    [data-theme="light"] .reviews-count { color: rgba(28,28,37,.45); }
+    
+    [data-theme="light"] .approche-section { background: #fff; }
+    [data-theme="light"] .approche-head h2 { color: #18141e; }
+    [data-theme="light"] .approche-desc { color: rgba(28,28,37,.6); }
+    [data-theme="light"] .appr-card.dark-maroon { background: #f7f2f5; border: 1px solid rgba(0,0,0,.08); }
+    [data-theme="light"] .appr-card.dark-navy { background: #f3f3f7; border: 1px solid rgba(0,0,0,.06); }
+    [data-theme="light"] .appr-body { color: rgba(28,28,37,.6); }
+    [data-theme="light"] .appr-title { color: #18141e; }
+    [data-theme="light"] .appr-ico { background: rgba(0,0,0,.08); }
+    [data-theme="light"] .btn-dark { background: #18141e !important; color: #fff !important; }
+    
+    [data-theme="light"] .marquee-band-k { background: #f0f0f2; border-color: rgba(0,0,0,.06); }
+    [data-theme="light"] .marquee-item-k { color: rgba(28,28,37,.5); }
+    
+    /* ── Pourquoi — Light mode ── */
+    [data-theme="light"] .pourquoi-section { background: #f5f5f7; }
+    [data-theme="light"] .pourquoi-head h2 { color: #18141e; }
+    [data-theme="light"] .pourquoi-head p { color: rgba(28,28,37,.62); }
+    [data-theme="light"] .pourquoi-card {
+      background: #fff;
+      border-color: rgba(233,30,140,.13);
+      box-shadow: 0 2px 10px rgba(28,28,37,.06), 0 8px 28px rgba(28,28,37,.04);
+    }
+    [data-theme="light"] .pourquoi-card:hover {
+      background: #fff;
+      border-color: rgba(233,30,140,.26);
+      box-shadow: 0 8px 32px rgba(233,30,140,.09), 0 2px 8px rgba(28,28,37,.07);
+    }
+    [data-theme="light"] .pourquoi-card h3 { color: #18141e; }
+    [data-theme="light"] .pourquoi-card p { color: rgba(28,28,37,.6); }
+    [data-theme="light"] .pourquoi-ico {
+      background: linear-gradient(135deg, rgba(233,30,140,.09) 0%, rgba(233,30,140,.03) 100%);
+      border-color: rgba(233,30,140,.15);
+    }
+    [data-theme="light"] .pourquoi-bottom { border-color: rgba(28,28,37,.1); }
+    [data-theme="light"] .pourquoi-bottom h3 { color: #18141e; }
+    [data-theme="light"] .pourquoi-bullet p { color: rgba(28,28,37,.72); }
+    [data-theme="light"] .pourquoi-bullet-ico {
+      background: rgba(233,30,140,.07);
+      border-color: rgba(233,30,140,.13);
+    }
+    [data-theme="light"] .pourquoi-img {
+      box-shadow:
+        0 24px 56px rgba(28,28,37,.22),
+        0 6px 18px rgba(28,28,37,.14),
+        0 0 0 1px rgba(28,28,37,.06);
+    }
+    
+    [data-theme="light"] .contact-section { background: #f5f5f7; }
+    [data-theme="light"] .contact-form-wrap { background: #fff; border-color: rgba(0,0,0,.08); }
+    [data-theme="light"] .contact-form-wrap h3 { color: #1c1c25; }
+
+    /* ══ HERO ══════════════════════════════════════════ */
+    .hero-wrap {
+      background: #0d0a12;
+      position: relative;
+      overflow: visible; /* 3D effect: image bleeds into next section */
+      z-index: 2;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      min-height: 100vh; /* full bleed — nav overlays from top */
+      gap: 0;
+    }
+    .hero-left {
+      padding: 116px 0 80px; /* 72px nav + 44px breathing room */
+      position: relative;
+    }
+    /* Subtle pink glow behind text */
+    .hero-left::before {
+      content: '';
+      position: absolute;
+      inset: -60px;
+      background: radial-gradient(ellipse 70% 60% at 20% 50%, rgba(233,30,140,.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-left > * { position: relative; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: rgba(255,255,255,.45); font-size: 12px; font-weight: 500;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    .hero-eyebrow span {
+      display: inline-block; width: 24px; height: 1px;
+      background: var(--pink); vertical-align: middle;
+    }
+    .hero-h1 {
+      font-size: clamp(44px, 4.2vw, 70px);
+      line-height: 1.0; letter-spacing: -0.04em;
+      font-weight: 900;
+      color: #fff; margin-bottom: 28px;
+      max-width: 580px;
+    }
+    .hero-h1 .pink { color: var(--pink); }
+    .hero-sub {
+      font-size: 16px; color: rgba(255,255,255,.55);
+      line-height: 1.75; max-width: 420px; margin-bottom: 44px;
+    }
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px;
+    }
+    /* ── Hero KPIs strip ── */
+    .hero-kpis {
+      display: flex; align-items: center; gap: 0;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px;
+      padding: 14px 20px;
+      width: fit-content;
+    }
+    .hero-kpi { text-align: center; padding: 0 16px; }
+    .hero-kpi-num {
+      display: block;
+      font-family: var(--font-heading); font-weight: 900;
+      font-size: 22px; color: var(--pink); line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .hero-kpi-label {
+      display: block; font-size: 11px; color: rgba(255,255,255,.5);
+      margin-top: 4px; white-space: nowrap; letter-spacing: .3px;
+    }
+    .hero-kpi-sep {
+      width: 1px; height: 32px; background: rgba(255,255,255,.15); flex-shrink: 0;
+    }
+    [data-theme="light"] .hero-kpis {
+      background: rgba(0,0,0,.06);
+      border-color: rgba(0,0,0,.1);
+    }
+    [data-theme="light"] .hero-kpi-label { color: rgba(24,20,30,.5); }
+
+    /* Hero right — image container */
+    .hero-right {
+      display: flex; align-items: flex-end; justify-content: center;
+      position: relative;
+      overflow: visible;
+      z-index: 3;
+      align-self: stretch;
+    }
+    .hero-photo {
+      height: calc(100vh - 72px);
+      object-fit: contain;
+      object-position: bottom center;
+      position: relative;
+      z-index: 3;
+      max-width: 100%;
+      filter: drop-shadow(0 32px 48px rgba(0,0,0,.45));
+    }
+    .hero-fc {
+      position: absolute; border-radius: 18px;
+    }
+
+    /* ── Floating card: Social analytics sparkline (left) ── */
+    .fc-clients {
+      top: 40%; left: -10px;
+      transform: translateY(-50%);
+      background: rgba(10,7,18,.82);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,.12);
+      min-width: 192px; z-index: 4;
+      padding: 15px 16px;
+    }
+    .fc-card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; gap: 6px;
+    }
+    .fc-card-label {
+      font-size: 10px; color: rgba(255,255,255,.5);
+      font-weight: 600; letter-spacing: .6px; text-transform: uppercase;
+    }
+    .fc-badge {
+      font-size: 9px; font-weight: 700; color: #4ade80;
+      background: rgba(74,222,128,.12); border: 1px solid rgba(74,222,128,.28);
+      border-radius: 100px; padding: 2px 7px; white-space: nowrap;
+    }
+    .fc-sparkline { margin: 4px 0 10px; }
+    .fc-metric {
+      font-family: var(--font-heading); font-weight: 900;
+      font-size: 20px; color: #fff; line-height: 1; letter-spacing: -.5px;
+    }
+    .fc-metric span {
+      font-size: 10px; color: rgba(255,255,255,.4);
+      font-weight: 400; font-family: var(--font-body); margin-left: 3px;
+    }
+
+    /* ── Floating card: Campaign performance (bottom right) ── */
+    .fc-revenue {
+      bottom: 155px; right: 8px;
+      background: rgba(10,7,18,.82);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,.1);
+      min-width: 196px; z-index: 4;
+      padding: 15px 16px;
+    }
+    .fc-rev-title {
+      font-size: 10px; color: rgba(255,255,255,.5);
+      font-weight: 600; letter-spacing: .6px; text-transform: uppercase;
+      margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+    }
+    .fc-rev-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pink); flex-shrink: 0; animation: glow-pulse 2s ease-in-out infinite; }
+    .fc-prog-rows { display: flex; flex-direction: column; gap: 7px; }
+    .fc-prog-row { display: flex; align-items: center; gap: 7px; }
+    .fc-prog-key { font-size: 9px; color: rgba(255,255,255,.42); width: 44px; flex-shrink: 0; letter-spacing: .2px; }
+    .fc-prog-track { flex: 1; height: 4px; background: rgba(255,255,255,.08); border-radius: 4px; overflow: hidden; }
+    .fc-prog-fill { height: 100%; border-radius: 4px; background: rgba(255,255,255,.3); }
+    .fc-prog-fill.pink { background: var(--pink); }
+    .fc-prog-val { font-size: 9px; color: rgba(255,255,255,.7); font-weight: 700; width: 26px; text-align: right; flex-shrink: 0; }
+    .fc-roi-row {
+      margin-top: 10px; padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .fc-roi-label { font-size: 9px; color: rgba(255,255,255,.38); letter-spacing: .3px; text-transform: uppercase; }
+    .fc-roi-val { font-family: var(--font-heading); font-weight: 900; font-size: 18px; color: var(--pink); letter-spacing: -.5px; }
+
+    @media (max-width: 1100px) {
+      /* Show floating cards on smaller screens instead of hiding */
+      .hero-fc { display: block; }
+      .fc-clients { position: static; transform: none; margin: 24px 0 0; }
+      .fc-revenue { position: static; transform: none; margin: 16px 0 0; }
+    }
+
+    /* ══ APPROCHE ══════════════════════════════════════ */
+    .approche-section {
+      background: #0d0a12;
+      padding: 100px 0;
+      position: relative;
+      z-index: 1;
+    }
+    /* Asymmetric editorial header: title left, desc+cta right */
+    .approche-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+      margin-bottom: 72px;
+    }
+    .approche-head h2 {
+      font-size: clamp(34px, 3.5vw, 56px);
+      color: #fff; letter-spacing: -2px; line-height: 1.06;
+    }
+    .approche-head h2 .pink { color: var(--pink); }
+    .approche-label { color: var(--pink); font-size: 11px; font-weight: 700;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+    .approche-label::before { content: ''; width: 20px; height: 1.5px; background: var(--pink); }
+    .approche-desc { font-size: 15px; color: rgba(255,255,255,.55); line-height: 1.8; margin-bottom: 28px; max-width: 400px; }
+    .approche-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .appr-card {
+      border-radius: 24px; padding: 40px 36px;
+      display: flex; flex-direction: column; gap: 16px;
+      transition: transform .25s, box-shadow .25s;
+      min-height: 250px; cursor: default;
+    }
+    .appr-card:hover { transform: translateY(-5px); box-shadow: 0 20px 48px rgba(0,0,0,.4); }
+    .appr-card.dark-maroon { background: #2d0a20; }
+    .appr-card.dark-navy { background: #0d0a18; }
+    .appr-ico {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.1);
+      flex-shrink: 0;
+      display: grid; place-items: center;
+    }
+    .appr-title {
+      font-family: var(--font-heading); font-weight: 700;
+      font-size: 16px; color: #fff;
+      border-left: 3px solid var(--pink);
+      padding-left: 12px;
+      line-height: 1.35;
+      margin-top: 4px;
+    }
+    .appr-body { font-size: 13.5px; color: rgba(255,255,255,.55); line-height: 1.75; flex: 1; }
+
+    /* ══ MARQUEE ══════════════════════════════════════ */
+    .marquee-band-k { background: #1a0d1e; overflow: hidden; padding: 20px 0; border-top: 1px solid rgba(255,255,255,.06); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .marquee-track-k { display: flex; white-space: nowrap; animation: marquee 32s linear infinite; }
+    .marquee-item-k {
+      flex-shrink: 0; padding: 0 40px;
+      font-family: var(--font-heading); font-weight: 800;
+      font-size: 24px; color: rgba(255,255,255,.7); letter-spacing: -.3px;
+    }
+    .marquee-sep { color: var(--pink); margin: 0 8px; font-size: 16px; }
+
+    /* ══ POURQUOI ══════════════════════════════════════ */
+    .pourquoi-section { background: #0b0a1e; padding: 120px 0 140px; }
+    .pourquoi-head { margin-bottom: 72px; max-width: 640px; }
+    .pourquoi-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--pink); margin-bottom: 20px;
+    }
+    .pourquoi-label::before { content: ''; width: 20px; height: 1.5px; background: var(--pink); }
+    .pourquoi-head h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(44px, 4.8vw, 70px); color: #fff;
+      letter-spacing: -2px; line-height: 1.04; margin-bottom: 24px;
+    }
+    .pourquoi-head p { font-size: 16px; color: rgba(255,255,255,.68); line-height: 1.78; max-width: 520px; }
+    /* 3 reason cards */
+    .pourquoi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+      margin-bottom: 0;
+    }
+    .pourquoi-card {
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(233,30,140,.1);
+      border-radius: 20px; padding: 36px 28px;
+      display: flex; flex-direction: column; gap: 18px; align-items: flex-start;
+      transition: all .3s cubic-bezier(.4, 0, .2, 1);
+      position: relative; overflow: hidden;
+    }
+    .pourquoi-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 100% 80% at 80% 0%, rgba(233,30,140,.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .pourquoi-card:hover {
+      background: rgba(255,255,255,.09);
+      border-color: rgba(233,30,140,.22);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(233,30,140,.09), 0 4px 16px rgba(0,0,0,.25);
+    }
+    .pourquoi-ico {
+      width: 48px; height: 48px; border-radius: 13px;
+      background: linear-gradient(135deg, rgba(233,30,140,.15) 0%, rgba(233,30,140,.05) 100%);
+      border: 1px solid rgba(233,30,140,.18);
+      display: grid; place-items: center; flex-shrink: 0;
+      position: relative; z-index: 1;
+    }
+    .pourquoi-ico svg { color: var(--pink); width: 22px; height: 22px; }
+    .pourquoi-card > div { position: relative; z-index: 1; }
+    .pourquoi-card h3 {
+      font-family: var(--font-heading); font-weight: 800; font-size: 18px; color: #fff;
+      letter-spacing: -.5px; margin-bottom: 10px; line-height: 1.25;
+    }
+    .pourquoi-card p {
+      font-size: 14.5px; color: rgba(255,255,255,.62); line-height: 1.7;
+    }
+    /* Section "Le digital ivoirien" */
+    .pourquoi-bottom {
+      border-top: 1px solid rgba(233,30,140,.08);
+      padding-top: 80px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .pourquoi-bottom h3 {
+      font-family: var(--font-heading);
+      font-size: clamp(34px, 3.8vw, 52px); color: #fff;
+      letter-spacing: -1.5px; margin-bottom: 32px; line-height: 1.06;
+    }
+    .pourquoi-bullets { display: flex; flex-direction: column; gap: 28px; }
+    .pourquoi-bullet { display: flex; gap: 18px; align-items: flex-start; }
+    .pourquoi-bullet-ico {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(233,30,140,.09);
+      border: 1px solid rgba(233,30,140,.14);
+      display: grid; place-items: center; flex-shrink: 0; margin-top: 1px;
+      color: var(--pink);
+    }
+    .pourquoi-bullet-ico svg { width: 18px; height: 18px; }
+    .pourquoi-bullet p { font-size: 15.5px; color: rgba(255,255,255,.78); line-height: 1.68; font-weight: 500; }
+    /* Visuel — même pattern que .cpk-visual/.cpk-img (contact) */
+    .pourquoi-visual {
+      overflow: visible;
+      height: 460px;
+      background: transparent;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+    }
+    .pourquoi-img {
+      width: 100%;
+      height: 118%;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 20px;
+      display: block;
+      box-shadow:
+        0 32px 64px rgba(0,0,0,.55),
+        0 8px 24px rgba(0,0,0,.35),
+        0 0 0 1px rgba(255,255,255,.04);
+    }
+
+    /* ══ TÉMOIGNAGES ══════════════════════════════════ */
+    .testi-section {
+      background: #0d0a12;
+      padding: 100px 0;
+    }
+    .testi-head { margin-bottom: 64px; }
+    .testi-title {
+      font-size: clamp(34px, 3.8vw, 58px);
+      color: #fff; letter-spacing: -2px; line-height: 1.04;
+      margin-top: 12px;
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .testi-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 24px;
+      padding: 36px 32px;
+      display: flex; flex-direction: column; gap: 20px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .testi-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 48px rgba(0,0,0,.35);
+    }
+    .testi-card--accent {
+      background: var(--pink);
+      border-color: transparent;
+    }
+    .testi-stars { font-size: 14px; color: #f59e0b; letter-spacing: 2px; }
+    .testi-card--accent .testi-stars { color: rgba(255,255,255,.8); }
+    .testi-quote {
+      font-size: 14.5px; color: rgba(255,255,255,.7);
+      line-height: 1.75; flex: 1;
+      font-style: italic;
+    }
+    .testi-card--accent .testi-quote { color: rgba(255,255,255,.92); }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(233,30,140,.2);
+      border: 1.5px solid rgba(233,30,140,.4);
+      display: grid; place-items: center;
+      font-family: var(--font-heading); font-weight: 900;
+      font-size: 17px; color: var(--pink);
+      flex-shrink: 0;
+    }
+    .testi-card--accent .testi-avatar {
+      background: rgba(255,255,255,.2);
+      border-color: rgba(255,255,255,.4);
+      color: #fff;
+    }
+    .testi-name {
+      font-family: var(--font-heading); font-weight: 700;
+      font-size: 14px; color: #fff; margin-bottom: 2px;
+    }
+    .testi-role { font-size: 12px; color: rgba(255,255,255,.5); letter-spacing: .3px; }
+    .testi-card--accent .testi-role { color: rgba(255,255,255,.75); }
+    /* Light mode */
+    [data-theme="light"] .testi-section { background: #fff; }
+    [data-theme="light"] .testi-title { color: #18141e; }
+    [data-theme="light"] .testi-card {
+      background: #f5f5f7; border-color: rgba(0,0,0,.06);
+    }
+    /* Keep accent card always pink in both modes */
+    [data-theme="light"] .testi-card--accent {
+      background: var(--pink); border-color: transparent;
+    }
+    [data-theme="light"] .testi-quote { color: rgba(28,28,37,.65); }
+    [data-theme="light"] .testi-name { color: #18141e; }
+    [data-theme="light"] .testi-role { color: rgba(28,28,37,.5); }
+    [data-theme="light"] .testi-card--accent .testi-name,
+    [data-theme="light"] .testi-card--accent .testi-role,
+    [data-theme="light"] .testi-card--accent .testi-quote { color: #fff; }
+    /* ══ NOS CLIENTS ═════════════════════════════════ */
+    .clients-section {
+      background: #0b0914;
+      padding: 52px 0;
+      border-top: 1px solid rgba(255,255,255,.06);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .clients-inner {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 28px;
+    }
+    .clients-eyebrow {
+      font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: rgba(255,255,255,.28);
+      white-space: nowrap;
+    }
+    .clients-logos {
+      display: flex; align-items: center; justify-content: center;
+      gap: 40px; flex-wrap: wrap;
+    }
+    /* Boîte uniforme pour chaque logo */
+    .client-logo-wrap {
+      width: 120px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .client-logo {
+      max-width: 100%; max-height: 100%;
+      width: auto; height: auto;
+      object-fit: contain;
+      filter: grayscale(1) brightness(2) opacity(.55);
+      transition: filter .3s, transform .3s;
+    }
+    .client-logo:hover { filter: grayscale(0) brightness(1) opacity(1); transform: scale(1.06); }
+    /* Light mode clients */
+    [data-theme="light"] .clients-section { background: #f0f0f4; border-color: rgba(0,0,0,.06); }
+    [data-theme="light"] .clients-eyebrow { color: rgba(28,28,37,.35); }
+    [data-theme="light"] .client-logo { filter: grayscale(1) brightness(.15) opacity(.4); }
+    [data-theme="light"] .client-logo:hover { filter: grayscale(0) brightness(1) opacity(1); }
+
+    /* ══ NOS TRAVAUX — ONGLETS ════════════════════════ */
+    /* Barre d'onglets */
+    .travaux-tabs {
+      display: flex; gap: 4px;
+      background: rgba(255,255,255,.07);
+      border-radius: 14px; padding: 5px;
+      width: fit-content; margin-bottom: 28px;
+    }
+    .travaux-tab {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 22px; border-radius: 10px;
+      border: none; cursor: pointer;
+      background: transparent; color: rgba(255,255,255,.5);
+      font-size: 13px; font-weight: 600; letter-spacing: .3px;
+      font-family: var(--font-heading);
+      transition: background .2s, color .2s, box-shadow .2s;
+    }
+    .travaux-tab.active {
+      background: var(--pink); color: #fff;
+      box-shadow: 0 4px 16px rgba(233,30,140,.35);
+    }
+    .travaux-tab:hover:not(.active) {
+      background: rgba(255,255,255,.09); color: rgba(255,255,255,.85);
+    }
+    .travaux-tab svg { width: 15px; height: 15px; flex-shrink: 0; }
+    /* Panneaux */
+    .travaux-panel { display: none; }
+    .travaux-panel.active { display: block; }
+    /* Light mode onglets */
+    [data-theme="light"] .travaux-tabs { background: rgba(0,0,0,.07); }
+    [data-theme="light"] .travaux-tab { color: rgba(28,28,37,.5); }
+    [data-theme="light"] .travaux-tab:hover:not(.active) { background: rgba(0,0,0,.08); color: rgba(28,28,37,.8); }
+
+    /* Grille sociale : 5 portraits en ligne */
+    .travaux-social-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+    }
+    .travaux-social-item {
+      border-radius: 14px; overflow: hidden; aspect-ratio: 9/19;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .travaux-social-item:hover { transform: translateY(-5px) scale(1.015); box-shadow: 0 24px 52px rgba(0,0,0,.5); }
+    .travaux-social-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* Grille web : 2 paysages par ligne */
+    .travaux-web-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+    }
+    .travaux-web-item {
+      border-radius: 14px; overflow: hidden; aspect-ratio: 16/10;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .travaux-web-item:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(0,0,0,.45); }
+    .travaux-web-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* Light mode grilles */
+    [data-theme="light"] .travaux-social-item,
+    [data-theme="light"] .travaux-web-item { background: #f5f5f7; border-color: rgba(0,0,0,.06); }
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .travaux-social-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    }
+    @media (max-width: 900px) {
+      .clients-inner { gap: 20px; }
+      .clients-logos { gap: 24px; }
+      .client-logo-wrap { width: 100px; height: 40px; }
+      .travaux-web-grid { gap: 14px; }
+    }
+    @media (max-width: 600px) {
+      .travaux-social-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .travaux-web-grid { grid-template-columns: 1fr; gap: 12px; }
+      .clients-inner { gap: 16px; }
+      .clients-logos { gap: 16px; max-width: 240px; }
+      .client-logo-wrap { width: 100px; height: 40px; }
+      .travaux-tab { padding: 8px 16px; font-size: 12px; }
+    }
+
+    /* ══ SCROLL TO TOP ═════════════════════════════════ */
+    .scroll-top {
+      position: fixed; bottom: 32px; right: 32px;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--pink);
+      border: none; cursor: pointer;
+      display: grid; place-items: center;
+      opacity: 0; transform: translateY(12px);
+      transition: opacity .3s, transform .3s, background .2s, box-shadow .2s;
+      z-index: 500;
+      box-shadow: 0 4px 16px rgba(233,30,140,.4);
+    }
+    .scroll-top.visible { opacity: 1; transform: translateY(0); }
+    .scroll-top:hover { background: var(--pink-dark); box-shadow: 0 6px 24px rgba(233,30,140,.55); }
+    .scroll-top svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ══ PROCESSUS ════════════════════════════════════ */
+    .process-section {
+      background: #0d0a12;
+      padding: 100px 0;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .process-head { margin-bottom: 64px; }
+    .process-title {
+      font-size: clamp(32px, 3.5vw, 54px);
+      color: #fff; letter-spacing: -2px; line-height: 1.06;
+      margin-top: 12px;
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    /* Horizontal line connecting steps */
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 56px; /* center of icon */
+      left: calc(12.5% + 28px); /* start after first icon center */
+      right: calc(12.5% + 28px); /* end before last icon center */
+      height: 1px;
+      background: linear-gradient(90deg,
+        rgba(233,30,140,.6) 0%,
+        rgba(233,30,140,.2) 50%,
+        rgba(233,30,140,.6) 100%
+      );
+      pointer-events: none;
+    }
+    .process-step {
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+      padding: 0 20px;
+      position: relative;
+    }
+    .process-num {
+      font-family: var(--font-heading); font-weight: 900;
+      font-size: 11px; color: var(--pink);
+      letter-spacing: 1.5px; margin-bottom: 12px;
+    }
+    .process-connector { display: none; }
+    .process-ico {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: rgba(233,30,140,.12);
+      border: 1px solid rgba(233,30,140,.25);
+      display: grid; place-items: center;
+      margin-bottom: 20px;
+      flex-shrink: 0;
+      position: relative; z-index: 1;
+    }
+    .process-step-title {
+      font-family: var(--font-heading); font-weight: 700;
+      font-size: 15px; color: #fff; margin-bottom: 10px;
+      letter-spacing: -.3px;
+    }
+    .process-step-body {
+      font-size: 13.5px; color: rgba(255,255,255,.5);
+      line-height: 1.65;
+    }
+    [data-theme="light"] .process-section { background: #f5f5f7; border-top-color: rgba(0,0,0,.06); }
+    [data-theme="light"] .process-title { color: #18141e; }
+    [data-theme="light"] .process-step-title { color: #18141e; }
+    [data-theme="light"] .process-step-body { color: rgba(28,28,37,.55); }
+    [data-theme="light"] .process-num { color: var(--pink); }
+    [data-theme="light"] .process-steps::before { background: linear-gradient(90deg, rgba(233,30,140,.5) 0%, rgba(233,30,140,.15) 50%, rgba(233,30,140,.5) 100%); }
+    [data-theme="light"] .process-ico { background: rgba(233,30,140,.08); border-color: rgba(233,30,140,.2); }
+
+    @media (max-width: 900px) {
+      .process-steps { grid-template-columns: repeat(2, 1fr); gap: 40px 20px; }
+      .process-steps::before { display: none; }
+    }
+    @media (max-width: 560px) {
+      .process-steps { grid-template-columns: 1fr; gap: 32px; }
+      .process-step { flex-direction: row; text-align: left; gap: 20px; }
+      .process-ico { flex-shrink: 0; margin-bottom: 0; }
+      .process-num { position: absolute; top: -18px; left: 0; }
+    }
+
+    /* ══ CONTACT ══════════════════════════════════════ */
+    .contact-section { background: #080810; padding: 100px 0; }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: stretch;
+    }
+    /* Pink card — 3D art direction: woman bleeds toward form */
+    .contact-pink-card {
+      background: var(--pink); border-radius: 28px;
+      display: flex; flex-direction: column;
+      position: relative;
+      overflow: visible;
+      z-index: 2;
+      box-shadow:
+        0 0 0 1px rgba(233,30,140,.18),
+        0 8px 32px rgba(233,30,140,.25),
+        0 32px 80px rgba(233,30,140,.18),
+        0 64px 120px rgba(0,0,0,.35);
+    }
+    .cpk-content { padding: 48px 40px 52px; flex: 1; }
+    .cpk-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: rgba(255,255,255,.75); margin-bottom: 20px;
+    }
+    .cpk-label::before { content: ''; width: 20px; height: 1.5px; background: rgba(255,255,255,.75); }
+    .cpk-content h2 {
+      font-size: clamp(30px, 3vw, 48px); color: #fff;
+      letter-spacing: -1.5px; margin-bottom: 18px; line-height: 1.08;
+    }
+    .cpk-content > p {
+      font-size: 14px; color: rgba(255,255,255,.85); line-height: 1.75; margin-bottom: 36px;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 16px; }
+    .contact-info-item { display: flex; gap: 14px; align-items: center; }
+    .contact-info-ico {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,.18);
+      display: grid; place-items: center; flex-shrink: 0;
+      color: #fff;
+    }
+    .contact-info-item span,
+    .contact-info-item a {
+      font-size: 14px; color: #fff; font-weight: 500; text-decoration: none;
+    }
+    .contact-info-item a:hover { text-decoration: underline; }
+    /* Brochure download link */
+    .cpk-dl-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 24px; color: rgba(255,255,255,.65); font-size: 13px;
+      font-weight: 600; border-bottom: 1px solid rgba(255,255,255,.3);
+      padding-bottom: 1px; text-decoration: none;
+      transition: color .2s, border-color .2s;
+    }
+    .cpk-dl-btn svg { opacity: .65; transition: opacity .2s; }
+    .cpk-dl-btn:hover { color: #fff; border-color: rgba(255,255,255,.7); }
+    .cpk-dl-btn:hover svg { opacity: 1; }
+    /* Woman: absolute, bleeds to the right toward the form */
+    .cpk-visual {
+      position: absolute;
+      bottom: 0;
+      right: -100px;
+      height: 390px;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .cpk-img {
+      height: 100%; width: auto; max-width: none;
+      object-fit: contain; object-position: bottom center;
+      display: block;
+      filter: drop-shadow(-14px 20px 36px rgba(0,0,0,.55));
+      border-radius: 0 0 28px 28px;
+    }
+    @media (max-width: 1100px) {
+      .cpk-visual { right: -48px; height: 330px; }
+    }
+    @media (max-width: 900px) {
+      /* Le overflow:hidden + border-radius de la carte clip le coin bas-droit */
+      .contact-pink-card { overflow: hidden; }
+      /* Espace vide en bas = zone exclusive de la silhouette
+         !important car les breakpoints 600/480 remettent le padding */
+      .cpk-content { padding-bottom: 300px !important; }
+      .cpk-visual {
+        position: absolute;
+        bottom: 0; right: 0;
+        height: 310px;
+        width: auto;
+        pointer-events: none;
+        z-index: 3;
+      }
+      .cpk-img { height: 100%; width: auto; border-radius: 0; }
+    }
+    /* Contact form — sits behind 3D woman on desktop */
+    .contact-form-wrap {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 28px; padding: 44px 40px;
+      position: relative; z-index: 1;
+    }
+    .contact-form-wrap h3 {
+      font-family: var(--font-heading); font-weight: 700;
+      font-size: 26px; color: #fff; margin-bottom: 32px; letter-spacing: -.5px;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* ══ RESPONSIVE ════════════════════════════════════ */
+    @media (max-width: 1100px) {
+      /* Show floating cards on smaller screens */
+      .fc-clients { position: static; transform: none; margin: 24px 0 0; min-width: auto; }
+      .fc-revenue { position: static; transform: none; margin: 16px 0 0; min-width: auto; }
+      .approche-head { gap: 48px; }
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 96px 0 52px; }
+      .hero-right {
+        order: 2; margin-top: 40px;
+        display: flex; flex-wrap: wrap;
+        justify-content: center; align-items: flex-start;
+        gap: 16px;
+      }
+      .hero-photo {
+        width: 100%; height: 420px;
+        object-fit: contain; object-position: center;
+      }
+      .fc-clients { position: static !important; transform: none !important; flex: 1; min-width: 155px; margin: 0; }
+      .fc-revenue { position: static !important; transform: none !important; flex: 1; min-width: 155px; margin: 0; }
+      .approche-section { padding: 80px 0; }
+      .approche-head { grid-template-columns: 1fr; gap: 20px; }
+      .approche-grid { grid-template-columns: repeat(2, 1fr); }
+      .pourquoi-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .pourquoi-bottom { grid-template-columns: 1fr; gap: 48px; }
+      .pourquoi-visual { height: 360px; }
+      .pourquoi-img { height: 100%; border-radius: 16px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media (max-width: 768px) {
+      :root { --gutter: 24px; }
+      .approche-section, .pourquoi-section, .contact-section { padding: 72px 0; }
+      .cf-row { grid-template-columns: 1fr; }
+      .pourquoi-bottom {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding-top: 56px;
+      }
+      .pourquoi-visual { height: 340px; }
+      .pourquoi-bottom h3 { margin-bottom: 24px; }
+      
+      /* Hero tablet adjustments */
+      .hero-left { padding: 88px 0 48px; }
+      .hero-h1 { font-size: clamp(32px, 7vw, 52px); max-width: 100%; }
+      .hero-sub { max-width: 100%; }
+      .hero-actions { gap: 8px; }
+      .hero-kpis { flex-wrap: wrap; }
+      .hero-right { margin-top: 36px; }
+      .hero-photo { height: 380px; }
+      .fc-clients { padding: 12px 14px; }
+      .fc-revenue { padding: 12px 14px; }
+      .fc-metric { font-size: 16px; }
+      
+      /* Approche tablet */
+      .approche-head { gap: 32px; margin-bottom: 48px; }
+      .approche-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .appr-card { padding: 28px 20px; }
+      
+      /* Marquee responsive */
+      .marquee-item-k { font-size: 18px; padding: 0 24px; }
+    }
+    @media (max-width: 600px) {
+      :root { --gutter: 18px; }
+      .hero-left { padding: 88px 0 28px; }
+      .hero-h1 { letter-spacing: -0.04em; font-size: clamp(28px, 6vw, 44px); }
+      .hero-sub { font-size: 15px; }
+      .hero-eyebrow { font-size: 11px; margin-bottom: 24px; }
+      .hero-actions { flex-direction: column; gap: 8px; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+      .hero-kpis { padding: 12px 16px; }
+      .hero-kpi { padding: 0 8px; }
+      
+      /* Hero: image pleine largeur + cartes côte à côte */
+      .hero-right { margin-top: 24px; gap: 12px; }
+      .hero-photo { height: 340px; }
+      .fc-clients { padding: 10px 12px; min-width: 140px; }
+      .fc-revenue { padding: 10px 12px; min-width: 140px; }
+      .fc-card-label { font-size: 9px; }
+      .fc-metric { font-size: 14px; }
+      .fc-metric span { font-size: 8px; }
+      .appr-card { padding: 24px 18px; }
+      .cpk-content { padding: 36px 28px 28px; }
+      .contact-form-wrap { padding: 32px 24px; }
+      .pourquoi-card { flex-direction: column; gap: 12px; }
+      .marquee-item-k { font-size: 16px; padding: 0 20px; }
+    }
+    @media (max-width: 480px) {
+      :root { --gutter: 16px; }
+      .hero-left { padding: 88px 0 20px; }
+      .hero-h1 { font-size: clamp(24px, 5.5vw, 36px); margin-bottom: 18px; }
+      .hero-sub { font-size: 14px; margin-bottom: 22px; }
+      .hero-eyebrow { font-size: 10px; margin-bottom: 16px; }
+      .hero-actions { flex-direction: column; margin-bottom: 18px; }
+      .hero-actions .btn { width: 100%; }
+      .hero-kpis { width: 100%; padding: 10px 14px; margin-bottom: 16px; }
+      .hero-kpi { padding: 0 6px; }
+      .hero-kpi-num { font-size: 16px; }
+      .hero-kpi-label { font-size: 9px; }
+      
+      /* Mobile: image pleine largeur, cartes côte à côte en dessous */
+      .hero-right { flex-direction: row; gap: 10px; margin-top: 16px; }
+      .hero-photo { height: 300px; margin-bottom: 0; }
+      .fc-clients { padding: 8px 10px; margin: 0; min-width: 130px; }
+      .fc-revenue { padding: 8px 10px; margin: 0; min-width: 130px; }
+      .fc-card-label { font-size: 8px; }
+      .fc-metric { font-size: 13px; }
+      .fc-metric span { font-size: 7px; }
+      .fc-card-head { margin-bottom: 6px; gap: 4px; }
+      .fc-badge { padding: 1px 4px; font-size: 8px; }
+      
+      .approche-section { padding: 56px 0; }
+      .approche-head { grid-template-columns: 1fr; margin-bottom: 32px; gap: 24px; }
+      .approche-head h2 { font-size: clamp(24px, 5vw, 36px); }
+      .approche-grid { grid-template-columns: 1fr; gap: 10px; }
+      .appr-card { padding: 20px 16px; }
+      .appr-title { font-size: 13px; }
+      .appr-body { font-size: 12px; }
+      
+      .pourquoi-section { padding: 64px 0 84px; }
+      .pourquoi-head { margin-bottom: 40px; }
+      .pourquoi-head h2 { font-size: clamp(22px, 5vw, 36px); }
+      .pourquoi-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 40px; }
+      .pourquoi-bottom { padding-top: 40px; gap: 36px; }
+      .pourquoi-bottom h3 { font-size: clamp(20px, 4.5vw, 30px); margin-bottom: 20px; }
+      .pourquoi-visual { height: 260px; }
+      .pourquoi-bullets { gap: 16px; }
+      .pourquoi-bullet { gap: 12px; }
+      
+      .contact-section { padding: 56px 0; }
+      .contact-grid { gap: 24px; }
+      .cpk-content { padding: 28px 20px 24px; }
+      .cpk-content h2 { font-size: clamp(22px, 4.5vw, 36px); margin-bottom: 14px; }
+      .cpk-content > p { font-size: 13px; margin-bottom: 24px; }
+      .contact-info { gap: 12px; }
+      .contact-info-item { gap: 10px; }
+      .contact-info-ico { width: 36px; height: 36px; }
+      .contact-form-wrap { padding: 24px 18px; }
+      .contact-form-wrap h3 { font-size: 20px; margin-bottom: 20px; }
+      .cf-row { gap: 10px; }
+      
+      .testi-grid { grid-template-columns: 1fr; gap: 12px; }
+      .testi-card { padding: 20px 18px; }
+      .testi-quote { font-size: 13px; }
+      .testi-avatar { width: 36px; height: 36px; font-size: 14px; }
+      .testi-name { font-size: 13px; }
+      .testi-role { font-size: 11px; }
+    }
+    @media (max-width: 420px) {
+      .marquee-item-k { font-size: 14px; padding: 0 16px; }
+      .reviews-strip { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .hero-kpi-sep { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ PRELOADER — Premium Brand Experience ═══ -->
+<div id="preloader" class="preloader" role="status" aria-label="Chargement de Le K…">
+
+  <!-- Orbes d'ambiance -->
+  <div class="pl-orb pl-orb-1" aria-hidden="true"></div>
+  <div class="pl-orb pl-orb-2" aria-hidden="true"></div>
+
+  <!-- Figure atmosphérique : rasta + fille -->
+  <div class="pl-figure" aria-hidden="true">
+    <img src="assets/rasta et fille.png" alt="" class="pl-figure-img" decoding="async">
+  </div>
+
+  <!-- Stage central -->
+  <div class="pl-stage">
+
+    <!-- Logo — révélation wipe gauche → droite + glow -->
+    <div class="pl-logo-outer">
+      <div class="pl-logo-wipe">
+        <img
+          src="assets/Preloader logo dark mode.svg"
+          class="pl-logo-img"
+          alt="Le K, Performance Digitale"
+          width="260" height="159"
+          decoding="async"
+        >
+      </div>
+      <!-- Anneau pulsant post-révélation -->
+      <div class="pl-ring" aria-hidden="true"></div>
+    </div>
+
+    <!-- Indicateur de progression -->
+    <div class="pl-progress">
+      <div class="pl-bar-track">
+        <div class="pl-bar-fill" id="plBar"></div>
+      </div>
+      <div class="pl-count-wrap">
+        <span class="pl-count" id="plCount">0</span>
+        <span class="pl-pct">%</span>
+      </div>
+    </div>
+
+    <!-- Signature marque -->
+    <p class="pl-tagline">Performance Digitale · Abidjan</p>
+
+  </div>
+</div>
+
+<div id="nav-placeholder"></div>
+
+<!-- ════════ HERO ════════ -->
+<section id="accueil" class="hero-wrap">
+  <div class="container">
+    <div class="hero-grid">
+
+      <div class="hero-left">
+        <p class="hero-eyebrow fade-up"><span></span>Agence Digitale · Abidjan</p>
+        <h1 class="hero-h1 fade-up d1">
+          Nous créons<br>des campagnes<br>digitales<br><span class="pink">au K par K</span>
+        </h1>
+        <p class="hero-sub fade-up d2">
+          Stratégie, contenu, diffusion… Avec Le K, tout est pensé, construit, ajusté pour une seule chose&nbsp;: faire de votre image un levier durable.
+        </p>
+        <div class="hero-actions fade-up d3">
+          <a href="#contact" class="btn btn-primary">Passons à l'action →</a>
+          <a href="#approche" class="btn btn-outline">Nos services</a>
+        </div>
+        <div class="hero-kpis fade-up d5">
+          <div class="hero-kpi">
+            <span class="hero-kpi-num">4</span>
+            <span class="hero-kpi-label">Réseaux sociaux</span>
+          </div>
+          <div class="hero-kpi-sep"></div>
+          <div class="hero-kpi">
+            <span class="hero-kpi-num">360°</span>
+            <span class="hero-kpi-label">Campagnes 360</span>
+          </div>
+          <div class="hero-kpi-sep"></div>
+          <div class="hero-kpi">
+            <span class="hero-kpi-num">100%</span>
+            <span class="hero-kpi-label">Sites web</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right float-anim">
+        <img src="assets/images/heroes/hero-woman.png" alt="Le K, Performance Digitale" class="hero-photo">
+        <!-- SEO/SEA Performance card -->
+        <div class="hero-fc fc-clients">
+          <div class="fc-card-head">
+            <span class="fc-card-label">Trafic SEO/SEA</span>
+            <span class="fc-badge">↑ 156%</span>
+          </div>
+          <div class="fc-sparkline">
+            <svg width="158" height="30" viewBox="0 0 158 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0"   y="26" width="14" height="4"  rx="3" fill="rgba(255,255,255,.18)"/>
+              <rect x="18"  y="18" width="14" height="12" rx="3" fill="rgba(255,255,255,.18)"/>
+              <rect x="36"  y="16" width="14" height="14" rx="3" fill="rgba(255,255,255,.22)"/>
+              <rect x="54"  y="8"  width="14" height="22" rx="3" fill="rgba(255,255,255,.22)"/>
+              <rect x="72"  y="6"  width="14" height="24" rx="3" fill="rgba(255,255,255,.28)"/>
+              <rect x="90"  y="2"  width="14" height="28" rx="3" fill="rgba(255,255,255,.32)"/>
+              <rect x="108" y="0"  width="14" height="30" rx="3" fill="#e91e8c"/>
+              <rect x="126" y="4"  width="14" height="26" rx="3" fill="#e91e8c"/>
+              <rect x="144" y="1"  width="14" height="29" rx="3" fill="rgba(233,30,140,.6)"/>
+            </svg>
+          </div>
+          <div class="fc-metric">234K <span>impressions / mois</span></div>
+        </div>
+
+        <!-- SEO/SEA KPIs card -->
+        <div class="hero-fc fc-revenue">
+          <div class="fc-rev-title">
+            <div class="fc-rev-dot"></div>
+            KPIs · SEO/SEA
+          </div>
+          <div class="fc-prog-rows">
+            <div class="fc-prog-row">
+              <span class="fc-prog-key">CTR</span>
+              <div class="fc-prog-track"><div class="fc-prog-fill" style="width:82%"></div></div>
+              <span class="fc-prog-val">8.2%</span>
+            </div>
+            <div class="fc-prog-row">
+              <span class="fc-prog-key">CPC</span>
+              <div class="fc-prog-track"><div class="fc-prog-fill" style="width:65%"></div></div>
+              <span class="fc-prog-val">425 FCFA</span>
+            </div>
+            <div class="fc-prog-row">
+              <span class="fc-prog-key">Conv.</span>
+              <div class="fc-prog-track"><div class="fc-prog-fill pink" style="width:91%"></div></div>
+              <span class="fc-prog-val">9.1%</span>
+            </div>
+          </div>
+          <div class="fc-roi-row">
+            <span class="fc-roi-label">ROAS</span>
+            <span class="fc-roi-val">×5.8</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════ APPROCHE — right after hero for 3D overflow ════════ -->
+<section id="approche" class="approche-section">
+  <div class="container">
+    <div class="approche-head reveal">
+      <div>
+        <p class="approche-label">Nos Services</p>
+        <h2>La polyvalence est<br><span class="pink">une arme redoutable</span></h2>
+      </div>
+      <div>
+        <a href="#contact" class="btn btn-dark btn-sm">Passons à l'action →</a>
+      </div>
+    </div>
+    <div class="approche-grid">
+      <div class="appr-card dark-maroon reveal">
+        <div class="appr-ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <div class="appr-title">Communication 360°</div>
+        <p class="appr-body">Notre stratégie fait le lien entre canaux traditionnels et canaux modernes tout en prenant en compte les spécificités de chacun.</p>
+      </div>
+      <div class="appr-card dark-navy reveal">
+        <div class="appr-ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 2H7a5 5 0 0 0-5 5v10a5 5 0 0 0 5 5h10a5 5 0 0 0 5-5V7a5 5 0 0 0-5-5z"/>
+            <circle cx="12" cy="12" r="3"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="var(--pink)" stroke="none"/>
+          </svg>
+        </div>
+        <div class="appr-title">Social Media</div>
+        <p class="appr-body">Ligne éditoriale, création de contenus, campagnes sponsorisées et suivi des performances — rien ne sera aussi clair et détaillé que notre gestion de vos réseaux.</p>
+      </div>
+      <div class="appr-card dark-navy reveal">
+        <div class="appr-ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </div>
+        <div class="appr-title">Studio Créatif</div>
+        <p class="appr-body">Les images parlent, nous leur donnons l'ordre de raconter vos histoires — shooting photo, vidéo publicitaire, motion design et bien plus.</p>
+      </div>
+      <div class="appr-card dark-maroon reveal">
+        <div class="appr-ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+            <polyline points="9 10 6 13 9 16"/>
+            <polyline points="15 10 18 13 15 16"/>
+          </svg>
+        </div>
+        <div class="appr-title">Web & Mobile</div>
+        <p class="appr-body">Votre site web et/ou app mobile seront des leviers professionnels qui feront une différence majeure face à vos concurrents.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ MARQUEE ════════ -->
+<div class="marquee-band-k">
+  <div class="marquee-track-k">
+    <span class="marquee-item-k">Social Media <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item-k">Communication 360° <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item-k">Studio Créatif <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item-k">Web & Mobile <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item-k">Performance Digitale <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item-k">Audit Digital <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item-k">Social Media <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item-k">Communication 360° <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item-k">Studio Créatif <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item-k">Web & Mobile <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item-k">Performance Digitale <span class="marquee-sep">✦</span></span>
+    <span class="marquee-item-k">Audit Digital <span class="marquee-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- ════════ NOS CLIENTS ════════ -->
+<section id="clients" class="clients-section">
+  <div class="container">
+    <div class="clients-inner">
+      <span class="clients-eyebrow">Ils nous font confiance</span>
+      <div class="clients-logos">
+        <div class="client-logo-wrap">
+          <img src="assets/clients/client 1.png" alt="Y'cab Groupe" class="client-logo">
+        </div>
+        <div class="client-logo-wrap">
+          <img src="assets/clients/client 2.png" alt="Belkanty" class="client-logo">
+        </div>
+        <div class="client-logo-wrap">
+          <img src="assets/clients/client 3.png" alt="IDEF" class="client-logo">
+        </div>
+        <div class="client-logo-wrap">
+          <img src="assets/clients/client 4.png" alt="Songa Market" class="client-logo">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ POURQUOI ════════ -->
+<section id="pourquoi" class="pourquoi-section">
+  <div class="container">
+    <div class="pourquoi-head reveal">
+      <p class="pourquoi-label">POURQUOI NOUS CHOISIR ?</p>
+      <p>Parce que le digital n'attend personne, Le K se positionne comme une véritable solution.</p>
+    </div>
+    <div class="pourquoi-grid">
+      <div class="pourquoi-card reveal">
+        <div class="pourquoi-ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Accès direct</h3>
+          <p>Communiquez sans intermédiaire avec notre équipe pour un échange fluide et efficace.</p>
+        </div>
+      </div>
+      <div class="pourquoi-card reveal">
+        <div class="pourquoi-ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+        </div>
+        <div>
+          <h3>100% mesurable</h3>
+          <p>Chaque action est suivie et analysée. Vous savez exactement ce que chaque investissement apporte.</p>
+        </div>
+      </div>
+      <div class="pourquoi-card reveal">
+        <div class="pourquoi-ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Cas par cas</h3>
+          <p>Pas de formule standard. Chaque stratégie est construite autour de vos vrais objectifs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ NOS TRAVAUX ════════ -->
+<section id="travaux" class="testi-section">
+  <div class="container">
+    <div class="testi-head reveal">
+      <p class="approche-label">Nos Travaux</p>
+      <h2 class="testi-title">Une image vaut<br>mieux que<br>1000 mots</h2>
+    </div>
+
+    <!-- Onglets -->
+    <div class="travaux-tabs reveal">
+      <button class="travaux-tab active" data-travaux-tab="social">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        Social Media
+      </button>
+      <button class="travaux-tab" data-travaux-tab="web">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Sites Web
+      </button>
+    </div>
+
+    <!-- Panneau Social Media -->
+    <div class="travaux-panel active" id="travaux-social">
+      <div class="travaux-social-grid">
+        <div class="travaux-social-item reveal">
+          <img src="assets/travaux-1.PNG" alt="Social Media · Le K" class="travaux-social-img">
+        </div>
+        <div class="travaux-social-item reveal">
+          <img src="assets/travaux-2.PNG" alt="Social Media · Le K" class="travaux-social-img">
+        </div>
+        <div class="travaux-social-item reveal">
+          <img src="assets/travaux-3.PNG" alt="Social Media · Le K" class="travaux-social-img">
+        </div>
+        <div class="travaux-social-item reveal">
+          <img src="assets/travaux-4.PNG" alt="Social Media · Le K" class="travaux-social-img">
+        </div>
+        <div class="travaux-social-item reveal">
+          <img src="assets/travaux-5.PNG" alt="Social Media · Le K" class="travaux-social-img">
+        </div>
+      </div>
+    </div>
+
+    <!-- Panneau Sites Web -->
+    <div class="travaux-panel" id="travaux-web">
+      <div class="travaux-web-grid">
+        <div class="travaux-web-item reveal">
+          <img src="assets/site web realisee/ycabgroupe-desktop.png" alt="Y'cab Groupe · Le K" class="travaux-web-img">
+        </div>
+        <div class="travaux-web-item reveal">
+          <img src="assets/site web realisee/distriprest-desktop.png" alt="Belkanty · Le K" class="travaux-web-img">
+        </div>
+        <div class="travaux-web-item reveal">
+          <img src="assets/site web realisee/ivoirek9-desktop.png" alt="Ivoire K9 · Le K" class="travaux-web-img">
+        </div>
+        <div class="travaux-web-item reveal">
+          <img src="assets/site web realisee/ongidef-desktop.png" alt="ONG IDEF · Le K" class="travaux-web-img">
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════ PROCESSUS ════════ -->
+<section class="process-section">
+  <div class="container">
+    <div class="process-head reveal">
+      <p class="approche-label">Comment ça marche ?</p>
+      <h2 class="process-title">De votre brief<br>à vos <span class="pink">résultats</span></h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="process-num">01</div>
+        <div class="process-connector"></div>
+        <div class="process-ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h3 class="process-step-title">Brief & diagnostic</h3>
+        <p class="process-step-body">On apprend votre business, vos objectifs et votre marché. Pas de raccourcis.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-num">02</div>
+        <div class="process-connector"></div>
+        <div class="process-ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+          </svg>
+        </div>
+        <h3 class="process-step-title">Stratégie sur mesure</h3>
+        <p class="process-step-body">Un plan clair, chiffré et adapté à vos spécificités. Zéro copier-coller.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-num">03</div>
+        <div class="process-connector"></div>
+        <div class="process-ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+        </div>
+        <h3 class="process-step-title">Exécution & création</h3>
+        <p class="process-step-body">Contenus, campagnes, visuels — notre équipe produit et diffuse avec précision.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-num">04</div>
+        <div class="process-connector" style="display:none"></div>
+        <div class="process-ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+          </svg>
+        </div>
+        <h3 class="process-step-title">Résultats & suivi</h3>
+        <p class="process-step-body">Reporting transparent, optimisations continues. Vous voyez chaque résultat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CONTACT ════════ -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div class="contact-pink-card reveal">
+        <div class="cpk-content">
+          <p class="cpk-label">Contactez-nous</p>
+          <h2>On s'occupe<br>de votre <em>K</em>.</h2>
+          <p>Venez comme vous êtes. Parlez-nous dans votre langage. Nous prenons le relais.</p>
+          <div class="contact-info">
+            <div class="contact-info-item">
+              <div class="contact-info-ico">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              </div>
+              <span>Abidjan, 2 Plateau Valon</span>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-ico">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3,5 12,13 21,5"/></svg>
+              </div>
+              <a href="mailto:contact@agence-lek.com">contact@agence-lek.com</a>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-ico">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.07 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.1a16 16 0 0 0 8 8l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <a href="tel:+22507000000">+225 07 00 000 000</a>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-ico">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <span>www.agence-lek.com</span>
+            </div>
+          </div>
+          <a href="assets/documents/plaquette-lek.pdf" target="_blank" rel="noopener noreferrer" class="cpk-dl-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Télécharger notre plaquette
+          </a>
+        </div>
+        <!-- Woman image bleeds at bottom of pink card -->
+        <div class="cpk-visual">
+          <img src="assets/images/heroes/cta-woman.png" alt="" class="cpk-img" aria-hidden="true">
+        </div>
+      </div>
+
+      <div class="contact-form-wrap reveal">
+        <h3>Écrivez-nous</h3>
+        <form class="contact-form" id="contact-form" name="contact-mini" data-netlify="true">
+          <input type="hidden" name="form-name" value="contact-mini">
+          <div class="cf-row">
+            <div class="form-group">
+              <label class="form-label">Prénom *</label>
+              <input type="text" name="prenom" class="form-input" placeholder="Jean" required>
+              <span class="form-error">Champ requis</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nom *</label>
+              <input type="text" name="nom" class="form-input" placeholder="Kouassi" required>
+              <span class="form-error">Champ requis</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email *</label>
+            <input type="email" name="email" class="form-input" placeholder="jean@exemple.com" required>
+            <span class="form-error">Email invalide</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Votre besoin *</label>
+            <textarea name="message" class="form-textarea" placeholder="Décrivez votre projet…" rows="5" required></textarea>
+            <span class="form-error">Champ requis</span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-submit" style="width:100%;justify-content:center;padding:16px 28px">
+            Envoyer le message →
+          </button>
+          <div class="form-success">Message envoyé. On vous répond sous 24h.</div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<!-- ── Netlify Forms — contact mini AJAX ── -->
+<script>
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn       = form.querySelector('.btn-submit');
+    var successEl = form.querySelector('.form-success');
+    var valid = true;
+    form.querySelectorAll('[required]').forEach(function (field) {
+      var group = field.closest('.form-group');
+      var errEl = group ? group.querySelector('.form-error') : null;
+      var bad   = field.type === 'email'
+        ? !field.value.includes('@')
+        : field.value.trim() === '';
+      if (bad) {
+        valid = false;
+        field.classList.add('input-error');
+        if (errEl) errEl.style.display = 'block';
+      } else {
+        field.classList.remove('input-error');
+        if (errEl) errEl.style.display = 'none';
+      }
+    });
+    if (!valid) return;
+    btn.disabled = true;
+    btn.textContent = 'Envoi…';
+    try {
+      var res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      });
+      if (res.ok) {
+        form.querySelectorAll('input:not([type=hidden]), textarea').forEach(function (f) { f.value = ''; });
+        if (successEl) { successEl.style.display = 'block'; }
+        btn.style.display = 'none';
+      } else { throw new Error(); }
+    } catch (_) {
+      btn.disabled = false;
+      btn.textContent = 'Envoyer le message →';
+      alert('Erreur lors de l\'envoi. Contactez-nous à contact@agence-lek.com');
+    }
+  });
+})();
+</script>
+
+<!-- Scroll to top -->
+<button class="scroll-top" id="scroll-top" aria-label="Retour en haut">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script src="js/components.js"></script>
+
+<!-- ── Travaux tabs ── -->
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.travaux-tab');
+  if (!tabs.length) return;
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      var target = this.dataset.travauxTab;
+      tabs.forEach(function(t) { t.classList.remove('active'); });
+      document.querySelectorAll('.travaux-panel').forEach(function(p) { p.classList.remove('active'); });
+      this.classList.add('active');
+      var panel = document.getElementById('travaux-' + target);
+      if (panel) panel.classList.add('active');
+    }.bind(tab));
+  });
+})();
+</script>
+
+<!-- ── Scroll to top ── -->
+<script>
+  (function(){
+    var btn = document.getElementById('scroll-top');
+    if (!btn) return;
+    window.addEventListener('scroll', function(){
+      btn.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+    btn.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
+
+<!-- ── Preloader controller ── -->
+<script>
+(function () {
+  /* ── Config — modifier ces valeurs pour ajuster le comportement ── */
+  var PROGRESS_MS = 2800;   /* durée de la barre de progression (ms) */
+  var EXIT_HOLD   = 280;    /* pause à 100% avant la sortie (ms) */
+  var EXIT_ANIM   = 720;    /* durée de l'animation de sortie (ms) */
+  var HARD_CAP    = 5000;   /* durée maximale absolue (ms) */
+
+  var pl      = document.getElementById('preloader');
+  var plBar   = document.getElementById('plBar');
+  var plCount = document.getElementById('plCount');
+  if (!pl) return;
+
+  /* Bloque le scroll pendant le chargement */
+  document.body.style.overflow = 'hidden';
+
+  var startTime = performance.now();
+  var rafId;
+
+  function tick(now) {
+    var elapsed  = now - startTime;
+    var pct = Math.min(Math.round((elapsed / PROGRESS_MS) * 100), 100);
+    if (plBar)   plBar.style.width   = pct + '%';
+    if (plCount) plCount.textContent = pct;
+    if (pct < 100) rafId = requestAnimationFrame(tick);
+  }
+  rafId = requestAnimationFrame(tick);
+
+  function hidePreloader() {
+    cancelAnimationFrame(rafId);
+    /* Force 100% */
+    if (plBar)   plBar.style.width   = '100%';
+    if (plCount) plCount.textContent = '100';
+    /* Pause brève puis sortie */
+    setTimeout(function () {
+      pl.classList.add('pl-exiting');
+      setTimeout(function () {
+        pl.style.display = 'none';
+        document.body.style.overflow = '';
+      }, EXIT_ANIM);
+    }, EXIT_HOLD);
+  }
+
+  /* Sortie déclenchée au load réel, avec un minimum d'animation */
+  var hardCapTimer = setTimeout(hidePreloader, HARD_CAP);
+
+  window.addEventListener('load', function () {
+    clearTimeout(hardCapTimer);
+    var elapsed   = performance.now() - startTime;
+    var remaining = Math.max(0, PROGRESS_MS - elapsed + EXIT_HOLD);
+    setTimeout(hidePreloader, remaining);
+  }, { once: true });
+})();
+</script>
+</body>
+</html>

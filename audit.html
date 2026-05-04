@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Digital Expert — West Africa · Le K</title>
+  <meta name="description" content="Diagnostiquez gratuitement votre présence digitale en 5 minutes. Recommandations personnalisées + surprise garantie.">
+  <link rel="stylesheet" href="css/main.css">
+  <script>(function(){var t=localStorage.getItem("lek_theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <style>
+    body { background: #06060f; }
+
+    /* ══════════════════════════════════════
+       HERO
+    ══════════════════════════════════════ */
+    .audit-hero {
+      background: linear-gradient(160deg, #06060f 0%, #1a0010 55%, #2d0518 100%);
+      padding: 88px 0 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .audit-hero::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(233,30,140,.16) 0%, transparent 70%);
+      top: -180px; left: 50%; transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .audit-badge-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(233,30,140,.1); border: 1px solid rgba(233,30,140,.3);
+      border-radius: 100px; padding: 7px 18px;
+      font-size: 12px; font-weight: 700; color: var(--pink);
+      letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    .audit-hero h1 {
+      font-size: clamp(38px, 5.5vw, 72px);
+      line-height: 1.04; letter-spacing: -2.5px;
+      color: #fff; margin-bottom: 22px;
+    }
+    .audit-hero h1 span { color: var(--pink); }
+    .audit-hero-sub {
+      font-size: 17px; color: rgba(255,255,255,.55);
+      max-width: 540px; margin: 0 auto 12px; line-height: 1.7;
+    }
+    .audit-trust {
+      display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+      margin-top: 36px;
+    }
+    .audit-trust-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 13px; color: rgba(255,255,255,.42);
+    }
+    .audit-trust-item .at-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--pink);
+    }
+
+    /* ══════════════════════════════════════
+       QUIZ WRAP (white)
+    ══════════════════════════════════════ */
+    .audit-wrap { background: #fff; padding: 72px 0 100px; }
+
+    /* Progress */
+    .audit-progress-wrap { max-width: 760px; margin: 0 auto 52px; }
+    .audit-progress-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px;
+    }
+    .audit-step-label { font-size: 13px; color: rgba(0,0,0,.42); }
+    .audit-step-count { font-size: 13px; font-weight: 700; color: var(--pink); }
+    .audit-progress-bar {
+      height: 5px; background: rgba(0,0,0,.08); border-radius: 6px; overflow: hidden;
+    }
+    .audit-progress-fill {
+      height: 100%; background: var(--pink); border-radius: 6px;
+      transition: width .45s ease;
+    }
+
+    /* Step container */
+    .audit-steps { max-width: 760px; margin: 0 auto; }
+    .audit-step { display: none; animation: stepFade .3s ease; }
+    .audit-step.active { display: block; }
+    @keyframes stepFade {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .step-question {
+      font-family: var(--font-heading); font-weight: 800;
+      font-size: clamp(20px, 2.8vw, 30px);
+      color: #000; letter-spacing: -.5px; margin-bottom: 7px;
+    }
+    .step-subtitle { font-size: 15px; color: rgba(0,0,0,.44); margin-bottom: 32px; }
+
+    /* Options - single select */
+    .audit-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .audit-options.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .audit-option {
+      border: 2px solid rgba(0,0,0,.09); border-radius: 18px;
+      padding: 18px 16px; cursor: pointer;
+      transition: border-color .18s, background .18s, transform .15s;
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .audit-option:hover { border-color: var(--pink); transform: translateY(-2px); }
+    .audit-option.selected { border-color: var(--pink); background: rgba(233,30,140,.05); }
+    .audit-option.selected .ao-check { background: var(--pink); border-color: var(--pink); }
+    .audit-option.selected .ao-check::after { opacity: 1; }
+    .ao-check {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 2px solid rgba(0,0,0,.2); flex-shrink: 0; margin-top: 2px;
+      position: relative; transition: background .18s, border-color .18s;
+    }
+    .ao-check::after {
+      content: '✓'; position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; color: #fff; font-weight: 700; opacity: 0; transition: opacity .18s;
+    }
+    .ao-content { flex: 1; }
+    .ao-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(233,30,140,.08);
+      font-size: 11px; font-weight: 800; color: var(--pink);
+      letter-spacing: -.3px; margin-bottom: 5px;
+      font-family: var(--font-heading);
+    }
+    .ao-label { font-weight: 700; font-size: 14px; color: #000; margin-bottom: 3px; }
+    .ao-desc { font-size: 12px; color: rgba(0,0,0,.42); line-height: 1.4; }
+
+    /* Checkbox - multi select */
+    .audit-checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .audit-checks.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .audit-check-item {
+      border: 2px solid rgba(0,0,0,.09); border-radius: 14px;
+      padding: 13px 15px; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+      transition: border-color .18s, background .18s;
+    }
+    .audit-check-item:hover { border-color: var(--pink); }
+    .audit-check-item.checked { border-color: var(--pink); background: rgba(233,30,140,.05); }
+    .audit-check-item.checked .aci-box { background: var(--pink); border-color: var(--pink); }
+    .audit-check-item.checked .aci-box::after { opacity: 1; }
+    .aci-box {
+      width: 18px; height: 18px; border-radius: 4px; flex-shrink: 0;
+      border: 2px solid rgba(0,0,0,.2);
+      position: relative; transition: background .18s, border-color .18s;
+    }
+    .aci-box::after {
+      content: '✓'; position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; color: #fff; font-weight: 700; opacity: 0; transition: opacity .18s;
+    }
+    .aci-label { font-size: 13px; font-weight: 600; color: #000; display: flex; align-items: center; }
+    .aci-code {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 16px; height: 16px; border-radius: 4px;
+      background: rgba(0,0,0,.07); font-size: 8px; font-weight: 800;
+      color: rgba(0,0,0,.55); font-family: var(--font-heading);
+      vertical-align: middle; margin-right: 4px;
+    }
+
+    /* Text inputs */
+    .audit-input-wrap { margin-bottom: 14px; }
+    .audit-input {
+      width: 100%; padding: 15px 20px;
+      border: 2px solid rgba(0,0,0,.1); border-radius: 14px;
+      font-size: 15px; font-family: var(--font-body);
+      outline: none; background: #fff;
+      transition: border-color .2s; box-sizing: border-box;
+    }
+    .audit-input:focus { border-color: var(--pink); }
+    .audit-input.error { border-color: #e00; }
+    .audit-input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* Navigation buttons */
+    .audit-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 44px; padding-top: 22px;
+      border-top: 1px solid rgba(0,0,0,.07);
+    }
+    .btn-back {
+      background: none; border: 2px solid rgba(0,0,0,.1); border-radius: 100px;
+      padding: 12px 24px; font-size: 14px; font-weight: 600; cursor: pointer;
+      color: rgba(0,0,0,.55); transition: border-color .2s;
+    }
+    .btn-back:hover { border-color: rgba(0,0,0,.28); }
+    .btn-next {
+      background: var(--pink); color: #fff; border: none; border-radius: 100px;
+      padding: 14px 32px; font-size: 15px; font-weight: 700; cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-next:hover { background: #c8035f; transform: translateY(-1px); }
+    .btn-next:disabled { background: rgba(0,0,0,.18); cursor: not-allowed; transform: none; }
+    .audit-error-msg { font-size: 13px; color: #e00; font-weight: 500; }
+    .audit-privacy { font-size: 12px; color: rgba(0,0,0,.38); margin-top: 10px; }
+
+    /* ══════════════════════════════════════
+       LOADING SCREEN
+    ══════════════════════════════════════ */
+    .audit-loading {
+      display: none; min-height: 100vh;
+      background: #06060f;
+      flex-direction: column; align-items: center; justify-content: center;
+      padding: 40px 24px; text-align: center;
+    }
+    .al-icon {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: rgba(233,30,140,.12); border: 2px solid rgba(233,30,140,.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; margin: 0 auto 32px;
+      animation: alPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes alPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(233,30,140,.3); }
+      50% { box-shadow: 0 0 0 20px rgba(233,30,140,0); }
+    }
+    .al-title {
+      font-family: var(--font-heading); font-weight: 800;
+      font-size: 28px; color: #fff; margin-bottom: 10px; letter-spacing: -.5px;
+    }
+    .al-msg {
+      font-size: 15px; color: rgba(255,255,255,.45);
+      margin-bottom: 48px; min-height: 22px;
+      transition: opacity .3s;
+    }
+    .al-bars { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 12px; }
+    .al-bar-row { display: flex; align-items: center; gap: 12px; }
+    .al-bar-label { font-size: 12px; color: rgba(255,255,255,.35); width: 130px; text-align: right; flex-shrink: 0; }
+    .al-bar-track {
+      flex: 1; height: 4px; background: rgba(255,255,255,.07); border-radius: 4px; overflow: hidden;
+    }
+    .al-bar-fill {
+      height: 100%; background: var(--pink); border-radius: 4px; width: 0;
+      animation: alFill var(--dur, 2s) var(--delay, 0s) ease forwards;
+    }
+    @keyframes alFill { to { width: var(--w, 80%); } }
+    .al-steps-list {
+      display: flex; flex-direction: column; gap: 8px; margin-top: 40px;
+      width: 100%; max-width: 340px;
+    }
+    .al-step-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13px; color: rgba(255,255,255,.35);
+      opacity: 0; transition: opacity .4s, color .4s;
+    }
+    .al-step-item.done { opacity: 1; color: rgba(255,255,255,.7); }
+    .al-step-check {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; flex-shrink: 0; transition: background .3s, border-color .3s;
+    }
+    .al-step-item.done .al-step-check {
+      background: var(--pink); border-color: var(--pink); color: #fff;
+    }
+
+    /* ══════════════════════════════════════
+       WHEEL SCREEN
+    ══════════════════════════════════════ */
+    .audit-wheel-section {
+      display: none; min-height: 100vh;
+      background: #06060f;
+      align-items: center; justify-content: center;
+      padding: 80px 24px;
+      flex-direction: column;
+    }
+    .aws-inner {
+      max-width: 960px; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+    }
+    /* Left: score + brief */
+    .aws-left { color: #fff; }
+    .aws-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(233,30,140,.1); border: 1px solid rgba(233,30,140,.25);
+      border-radius: 100px; padding: 6px 14px;
+      font-size: 11px; font-weight: 700; color: var(--pink);
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .aws-title {
+      font-family: var(--font-heading); font-weight: 900;
+      font-size: clamp(30px, 3.5vw, 48px);
+      letter-spacing: -1.5px; line-height: 1.08; margin-bottom: 20px;
+    }
+    .aws-title span { color: var(--pink); }
+    .aws-sub { font-size: 15px; color: rgba(255,255,255,.5); line-height: 1.7; margin-bottom: 36px; }
+
+    /* Score ring on wheel page */
+    .aws-score-ring {
+      display: flex; align-items: center; gap: 20px;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 20px; padding: 20px 24px; margin-bottom: 32px;
+    }
+    .aws-ring-svg { width: 72px; height: 72px; flex-shrink: 0; transform: rotate(-90deg); }
+    .aws-ring-bg { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 8; }
+    .aws-ring-fill { fill: none; stroke: var(--pink); stroke-width: 8; stroke-linecap: round;
+      stroke-dasharray: 201; stroke-dashoffset: 201; transition: stroke-dashoffset 1.2s ease; }
+    .aws-score-info { flex: 1; }
+    .aws-score-num {
+      font-family: var(--font-heading); font-weight: 900; font-size: 40px;
+      color: #fff; line-height: 1;
+    }
+    .aws-score-num span { font-size: 18px; color: rgba(255,255,255,.4); }
+    .aws-score-label { font-size: 12px; color: rgba(255,255,255,.4); margin-top: 4px; }
+
+    .aws-insight {
+      background: rgba(233,30,140,.06); border: 1px solid rgba(233,30,140,.15);
+      border-radius: 14px; padding: 16px 18px;
+      font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.6;
+    }
+    .aws-insight strong { color: var(--pink); }
+
+    /* Right: wheel */
+    .aws-right { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .wheel-pointer-arrow {
+      width: 0; height: 0;
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
+      border-top: 22px solid var(--pink);
+      filter: drop-shadow(0 4px 10px rgba(233,30,140,.6));
+      position: relative; z-index: 2;
+      margin-bottom: -6px;
+    }
+    .wheel-canvas-wrap {
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(233,30,140,.12), 0 0 60px rgba(233,30,140,.18), 0 20px 60px rgba(0,0,0,.6);
+    }
+    #wheel-canvas { display: block; border-radius: 50%; }
+    .wheel-cta-area { text-align: center; }
+    #spin-btn {
+      background: var(--pink); color: #fff; border: none; border-radius: 100px;
+      padding: 16px 48px; font-size: 17px; font-weight: 800; cursor: pointer;
+      font-family: var(--font-heading);
+      box-shadow: 0 8px 32px rgba(233,30,140,.45);
+      transition: transform .2s, box-shadow .2s, background .2s;
+      letter-spacing: -.2px;
+    }
+    #spin-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(233,30,140,.55); }
+    #spin-btn:disabled { background: rgba(255,255,255,.12); box-shadow: none; cursor: not-allowed; }
+    .spin-note { font-size: 12px; color: rgba(255,255,255,.3); margin-top: 10px; }
+
+    /* ══════════════════════════════════════
+       FINAL / RESULTS + CONTACT SCREEN
+    ══════════════════════════════════════ */
+    .audit-final {
+      display: none; min-height: 100vh;
+      background: #06060f; padding: 0 0 100px;
+    }
+
+    /* Prize banner */
+    .prize-banner {
+      background: linear-gradient(135deg, #1a0010 0%, #2d0518 50%, #0a0020 100%);
+      border-bottom: 1px solid rgba(233,30,140,.2);
+      padding: 72px 24px 56px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .prize-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 50% 0%, rgba(233,30,140,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .prize-won-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(233,30,140,.12); border: 1px solid rgba(233,30,140,.3);
+      border-radius: 100px; padding: 7px 18px;
+      font-size: 12px; font-weight: 700; color: var(--pink);
+      letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .prize-icon-big { font-size: 52px; margin-bottom: 16px; display: block; animation: prizeBounce .8s ease; }
+    @keyframes prizeBounce {
+      0%   { transform: scale(.3); opacity: 0; }
+      60%  { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+    .prize-title {
+      font-family: var(--font-heading); font-weight: 900;
+      font-size: clamp(28px, 4vw, 52px);
+      color: #fff; letter-spacing: -1.5px; margin-bottom: 12px;
+    }
+    .prize-title span { color: var(--pink); }
+    .prize-desc { font-size: 16px; color: rgba(255,255,255,.55); max-width: 520px; margin: 0 auto 32px; line-height: 1.7; }
+    .prize-validity {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 13px; color: rgba(255,255,255,.35);
+    }
+    .prize-validity strong { color: rgba(255,255,255,.7); }
+
+    /* Results body */
+    .final-inner { max-width: 960px; margin: 0 auto; padding: 72px 24px 0; }
+
+    /* Personalized recommendations */
+    .final-recs { margin-bottom: 72px; }
+    .final-section-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--pink);
+      display: flex; align-items: center; gap: 10px; margin-bottom: 28px;
+    }
+    .final-section-label::before { content: ''; width: 24px; height: 1.5px; background: var(--pink); }
+    .final-recs-title {
+      font-family: var(--font-heading); font-weight: 900;
+      font-size: clamp(26px, 3vw, 40px); color: #fff;
+      letter-spacing: -1px; margin-bottom: 12px;
+    }
+    .final-recs-sub { font-size: 15px; color: rgba(255,255,255,.45); margin-bottom: 36px; max-width: 560px; }
+    .recs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .rec-card {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 20px; padding: 28px 22px;
+      transition: border-color .2s, transform .2s;
+    }
+    .rec-card:hover { border-color: rgba(233,30,140,.3); transform: translateY(-3px); }
+    .rec-card-num {
+      font-family: var(--font-heading); font-weight: 900;
+      font-size: 36px; color: var(--pink); line-height: 1; margin-bottom: 12px; opacity: .9;
+    }
+    .rec-card-title { font-weight: 700; font-size: 15px; color: #fff; margin-bottom: 8px; }
+    .rec-card-body { font-size: 13px; color: rgba(255,255,255,.45); line-height: 1.65; }
+
+    /* Contact section */
+    .final-contact { margin-bottom: 72px; }
+    .final-contact-title {
+      font-family: var(--font-heading); font-weight: 900;
+      font-size: clamp(28px, 3.5vw, 46px);
+      color: #fff; letter-spacing: -1.2px; margin-bottom: 10px;
+    }
+    .final-contact-title span { color: var(--pink); }
+    .final-contact-sub { font-size: 15px; color: rgba(255,255,255,.45); margin-bottom: 44px; max-width: 480px; }
+
+    /* Contact grid: methods + form */
+    .contact-split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+
+    /* Contact methods */
+    .contact-methods { display: flex; flex-direction: column; gap: 14px; }
+    .contact-method {
+      display: flex; align-items: center; gap: 16px;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 18px; padding: 18px 20px;
+      text-decoration: none; color: #fff;
+      transition: border-color .2s, background .2s, transform .15s;
+    }
+    .contact-method:hover { border-color: rgba(233,30,140,.35); background: rgba(233,30,140,.05); transform: translateX(4px); }
+    .contact-method:hover .cm-arrow { opacity: 1; transform: translateX(0); }
+    .cm-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; color: currentColor;
+    }
+    .cm-icon.whatsapp { background: rgba(37,211,102,.12); color: #25D366; }
+    .cm-icon.email    { background: rgba(233,30,140,.12); color: var(--pink); }
+    .cm-icon.phone    { background: rgba(99,102,241,.12); color: #6366f1; }
+    .cm-icon.maps     { background: rgba(234,179,8,.12); color: #eab308; }
+    .cm-info { flex: 1; }
+    .cm-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 3px; }
+    .cm-value { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.85); }
+    .cm-arrow {
+      font-size: 16px; color: var(--pink); opacity: 0;
+      transform: translateX(-6px); transition: opacity .2s, transform .2s;
+    }
+    /* WhatsApp hero button */
+    .wa-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: #25D366; color: #fff; text-decoration: none;
+      border-radius: 16px; padding: 18px 24px;
+      font-size: 16px; font-weight: 800; font-family: var(--font-heading);
+      box-shadow: 0 8px 32px rgba(37,211,102,.3);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .wa-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(37,211,102,.4); }
+    .wa-btn-sub { font-size: 12px; font-weight: 400; opacity: .8; display: block; margin-top: 2px; }
+
+    /* Contact form */
+    .contact-form-card {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 24px; padding: 36px 32px;
+    }
+    .cfc-title { font-weight: 800; font-size: 20px; color: #fff; margin-bottom: 6px; font-family: var(--font-heading); }
+    .cfc-sub { font-size: 13px; color: rgba(255,255,255,.4); margin-bottom: 24px; }
+    .cfc-field { margin-bottom: 14px; }
+    .cfc-input {
+      width: 100%; padding: 14px 18px;
+      background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.1);
+      border-radius: 12px; color: #fff;
+      font-size: 14px; font-family: var(--font-body); outline: none;
+      box-sizing: border-box; transition: border-color .2s;
+    }
+    .cfc-input:focus { border-color: rgba(233,30,140,.5); }
+    .cfc-input::placeholder { color: rgba(255,255,255,.25); }
+    .cfc-textarea { resize: vertical; min-height: 100px; }
+    .cfc-submit {
+      width: 100%; padding: 15px; border: none; border-radius: 12px;
+      background: var(--pink); color: #fff;
+      font-size: 15px; font-weight: 700; font-family: var(--font-body);
+      cursor: pointer; transition: background .2s, transform .15s;
+    }
+    .cfc-submit:hover { background: #c8035f; transform: translateY(-1px); }
+    .cfc-success {
+      display: none; text-align: center; padding: 20px;
+      color: rgba(255,255,255,.7); font-size: 14px; line-height: 1.6;
+    }
+
+    /* Socials row */
+    .final-socials {
+      margin-top: 64px; padding-top: 48px;
+      border-top: 1px solid rgba(255,255,255,.06);
+      display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    }
+    .final-socials-label { font-size: 13px; color: rgba(255,255,255,.35); }
+    .social-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 100px; padding: 8px 18px;
+      text-decoration: none; color: rgba(255,255,255,.6);
+      font-size: 13px; font-weight: 600;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .social-pill:hover { border-color: rgba(233,30,140,.35); color: #fff; background: rgba(233,30,140,.08); }
+
+    /* ══════════════════════════════════════
+       CONFETTI
+    ══════════════════════════════════════ */
+    #confetti-canvas {
+      display: none; position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 9999;
+    }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .aws-inner { grid-template-columns: 1fr; gap: 40px; }
+      .aws-left { order: 2; }
+      .aws-right { order: 1; }
+      .recs-grid { grid-template-columns: 1fr; }
+      .contact-split { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media (max-width: 700px) {
+      .audit-options { grid-template-columns: 1fr; }
+      .audit-options.cols-3 { grid-template-columns: 1fr 1fr; }
+      .audit-checks { grid-template-columns: 1fr; }
+      .audit-checks.cols-3 { grid-template-columns: 1fr 1fr; }
+      .audit-input-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .audit-nav { flex-direction: column; gap: 10px; align-items: stretch; }
+      .audit-nav .btn-back, .audit-nav .btn-next { width: 100%; text-align: center; justify-content: center; }
+      .contact-form-card { padding: 24px 18px; }
+      .prize-banner { padding: 56px 20px 44px; }
+      .final-inner { padding: 48px 16px 0; }
+    }
+  </style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- HERO -->
+<div class="audit-hero" id="audit-hero">
+  <div class="container">
+    <div class="audit-badge-pill">✦ Outil expert · Gratuit · West Africa</div>
+    <h1>Votre <span>Audit Digital</span><br>Expert - En 5 minutes</h1>
+    <p class="audit-hero-sub">Répondez à 8 questions. Notre système analyse votre profil, identifie vos opportunités et vous donne une recommandation personnalisée… plus une surprise.</p>
+    <div class="audit-trust">
+      <div class="audit-trust-item"><div class="at-dot"></div> 100 % gratuit</div>
+      <div class="audit-trust-item"><div class="at-dot"></div> Résultats instantanés</div>
+      <div class="audit-trust-item"><div class="at-dot"></div> Plan d'action inclus</div>
+      <div class="audit-trust-item"><div class="at-dot"></div> Sans inscription requise</div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="audit-wrap" id="audit-wrap">
+  <div class="container">
+
+    <div class="audit-progress-wrap" id="audit-progress-wrap">
+      <div class="audit-progress-header">
+        <span class="audit-step-label" id="step-label">Étape 1 sur 8</span>
+        <span class="audit-step-count" id="step-pct">12%</span>
+      </div>
+      <div class="audit-progress-bar">
+        <div class="audit-progress-fill" id="progress-fill" style="width:12%"></div>
+      </div>
+    </div>
+
+    <div class="audit-steps" id="audit-steps">
+
+      <!-- Q1 · Secteur -->
+      <div class="audit-step active" id="step-1" data-step="1">
+        <div class="step-question">Quel est votre secteur d'activité ?</div>
+        <div class="step-subtitle">Sélectionnez l'option qui correspond le mieux à votre activité.</div>
+        <div class="audit-options cols-3" data-type="single" data-key="secteur">
+          <div class="audit-option" data-value="commerce">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">CO</div><div class="ao-label">Commerce &amp; Retail</div><div class="ao-desc">Boutique, e-commerce, distribution</div></div>
+          </div>
+          <div class="audit-option" data-value="restauration">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">RE</div><div class="ao-label">Restauration &amp; Hôtellerie</div><div class="ao-desc">Restaurant, café, hôtel, traiteur</div></div>
+          </div>
+          <div class="audit-option" data-value="mode">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">MB</div><div class="ao-label">Mode &amp; Beauté</div><div class="ao-desc">Vêtements, cosmétiques, coiffure</div></div>
+          </div>
+          <div class="audit-option" data-value="sante">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">SA</div><div class="ao-label">Santé &amp; Bien-être</div><div class="ao-desc">Clinique, pharmacie, fitness</div></div>
+          </div>
+          <div class="audit-option" data-value="finance">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">FI</div><div class="ao-label">Finance &amp; Fintech</div><div class="ao-desc">Banque, assurance, investissement</div></div>
+          </div>
+          <div class="audit-option" data-value="immobilier">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">IM</div><div class="ao-label">Immobilier</div><div class="ao-desc">Agence, promotion, gestion locative</div></div>
+          </div>
+          <div class="audit-option" data-value="education">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">ED</div><div class="ao-label">Éducation &amp; Formation</div><div class="ao-desc">École, formation, coaching</div></div>
+          </div>
+          <div class="audit-option" data-value="tech">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">TE</div><div class="ao-label">Tech &amp; Startups</div><div class="ao-desc">SaaS, application, numérique</div></div>
+          </div>
+          <div class="audit-option" data-value="autre">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">AU</div><div class="ao-label">Autre secteur</div><div class="ao-desc">Transport, artisanat, culture…</div></div>
+          </div>
+        </div>
+        <div class="audit-nav">
+          <button class="btn-back" style="visibility:hidden">Retour</button>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="audit-error-msg" id="err-1"></span>
+            <button class="btn-next" onclick="nextStep(1)">Suivant →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 · Plateformes -->
+      <div class="audit-step" id="step-2" data-step="2">
+        <div class="step-question">Où êtes-vous présent(e) en ce moment ?</div>
+        <div class="step-subtitle">Sélectionnez toutes les plateformes où votre activité est présente, même partiellement.</div>
+        <div class="audit-checks cols-3" data-type="multi" data-key="plateformes">
+          <div class="audit-check-item" data-value="facebook"><div class="aci-box"></div><div class="aci-label"><img src="assets/icons/social-fb.png" alt="" style="width:16px;height:16px;object-fit:contain;vertical-align:middle;margin-right:5px;"> Facebook</div></div>
+          <div class="audit-check-item" data-value="instagram"><div class="aci-box"></div><div class="aci-label"><img src="assets/icons/social-ig.png" alt="" style="width:16px;height:16px;object-fit:contain;vertical-align:middle;margin-right:5px;"> Instagram</div></div>
+          <div class="audit-check-item" data-value="tiktok"><div class="aci-box"></div><div class="aci-label"><img src="assets/icons/social-tiktok.png" alt="" style="width:16px;height:16px;object-fit:contain;vertical-align:middle;margin-right:5px;"> TikTok</div></div>
+          <div class="audit-check-item" data-value="linkedin"><div class="aci-box"></div><div class="aci-label"><img src="assets/icons/social-li.png" alt="" style="width:16px;height:16px;object-fit:contain;vertical-align:middle;margin-right:5px;"> LinkedIn</div></div>
+          <div class="audit-check-item" data-value="twitter"><div class="aci-box"></div><div class="aci-label"><span class="aci-code">X</span> X / Twitter</div></div>
+          <div class="audit-check-item" data-value="youtube"><div class="aci-box"></div><div class="aci-label"><span class="aci-code">YT</span> YouTube</div></div>
+          <div class="audit-check-item" data-value="website"><div class="aci-box"></div><div class="aci-label"><span class="aci-code">W</span> Site web</div></div>
+          <div class="audit-check-item" data-value="whatsapp"><div class="aci-box"></div><div class="aci-label"><span class="aci-code">WA</span> WhatsApp Business</div></div>
+          <div class="audit-check-item" data-value="aucun"><div class="aci-box"></div><div class="aci-label"><span class="aci-code" style="background:rgba(200,0,0,.08);color:rgba(200,0,0,.6)">X</span> Aucune présence</div></div>
+        </div>
+        <div class="audit-nav">
+          <button class="btn-back" onclick="prevStep(2)">← Retour</button>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="audit-error-msg" id="err-2"></span>
+            <button class="btn-next" onclick="nextStep(2)">Suivant →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 · Fréquence -->
+      <div class="audit-step" id="step-3" data-step="3">
+        <div class="step-question">À quelle fréquence publiez-vous ?</div>
+        <div class="step-subtitle">Soyez honnête - cela nous permet de vous donner une analyse juste et réaliste.</div>
+        <div class="audit-options" data-type="single" data-key="frequence">
+          <div class="audit-option" data-value="jamais">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">0x</div><div class="ao-label">Jamais ou presque</div><div class="ao-desc">Moins d'une fois par mois</div></div>
+          </div>
+          <div class="audit-option" data-value="rare">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">1-3</div><div class="ao-label">Rarement</div><div class="ao-desc">1 à 3 fois par mois</div></div>
+          </div>
+          <div class="audit-option" data-value="hebdo">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">/sem</div><div class="ao-label">Chaque semaine</div><div class="ao-desc">1 à 3 fois par semaine</div></div>
+          </div>
+          <div class="audit-option" data-value="quotidien">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">7/7</div><div class="ao-label">Tous les jours</div><div class="ao-desc">Contenu quotidien et régulier</div></div>
+          </div>
+        </div>
+        <div class="audit-nav">
+          <button class="btn-back" onclick="prevStep(3)">← Retour</button>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="audit-error-msg" id="err-3"></span>
+            <button class="btn-next" onclick="nextStep(3)">Suivant →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 · Objectif -->
+      <div class="audit-step" id="step-4" data-step="4">
+        <div class="step-question">Quel est votre objectif digital prioritaire ?</div>
+        <div class="step-subtitle">Choisissez ce qui correspond le mieux à vos priorités actuelles.</div>
+        <div class="audit-options" data-type="single" data-key="objectif">
+          <div class="audit-option" data-value="notoriete">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">NOT</div><div class="ao-label">Faire connaître ma marque</div><div class="ao-desc">Notoriété, visibilité, réputation</div></div>
+          </div>
+          <div class="audit-option" data-value="clients">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">CLI</div><div class="ao-label">Attirer de nouveaux clients</div><div class="ao-desc">Acquisition et génération de leads</div></div>
+          </div>
+          <div class="audit-option" data-value="fidelisation">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">FID</div><div class="ao-label">Fidéliser mes clients existants</div><div class="ao-desc">Rétention, communauté, engagement</div></div>
+          </div>
+          <div class="audit-option" data-value="ventes">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">VTE</div><div class="ao-label">Augmenter mes ventes</div><div class="ao-desc">E-commerce, conversion, ROI direct</div></div>
+          </div>
+        </div>
+        <div class="audit-nav">
+          <button class="btn-back" onclick="prevStep(4)">← Retour</button>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="audit-error-msg" id="err-4"></span>
+            <button class="btn-next" onclick="nextStep(4)">Suivant →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5 · Budget -->
+      <div class="audit-step" id="step-5" data-step="5">
+        <div class="step-question">Quel budget mensuel pour le digital ?</div>
+        <div class="step-subtitle">En FCFA. Cela nous aide à vous proposer des actions concrètes et accessibles.</div>
+        <div class="audit-options" data-type="single" data-key="budget">
+          <div class="audit-option" data-value="bootstrap">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">~50</div><div class="ao-label">Moins de 50 000 FCFA</div><div class="ao-desc">Phase démarrage - budget serré</div></div>
+          </div>
+          <div class="audit-option" data-value="petit">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">200</div><div class="ao-label">50 000 – 200 000 FCFA</div><div class="ao-desc">Budget modéré - priorités ciblées</div></div>
+          </div>
+          <div class="audit-option" data-value="moyen">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">500</div><div class="ao-label">200 000 – 500 000 FCFA</div><div class="ao-desc">Budget intermédiaire - stratégie complète</div></div>
+          </div>
+          <div class="audit-option" data-value="grand">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">500+</div><div class="ao-label">Plus de 500 000 FCFA</div><div class="ao-desc">Budget solide - déploiement complet</div></div>
+          </div>
+        </div>
+        <div class="audit-nav">
+          <button class="btn-back" onclick="prevStep(5)">← Retour</button>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="audit-error-msg" id="err-5"></span>
+            <button class="btn-next" onclick="nextStep(5)">Suivant →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6 · Défis -->
+      <div class="audit-step" id="step-6" data-step="6">
+        <div class="step-question">Quels sont vos principaux défis en ce moment ?</div>
+        <div class="step-subtitle">Sélectionnez tous ceux qui s'appliquent à votre situation actuelle.</div>
+        <div class="audit-checks cols-3" data-type="multi" data-key="defis">
+          <div class="audit-check-item" data-value="contenu"><div class="aci-box"></div><div class="aci-label"><span class="aci-code">CON</span> Créer du contenu régulier</div></div>
+          <div class="audit-check-item" data-value="audience"><div class="aci-box"></div><div class="aci-label"><span class="aci-code">AUD</span> Développer mon audience</div></div>
+          <div class="audit-check-item" data-value="engagement"><div class="aci-box"></div><div class="aci-label"><span class="aci-code">ENG</span> Obtenir de l'engagement</div></div>
+          <div class="audit-check-item" data-value="strategie"><div class="aci-box"></div><div class="aci-label"><span class="aci-code">STR</span> Définir ma stratégie</div></div>
+          <div class="audit-check-item" data-value="pub"><div class="aci-box"></div><div class="aci-label"><span class="aci-code">PUB</span> Gérer la publicité payante</div></div>
+          <div class="audit-check-item" data-value="identite"><div class="aci-box"></div><div class="aci-label"><span class="aci-code">VIS</span> Identité visuelle forte</div></div>
+          <div class="audit-check-item" data-value="temps"><div class="aci-box"></div><div class="aci-label"><span class="aci-code">TPS</span> Manque de temps</div></div>
+          <div class="audit-check-item" data-value="conversion"><div class="aci-box"></div><div class="aci-label"><span class="aci-code">CNV</span> Convertir en clients</div></div>
+          <div class="audit-check-item" data-value="concurrence"><div class="aci-box"></div><div class="aci-label"><span class="aci-code">DEF</span> Se démarquer</div></div>
+        </div>
+        <div class="audit-nav">
+          <button class="btn-back" onclick="prevStep(6)">← Retour</button>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="audit-error-msg" id="err-6"></span>
+            <button class="btn-next" onclick="nextStep(6)">Suivant →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q7 · Taille -->
+      <div class="audit-step" id="step-7" data-step="7">
+        <div class="step-question">Comment décririez-vous votre entreprise ?</div>
+        <div class="step-subtitle">Nous adaptons nos recommandations à votre taille et votre réalité terrain.</div>
+        <div class="audit-options" data-type="single" data-key="taille">
+          <div class="audit-option" data-value="solo">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">X1</div><div class="ao-label">Solopreneur / Freelance</div><div class="ao-desc">Je travaille seul(e)</div></div>
+          </div>
+          <div class="audit-option" data-value="micro">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">2-9</div><div class="ao-label">Micro-entreprise</div><div class="ao-desc">2 à 9 personnes</div></div>
+          </div>
+          <div class="audit-option" data-value="pme">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">10+</div><div class="ao-label">PME / Entreprise établie</div><div class="ao-desc">10 personnes et plus</div></div>
+          </div>
+          <div class="audit-option" data-value="association">
+            <div class="ao-check"></div>
+            <div class="ao-content"><div class="ao-icon">GRP</div><div class="ao-label">Association / Collectif</div><div class="ao-desc">Structure collaborative</div></div>
+          </div>
+        </div>
+        <div class="audit-nav">
+          <button class="btn-back" onclick="prevStep(7)">← Retour</button>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="audit-error-msg" id="err-7"></span>
+            <button class="btn-next" onclick="nextStep(7)">Suivant →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q8 · Contact -->
+      <div class="audit-step" id="step-8" data-step="8">
+        <div class="step-question">Presque là - qui êtes-vous ?</div>
+        <div class="step-subtitle">Pour personnaliser votre résultat et votre bonus. Aucune inscription requise.</div>
+        <div class="audit-input-grid">
+          <div class="audit-input-wrap">
+            <input type="text" class="audit-input" id="inp-prenom" placeholder="Votre prénom *" required>
+          </div>
+          <div class="audit-input-wrap">
+            <input type="text" class="audit-input" id="inp-entreprise" placeholder="Nom de votre entreprise *" required>
+          </div>
+        </div>
+        <div class="audit-input-wrap">
+          <input type="email" class="audit-input" id="inp-email" placeholder="Votre adresse email *" required>
+        </div>
+        <div class="audit-input-wrap">
+          <input type="tel" class="audit-input" id="inp-tel" placeholder="WhatsApp / Téléphone (optionnel)">
+        </div>
+        <p class="audit-privacy">Vos données restent confidentielles et ne sont jamais revendues.</p>
+        <div class="audit-nav">
+          <button class="btn-back" onclick="prevStep(8)">← Retour</button>
+          <div style="display:flex;align-items:center;gap:16px">
+            <span class="audit-error-msg" id="err-8"></span>
+            <button class="btn-next" id="btn-submit" onclick="submitAudit()">Voir mes résultats →</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.audit-steps -->
+  </div>
+</div><!-- /.audit-wrap -->
+
+<!-- LOADING SCREEN -->
+<div class="audit-loading" id="audit-loading">
+  <div class="al-icon"><span style="font-family:var(--font-heading);font-weight:900;font-size:36px;color:var(--pink)">K</span></div>
+  <h3 class="al-title">Analyse de votre profil…</h3>
+  <p class="al-msg" id="al-msg">Lecture de vos réponses</p>
+  <div class="al-bars">
+    <div class="al-bar-row">
+      <span class="al-bar-label">Présence digitale</span>
+      <div class="al-bar-track"><div class="al-bar-fill" style="--dur:1.8s;--delay:.1s;--w:82%"></div></div>
+    </div>
+    <div class="al-bar-row">
+      <span class="al-bar-label">Stratégie de contenu</span>
+      <div class="al-bar-track"><div class="al-bar-fill" style="--dur:2s;--delay:.3s;--w:65%"></div></div>
+    </div>
+    <div class="al-bar-row">
+      <span class="al-bar-label">Potentiel de croissance</span>
+      <div class="al-bar-track"><div class="al-bar-fill" style="--dur:2.2s;--delay:.5s;--w:91%"></div></div>
+    </div>
+    <div class="al-bar-row">
+      <span class="al-bar-label">Recommandations</span>
+      <div class="al-bar-track"><div class="al-bar-fill" style="--dur:2.5s;--delay:.7s;--w:100%"></div></div>
+    </div>
+  </div>
+  <div class="al-steps-list" id="al-steps-list">
+    <div class="al-step-item" id="al-s1"><div class="al-step-check">✓</div> Secteur analysé</div>
+    <div class="al-step-item" id="al-s2"><div class="al-step-check">✓</div> Présence cartographiée</div>
+    <div class="al-step-item" id="al-s3"><div class="al-step-check">✓</div> Objectifs identifiés</div>
+    <div class="al-step-item" id="al-s4"><div class="al-step-check">✓</div> Score calculé</div>
+    <div class="al-step-item" id="al-s5"><div class="al-step-check">✓</div> Recommandations générées</div>
+  </div>
+</div>
+
+<!-- WHEEL SCREEN -->
+<div class="audit-wheel-section" id="audit-wheel-section">
+  <div class="aws-inner">
+
+    <!-- Left: score + insight -->
+    <div class="aws-left">
+      <div class="aws-eyebrow">✦ Votre diagnostic</div>
+      <h2 class="aws-title">Votre score<br><span id="aws-name">digital</span></h2>
+      <p class="aws-sub">Notre système a analysé votre profil. Voici votre positionnement digital actuel et votre potentiel de croissance identifié.</p>
+
+      <div class="aws-score-ring">
+        <svg class="aws-ring-svg" viewBox="0 0 72 72">
+          <circle class="aws-ring-bg" cx="36" cy="36" r="32"/>
+          <circle class="aws-ring-fill" id="aws-ring-fill" cx="36" cy="36" r="32"/>
+        </svg>
+        <div class="aws-score-info">
+          <div class="aws-score-num"><span id="aws-score-num">-</span><span>/100</span></div>
+          <div class="aws-score-label" id="aws-score-label">Score digital global</div>
+        </div>
+      </div>
+
+      <div class="aws-insight" id="aws-insight">
+        Chargement de votre analyse…
+      </div>
+    </div>
+
+    <!-- Right: wheel -->
+    <div class="aws-right">
+      <div class="wheel-pointer-arrow"></div>
+      <div class="wheel-canvas-wrap">
+        <canvas id="wheel-canvas" width="320" height="320"></canvas>
+      </div>
+      <div class="wheel-cta-area">
+        <button id="spin-btn" onclick="startSpin()">Tourner la roue</button>
+        <div class="spin-note">Un bonus exclusif vous attend - une seule chance !</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="audit-final" id="audit-final">
+
+  <!-- Prize banner -->
+  <div class="prize-banner">
+    <div class="prize-won-label">Votre bonus débloqué</div>
+    <span class="prize-icon-big" id="prize-icon-big">ST</span>
+    <h2 class="prize-title">Vous avez gagné :<br><span id="prize-title-text">-</span></h2>
+    <p class="prize-desc" id="prize-desc-text">-</p>
+    <div class="prize-validity">
+      Valable 7 jours · <strong>À réclamer maintenant</strong>
+    </div>
+  </div>
+
+  <div class="final-inner">
+
+    <!-- Recommendations -->
+    <div class="final-recs">
+      <div class="final-section-label">Recommandations personnalisées</div>
+      <h3 class="final-recs-title" id="recs-title">Votre plan d'action prioritaire</h3>
+      <p class="final-recs-sub" id="recs-sub">Basé sur vos réponses, voici les 3 actions à fort impact pour votre activité.</p>
+      <div class="recs-grid" id="recs-grid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="final-contact">
+      <div class="final-section-label">Passer à l'action</div>
+      <h3 class="final-contact-title">Réclamez votre bonus.<br><span>Parlons de votre projet.</span></h3>
+      <p class="final-contact-sub">Notre équipe à Abidjan est disponible via tous les canaux. Choisissez celui qui vous convient.</p>
+
+      <div class="contact-split">
+
+        <!-- Left: channels -->
+        <div>
+          <a href="#" id="wa-link" class="wa-btn" target="_blank" rel="noopener" style="margin-bottom:16px;display:flex">
+            <span style="font-family:var(--font-heading);font-weight:900;font-size:13px;background:rgba(255,255,255,.2);padding:4px 8px;border-radius:6px;letter-spacing:.5px">WA</span>
+            <span>
+              WhatsApp - Message direct
+              <span class="wa-btn-sub">Réponse garantie sous 1h en journée</span>
+            </span>
+          </a>
+
+          <div class="contact-methods">
+            <a href="mailto:contact@agence-lek.com" class="contact-method">
+              <div class="cm-icon email">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3,5 12,13 21,5"/></svg>
+              </div>
+              <div class="cm-info">
+                <div class="cm-label">Email</div>
+                <div class="cm-value">contact@agence-lek.com</div>
+              </div>
+              <span class="cm-arrow">→</span>
+            </a>
+            <a href="tel:+22507000000" class="contact-method">
+              <div class="cm-icon phone">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.07 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 9.1a16 16 0 0 0 8 8l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="cm-info">
+                <div class="cm-label">Téléphone</div>
+                <div class="cm-value">+225 07 00 000 000</div>
+              </div>
+              <span class="cm-arrow">→</span>
+            </a>
+            <a href="https://maps.google.com/?q=Abidjan+Plateau+Valon" target="_blank" rel="noopener" class="contact-method">
+              <div class="cm-icon maps">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              </div>
+              <div class="cm-info">
+                <div class="cm-label">Adresse</div>
+                <div class="cm-value">Abidjan - 2 Plateau Valon</div>
+              </div>
+              <span class="cm-arrow">→</span>
+            </a>
+          </div>
+
+          <div class="final-socials">
+            <span class="final-socials-label">Suivez-nous</span>
+            <a href="#" class="social-pill" target="_blank"><img src="assets/icons/social-li.png" alt="" style="width:14px;height:14px;object-fit:contain"> LinkedIn</a>
+            <a href="#" class="social-pill" target="_blank"><img src="assets/icons/social-ig.png" alt="" style="width:14px;height:14px;object-fit:contain"> Instagram</a>
+            <a href="#" class="social-pill" target="_blank"><img src="assets/icons/social-fb.png" alt="" style="width:14px;height:14px;object-fit:contain"> Facebook</a>
+          </div>
+        </div>
+
+        <!-- Right: form -->
+        <div class="contact-form-card">
+          <div class="cfc-title">Envoyer votre dossier</div>
+          <div class="cfc-sub">Vos infos sont pré-remplies depuis l'audit. Ajoutez juste votre message.</div>
+          <form id="final-form" onsubmit="submitFinalForm(event)">
+            <div class="cfc-field">
+              <input type="text" class="cfc-input" id="cfc-prenom" placeholder="Prénom *" required>
+            </div>
+            <div class="cfc-field">
+              <input type="text" class="cfc-input" id="cfc-entreprise" placeholder="Entreprise *" required>
+            </div>
+            <div class="cfc-field">
+              <input type="email" class="cfc-input" id="cfc-email" placeholder="Email *" required>
+            </div>
+            <div class="cfc-field">
+              <input type="tel" class="cfc-input" id="cfc-tel" placeholder="WhatsApp / Téléphone">
+            </div>
+            <div class="cfc-field">
+              <textarea class="cfc-input cfc-textarea" id="cfc-message" placeholder="Décrivez votre projet ou posez votre question…"></textarea>
+            </div>
+            <button type="submit" class="cfc-submit">Envoyer mon dossier →</button>
+          </form>
+          <div class="cfc-success" id="cfc-success">
+            <span style="font-size:32px;font-family:var(--font-heading);font-weight:900;color:var(--pink);display:block;margin-bottom:10px">OK</span>
+            Dossier reçu, <strong id="cfc-prenom-confirm"></strong> !<br>
+            Notre équipe vous contacte sous <strong>24h</strong>.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Confetti canvas -->
+<canvas id="confetti-canvas"></canvas>
+
+<div id="footer-placeholder"></div>
+<script src="js/components.js"></script>
+<script>
+/* ═══════════════════════════════════════════════════
+   QUIZ LOGIC
+═══════════════════════════════════════════════════ */
+const TOTAL_STEPS = 8;
+let currentStep = 1;
+const answers = {};
+
+document.addEventListener('DOMContentLoaded', () => {
+  initOptions();
+  initCheckboxes();
+});
+
+function initOptions() {
+  document.querySelectorAll('[data-type="single"] .audit-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const container = opt.closest('[data-type="single"]');
+      container.querySelectorAll('.audit-option').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      answers[container.dataset.key] = opt.dataset.value;
+      clearError(container.closest('.audit-step').dataset.step);
+    });
+  });
+}
+
+function initCheckboxes() {
+  document.querySelectorAll('[data-type="multi"] .audit-check-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const isNone = item.dataset.value === 'aucun';
+      const container = item.closest('[data-type="multi"]');
+      if (isNone) {
+        container.querySelectorAll('.audit-check-item').forEach(i => i.classList.remove('checked'));
+        item.classList.toggle('checked');
+      } else {
+        container.querySelector('[data-value="aucun"]')?.classList.remove('checked');
+        item.classList.toggle('checked');
+      }
+      answers[container.dataset.key] = Array.from(
+        container.querySelectorAll('.audit-check-item.checked')
+      ).map(i => i.dataset.value);
+      clearError(container.closest('.audit-step').dataset.step);
+    });
+  });
+}
+
+function clearError(step) { const el = document.getElementById(`err-${step}`); if (el) el.textContent = ''; }
+function showError(step, msg) { const el = document.getElementById(`err-${step}`); if (el) el.textContent = msg; }
+
+function validateStep(step) {
+  const checks = {
+    1: () => answers.secteur     ? true : (showError(1,'Veuillez sélectionner votre secteur.'), false),
+    2: () => answers.plateformes?.length > 0 ? true : (showError(2,'Sélectionnez au moins une option.'), false),
+    3: () => answers.frequence   ? true : (showError(3,'Veuillez sélectionner une fréquence.'), false),
+    4: () => answers.objectif    ? true : (showError(4,'Veuillez sélectionner votre objectif.'), false),
+    5: () => answers.budget      ? true : (showError(5,'Veuillez sélectionner votre budget.'), false),
+    6: () => answers.defis?.length > 0 ? true : (showError(6,'Sélectionnez au moins un défi.'), false),
+    7: () => answers.taille      ? true : (showError(7,'Veuillez sélectionner une option.'), false),
+  };
+  return checks[step] ? checks[step]() : true;
+}
+
+function nextStep(from) { if (!validateStep(from)) return; goToStep(from + 1); }
+function prevStep(from) { goToStep(from - 1); }
+
+function goToStep(to) {
+  document.getElementById(`step-${currentStep}`)?.classList.remove('active');
+  currentStep = to;
+  const el = document.getElementById(`step-${currentStep}`);
+  if (el) {
+    el.classList.add('active');
+    updateProgress();
+    window.scrollTo({ top: document.getElementById('audit-progress-wrap').offsetTop - 90, behavior: 'smooth' });
+  }
+}
+
+function updateProgress() {
+  const pct = Math.round((currentStep / TOTAL_STEPS) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('step-label').textContent = `Étape ${currentStep} sur ${TOTAL_STEPS}`;
+  document.getElementById('step-pct').textContent = pct + '%';
+}
+
+function submitAudit() {
+  const prenom = document.getElementById('inp-prenom').value.trim();
+  const entreprise = document.getElementById('inp-entreprise').value.trim();
+  const email = document.getElementById('inp-email').value.trim();
+
+  if (!prenom)        { showError(8,'Veuillez entrer votre prénom.'); return; }
+  if (!entreprise)    { showError(8,'Veuillez entrer le nom de votre entreprise.'); return; }
+  if (!email || !email.includes('@') || !email.includes('.')) { showError(8,'Veuillez entrer un email valide.'); return; }
+
+  answers.prenom = prenom;
+  answers.entreprise = entreprise;
+  answers.email = email;
+  answers.tel = document.getElementById('inp-tel').value.trim();
+
+  // Hide quiz & hero
+  document.getElementById('audit-hero').style.display = 'none';
+  document.getElementById('audit-wrap').style.display = 'none';
+  document.getElementById('audit-steps').style.display = 'none';
+  document.getElementById('audit-progress-wrap').style.display = 'none';
+
+  window.scrollTo(0, 0);
+  showLoadingScreen();
+}
+
+/* ═══════════════════════════════════════════════════
+   SCORE
+═══════════════════════════════════════════════════ */
+function calcScore() {
+  let score = 0;
+  const plats = answers.plateformes || [];
+  if (!plats.includes('aucun')) {
+    const social = plats.filter(p => ['facebook','instagram','tiktok','linkedin','twitter','youtube'].includes(p)).length;
+    score += Math.min(14, social * 4);
+    if (plats.includes('website')) score += 10;
+    if (plats.includes('whatsapp')) score += 4;
+  }
+  const freqMap = { jamais: 0, rare: 8, hebdo: 18, quotidien: 24 };
+  score += freqMap[answers.frequence] || 0;
+  const budgetMap = { bootstrap: 5, petit: 10, moyen: 15, grand: 20 };
+  score += budgetMap[answers.budget] || 0;
+  const defis = answers.defis || [];
+  score += defis.length <= 2 ? 14 : defis.length <= 5 ? 8 : 3;
+  score += (answers.taille === 'pme' && answers.objectif === 'ventes') ? 14 : 10;
+  return Math.min(100, Math.round(score));
+}
+
+function getScoreLabel(score) {
+  if (score >= 75) return { label: 'Excellent', color: '#10b981' };
+  if (score >= 55) return { label: 'Bon potentiel', color: '#f59e0b' };
+  if (score >= 35) return { label: 'En développement', color: '#e91e8c' };
+  return { label: 'Débutant digital', color: '#e91e8c' };
+}
+
+/* ═══════════════════════════════════════════════════
+   LOADING SCREEN
+═══════════════════════════════════════════════════ */
+function showLoadingScreen() {
+  const el = document.getElementById('audit-loading');
+  el.style.display = 'flex';
+
+  const messages = [
+    'Lecture de vos réponses…',
+    `Analyse du secteur ${answers.secteur || 'identifié'}…`,
+    'Cartographie de votre présence…',
+    'Calcul de votre score digital…',
+    'Génération de vos recommandations…',
+    'Préparation de votre bonus…',
+  ];
+
+  const msgEl = document.getElementById('al-msg');
+  let i = 0;
+  const msgInterval = setInterval(() => {
+    i++;
+    if (i < messages.length) {
+      msgEl.style.opacity = '0';
+      setTimeout(() => { msgEl.textContent = messages[i]; msgEl.style.opacity = '1'; }, 160);
+    }
+  }, 480);
+
+  // Reveal loading steps
+  const stepIds = ['al-s1','al-s2','al-s3','al-s4','al-s5'];
+  stepIds.forEach((id, idx) => {
+    setTimeout(() => {
+      document.getElementById(id)?.classList.add('done');
+    }, 400 + idx * 480);
+  });
+
+  setTimeout(() => {
+    clearInterval(msgInterval);
+    el.style.display = 'none';
+    showWheelScreen();
+  }, 3000);
+}
+
+/* ═══════════════════════════════════════════════════
+   WHEEL SCREEN
+═══════════════════════════════════════════════════ */
+const PRIZES = [
+  { id:'strategie', label:['Plan Stratégique','Personnalisé'], icon:'ST', bg:'#e91e8c',
+    title:'Plan Stratégique Personnalisé', desc:'Notre équipe conçoit votre feuille de route digitale sur mesure - objectifs, canaux, calendrier et budget.', cta:'Réclamer mon plan' },
+  { id:'audit30',   label:['Session Audit','30 min Offerte'],  icon:'30', bg:'#2a0d14',
+    title:'Session Audit Offerte - 30 minutes', desc:'Un expert Le K analyse vos plateformes en direct et vous donne ses recommandations immédiates.', cta:'Réserver ma session' },
+  { id:'session45', label:['Consultation','Expert 45min'],     icon:'45', bg:'#080d1a',
+    title:'Consultation Expert - 45 minutes', desc:'Une heure dédiée pour définir votre prochaine grande action digitale avec notre équipe senior.', cta:'Planifier ma consult.' },
+  { id:'pack30',    label:['Pack Démarrage','-30% Exclusif'],  icon:'-30', bg:'#180828',
+    title:'Pack Démarrage avec -30% Exclusif', desc:"Démarrez votre transformation digitale avec une remise de 30% sur notre pack d'entrée - valable 7 jours.", cta:'Obtenir ma remise' },
+  { id:'prioritaire',label:['Traitement','Prioritaire'],       icon:'VIP', bg:'#e91e8c',
+    title:'Traitement Prioritaire Garanti', desc:'Votre dossier est pris en charge en priorité par notre équipe. Réponse et devis personnalisé sous 24h.', cta:'Activer ma priorité' },
+  { id:'recomm',    label:['Recommandation','Expert Offerte'], icon:'REC', bg:'#0a1828',
+    title:'Recommandation Expert Offerte', desc:'Un document de recommandation stratégique personnalisé rédigé par nos experts West Africa, envoyé par email.', cta:'Recevoir ma reco.' },
+  { id:'social',    label:['Audit Social','Media Complet'],    icon:'SM', bg:'#1a0a10',
+    title:'Audit Social Media Complet', desc:'Analyse détaillée de toutes vos plateformes sociales avec plan d\'action pour maximiser votre impact et votre portée.', cta:'Lancer mon audit' },
+  { id:'starter',   label:['Pack Starter','Sur Mesure'],       icon:'STR', bg:'#0a1a12',
+    title:'Pack Starter Sur Mesure', desc:'Un pack d\'accompagnement pensé pour respecter votre budget tout en maximisant votre retour sur investissement.', cta:'Découvrir mon pack' },
+];
+
+let wheelRotation = 0;
+let isSpinning = false;
+let wonPrizeIndex = -1;
+const SECTORS = PRIZES.length;
+const SECTOR_ANGLE = (2 * Math.PI) / SECTORS;
+
+function showWheelScreen() {
+  const score = calcScore();
+  window._auditScore = score;
+
+  const el = document.getElementById('audit-wheel-section');
+  el.style.display = 'flex';
+
+  // Name
+  document.getElementById('aws-name').textContent = answers.prenom || 'digital';
+
+  // Score
+  document.getElementById('aws-score-num').textContent = score;
+  const { label } = getScoreLabel(score);
+  document.getElementById('aws-score-label').textContent = label;
+
+  // Animate ring (circumference = 2*PI*32 approx 201)
+  const circ = 201;
+  setTimeout(() => {
+    document.getElementById('aws-ring-fill').style.strokeDashoffset = circ * (1 - score / 100);
+  }, 200);
+
+  // Insight text
+  let insight;
+  const plats = answers.plateformes || [];
+  if (plats.includes('aucun') || plats.length === 0) {
+    insight = `<strong>Opportunité majeure détectée.</strong> ${answers.entreprise || 'Votre entreprise'} n'a pas encore de présence digitale - le marché West Africa est prêt pour vous.`;
+  } else if (score >= 60) {
+    insight = `<strong>Solide base à optimiser.</strong> ${answers.entreprise || 'Votre activité'} a une présence digitale, mais plusieurs leviers de croissance restent inexploités.`;
+  } else {
+    insight = `<strong>Fort potentiel identifié.</strong> Avec les bons outils et la bonne stratégie, ${answers.entreprise || 'votre activité'} peut tripler sa visibilité en 90 jours.`;
+  }
+  document.getElementById('aws-insight').innerHTML = insight;
+
+  drawWheel();
+  window.scrollTo(0, 0);
+}
+
+function drawWheel() {
+  const canvas = document.getElementById('wheel-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const size = canvas.width;
+  const cx = size / 2, cy = size / 2;
+  const R = size / 2 - 3;
+
+  ctx.clearRect(0, 0, size, size);
+
+  for (let i = 0; i < SECTORS; i++) {
+    const startAngle = wheelRotation - Math.PI / 2 + i * SECTOR_ANGLE;
+    const endAngle   = startAngle + SECTOR_ANGLE;
+
+    // Sector
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, R, startAngle, endAngle);
+    ctx.closePath();
+    ctx.fillStyle = PRIZES[i].bg;
+    ctx.fill();
+
+    // Border
+    ctx.strokeStyle = 'rgba(255,255,255,.14)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Text
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(startAngle + SECTOR_ANGLE / 2);
+
+    // Icon
+    ctx.font = `bold ${size * 0.042}px Mulish, sans-serif`;
+    ctx.fillStyle = 'rgba(255,255,255,.6)';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(PRIZES[i].icon, R - 14, -(size * 0.055));
+
+    // Label lines
+    ctx.font = `bold ${size * 0.04}px Inter, sans-serif`;
+    ctx.fillStyle = 'rgba(255,255,255,.88)';
+    PRIZES[i].label.forEach((line, li) => {
+      ctx.fillText(line, R - 10, li === 0 ? size * 0.01 : size * 0.054);
+    });
+
+    ctx.restore();
+  }
+
+  // Outer ring
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, 2 * Math.PI);
+  ctx.strokeStyle = 'rgba(233,30,140,.45)';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  // Center circle
+  ctx.beginPath();
+  ctx.arc(cx, cy, size * 0.098, 0, 2 * Math.PI);
+  ctx.fillStyle = '#e91e8c';
+  ctx.shadowColor = 'rgba(233,30,140,.7)';
+  ctx.shadowBlur = 16;
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = 'rgba(255,255,255,.35)';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  ctx.fillStyle = '#fff';
+  ctx.font = `bold ${size * 0.038}px Inter, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('LE K', cx, cy);
+}
+
+function startSpin() {
+  if (isSpinning) return;
+  isSpinning = true;
+
+  const btn = document.getElementById('spin-btn');
+  btn.disabled = true;
+  btn.textContent = 'En rotation...';
+
+  // Pick winner
+  wonPrizeIndex = Math.floor(Math.random() * SECTORS);
+
+  // Target: wonPrizeIndex sector centered at top (rotation=0 means sector 0 center is at -PI/2 + SECTOR_ANGLE/2)
+  // Center of sector i when rotation=R: R - PI/2 + i*SECTOR + SECTOR/2
+  // We want this = 0 (mod 2PI) → R = PI/2 - (i+.5)*SECTOR
+  const idealRotation = Math.PI / 2 - (wonPrizeIndex + 0.5) * SECTOR_ANGLE;
+
+  // Spin at least 6 full rotations forward
+  const minSpin = (6 + Math.random()) * 2 * Math.PI;
+  const k = Math.ceil((wheelRotation + minSpin - idealRotation) / (2 * Math.PI));
+  const targetRotation = idealRotation + k * 2 * Math.PI;
+
+  const startRot = wheelRotation;
+  const duration = 4200 + Math.random() * 1200;
+  const startTime = performance.now();
+
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3.5); }
+
+  function animate(ts) {
+    const t = Math.min((ts - startTime) / duration, 1);
+    wheelRotation = startRot + (targetRotation - startRot) * easeOut(t);
+    drawWheel();
+    if (t < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      isSpinning = false;
+      wheelRotation = ((targetRotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+      setTimeout(revealPrize, 600);
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+function saveAuditToStorage(prize) {
+  try {
+    const record = {
+      id: Date.now(),
+      date: new Date().toISOString(),
+      prenom: answers.prenom || '',
+      entreprise: answers.entreprise || '',
+      email: answers.email || '',
+      tel: answers.tel || '',
+      secteur: answers.secteur || '',
+      plateformes: (answers.plateformes || []).join(', '),
+      frequence: answers.frequence || '',
+      objectif: answers.objectif || '',
+      budget: answers.budget || '',
+      defis: (answers.defis || []).join(', '),
+      taille: answers.taille || '',
+      score: window._auditScore || 0,
+      scoreLabel: getScoreLabel(window._auditScore || 0).label,
+      bonus: prize ? prize.title : '',
+      bonusId: prize ? prize.id : '',
+    };
+    const existing = JSON.parse(localStorage.getItem('lek_audits') || '[]');
+    existing.push(record);
+    localStorage.setItem('lek_audits', JSON.stringify(existing));
+  } catch(e) { /* localStorage unavailable — silently skip */ }
+}
+
+function revealPrize() {
+  launchConfetti();
+
+  const prize = PRIZES[wonPrizeIndex];
+
+  // Save to localStorage for admin dashboard
+  saveAuditToStorage(prize);
+
+  // Build WhatsApp message
+  const waMsg = encodeURIComponent(
+    `Bonjour Le K,\n\nJe viens de réaliser l'audit digital et j'ai gagné : "${prize.title}".\n\nMon profil : ${answers.entreprise || 'mon entreprise'} (${answers.secteur || 'secteur non précisé'}) - objectif : ${answers.objectif || 'non précisé'}.\n\nJe souhaite réclamer mon bonus et discuter de mon projet. Merci !`
+  );
+  document.getElementById('wa-link').href = `https://wa.me/+22507000000?text=${waMsg}`;
+
+  // Hide wheel, show final
+  setTimeout(() => {
+    document.getElementById('audit-wheel-section').style.display = 'none';
+    showFinalScreen(prize);
+  }, 1200);
+}
+
+/* ═══════════════════════════════════════════════════
+   FINAL SCREEN
+═══════════════════════════════════════════════════ */
+function showFinalScreen(prize) {
+  const el = document.getElementById('audit-final');
+  el.style.display = 'block';
+  window.scrollTo(0, 0);
+
+  // Prize banner
+  const bigEl = document.getElementById('prize-icon-big');
+  bigEl.textContent = prize.icon;
+  bigEl.style.cssText = 'font-family:var(--font-heading);font-weight:900;font-size:52px;letter-spacing:-2px;color:var(--pink);display:block;margin-bottom:16px;animation:prizeBounce .8s ease;';
+  document.getElementById('prize-title-text').textContent = prize.title;
+  document.getElementById('prize-desc-text').textContent = prize.desc;
+
+  // Recommendations
+  buildRecommendations();
+
+  // Pre-fill form
+  document.getElementById('cfc-prenom').value    = answers.prenom    || '';
+  document.getElementById('cfc-entreprise').value = answers.entreprise || '';
+  document.getElementById('cfc-email').value     = answers.email     || '';
+  document.getElementById('cfc-tel').value       = answers.tel       || '';
+  document.getElementById('cfc-message').value   = `Bonjour,\n\nJ'ai réalisé votre audit digital et j'ai gagné : "${prize.title}".\n\nMon entreprise est dans le secteur ${answers.secteur || ''}. Mon objectif principal est : ${answers.objectif || ''}.\n\nJe souhaite réclamer mon bonus et démarrer. Merci !`;
+}
+
+function buildRecommendations() {
+  const plats   = answers.plateformes || [];
+  const obj     = answers.objectif;
+  const budget  = answers.budget;
+  const defis   = answers.defis || [];
+  const score   = window._auditScore || 50;
+
+  const recs = [];
+
+  // Rec 1: based on current presence
+  if (plats.includes('aucun') || plats.length === 0) {
+    recs.push({
+      num: '01.', title: 'Poser les fondations digitales',
+      body: `Avant toute publicité, ${answers.entreprise || 'votre entreprise'} a besoin d'une présence digitale structurée : page professionnelle, identité visuelle cohérente et compte Google Business. C'est votre vitrine principale.`
+    });
+  } else if (!plats.includes('website')) {
+    recs.push({
+      num: '01.', title: 'Créer votre site web professionnel',
+      body: `Vous êtes actif sur les réseaux - excellent. Mais sans site web, vous perdez des clients qui cherchent sur Google. Un site professionnel augmente votre crédibilité et vos conversions de 60 à 80%.`
+    });
+  } else {
+    recs.push({
+      num: '01.', title: 'Optimiser votre présence existante',
+      body: `Votre présence est établie. L'étape suivante est l'optimisation : audit SEO, amélioration du taux de conversion et alignement de votre ligne éditoriale sur votre audience cible en Côte d'Ivoire.`
+    });
+  }
+
+  // Rec 2: based on objective
+  const objRecs = {
+    notoriete:   { title: 'Activer une stratégie de contenu organique', body: `Pour la notoriété, le contenu régulier et authentique est roi. Une ligne éditoriale cohérente sur 2-3 plateformes, avec du storytelling local, peut multiplier votre audience par 3 en 60 jours.` },
+    clients:     { title: "Déployer une funnel d'acquisition locale", body: `Pour attirer des clients en West Africa, combinez ciblage méta (Facebook/Instagram) très précis et landing page optimisée. Le coût par lead en Côte d'Ivoire reste 5x moins cher qu'en Europe.` },
+    fidelisation:{ title: 'Construire une communauté engagée', body: `La fidélisation passe par une communauté WhatsApp Business active, des contenus exclusifs pour clients existants et un programme de referral. Vos meilleurs clients deviennent vos meilleurs commerciaux.` },
+    ventes:      { title: 'Optimiser votre tunnel de conversion', body: `Pour augmenter vos ventes, chaque étape du parcours client doit être fluide : publicité → landing page → formulaire → relance WhatsApp. Un tunnel bien construit peut doubler votre CA en 90 jours.` },
+  };
+  recs.push({ num: '02.', ...(objRecs[obj] || objRecs.notoriete) });
+
+  // Rec 3: based on defis or budget
+  if (defis.includes('contenu') || defis.includes('temps')) {
+    recs.push({
+      num: '03.', title: 'Mettre en place un système de production de contenu',
+      body: `Le manque de temps est le frein numéro 1 en Afrique de l'Ouest. Nous créons avec vous un calendrier éditorial mensuel, des templates réutilisables et des workflows qui réduisent votre temps de création de 70%.`
+    });
+  } else if (budget === 'bootstrap' || budget === 'petit') {
+    recs.push({
+      num: '03.', title: "Maximiser l'impact avec un petit budget",
+      body: `Budget serré ne signifie pas résultats limités. Avec 50 000 à 200 000 FCFA/mois bien investis sur les bons canaux, vous pouvez générer des résultats mesurables. Nous vous guidons dans chaque allocation.`
+    });
+  } else {
+    recs.push({
+      num: '03.', title: 'Lancer une campagne de notoriété multi-canal',
+      body: `Avec votre budget, une stratégie multi-canal est possible : social ads ciblées, contenu vidéo court, email marketing et SEO local. Le tout trackable et optimisé semaine après semaine.`
+    });
+  }
+
+  const prenom = answers.prenom || 'vous';
+  document.getElementById('recs-title').textContent = `Votre plan d'action, ${prenom}`;
+  document.getElementById('recs-sub').textContent = `Score : ${window._auditScore}/100 · Basé sur votre profil ${answers.secteur || ''} - ${getScoreLabel(window._auditScore).label}`;
+
+  const grid = document.getElementById('recs-grid');
+  grid.innerHTML = recs.map(r => `
+    <div class="rec-card">
+      <div class="rec-card-num">${r.num}</div>
+      <div class="rec-card-title">${r.title}</div>
+      <div class="rec-card-body">${r.body}</div>
+    </div>
+  `).join('');
+}
+
+/* Contact form submit */
+function submitFinalForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.cfc-submit');
+  btn.textContent = 'Envoi...';
+  btn.disabled = true;
+  const prenom = document.getElementById('cfc-prenom').value.trim();
+  setTimeout(() => {
+    document.getElementById('final-form').style.display = 'none';
+    const success = document.getElementById('cfc-success');
+    document.getElementById('cfc-prenom-confirm').textContent = prenom;
+    success.style.display = 'block';
+  }, 1400);
+}
+
+/* ═══════════════════════════════════════════════════
+   CONFETTI
+═══════════════════════════════════════════════════ */
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+  canvas.style.display = 'block';
+  const ctx = canvas.getContext('2d');
+
+  const colors = ['#e91e8c','#ffffff','#ffd700','#ff6b9d','#c2156f','#fff0f8'];
+  const particles = Array.from({ length: 140 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -10 - Math.random() * 60,
+    w: Math.random() * 11 + 5,
+    h: Math.random() * 5 + 3,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    vx: (Math.random() - 0.5) * 5,
+    vy: Math.random() * 4 + 2.5,
+    rot: Math.random() * 360,
+    rs: (Math.random() - 0.5) * 8,
+    alpha: 1,
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    particles.forEach(p => {
+      if (p.y < canvas.height + 20) {
+        alive = true;
+        p.x  += p.vx;
+        p.y  += p.vy;
+        p.rot += p.rs;
+        p.vy += 0.06; // gravity
+        if (p.y > canvas.height * 0.7) p.alpha = Math.max(0, p.alpha - 0.018);
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+    });
+    if (alive) requestAnimationFrame(draw);
+    else canvas.style.display = 'none';
+  }
+  draw();
+}
+</script>
+</body>
+</html>

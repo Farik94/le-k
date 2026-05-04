@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontact — Le K</title>
+  <meta name="description" content="Contactez Le K pour démarrer votre projet digital. Konsultation gratuite de 30 minutes disponible.">
+  <link rel="stylesheet" href="css/main.css">
+  <script>(function(){var t=localStorage.getItem("lek_theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <style>
+    .kontact-hero { background:var(--navy); padding:96px 0 100px; }
+    .kontact-hero h1 { font-size:clamp(48px,5vw,72px); letter-spacing:-2px; margin-bottom:20px; }
+    .kontact-hero p { font-size:18px; color:rgba(255,255,255,.65); line-height:1.7; max-width:560px; }
+
+    .kontact-grid { display:grid; grid-template-columns:1fr 1.6fr; gap:64px; align-items:start; }
+
+    /* Info panel */
+    .info-panel { position:sticky; top:92px; }
+    .info-card { background:var(--navy-light); border-radius:28px; border:1px solid rgba(255,255,255,.08); padding:36px; margin-bottom:20px; }
+    .info-card h3 { font-family:var(--font-heading); font-weight:700; font-size:18px; margin-bottom:20px; }
+    .contact-item { display:flex; gap:14px; align-items:flex-start; margin-bottom:20px; }
+    .contact-item:last-child { margin-bottom:0; }
+    .ci-icon { width:42px; height:42px; border-radius:12px; background:rgba(233,30,140,.12); display:grid; place-items:center; font-size:18px; flex-shrink:0; }
+    .ci-label { font-size:12px; color:rgba(255,255,255,.45); margin-bottom:2px; }
+    .ci-val { font-size:15px; font-weight:500; }
+
+    .konsultation-card { background:var(--purple-deep); border-radius:28px; padding:32px; border:1px solid rgba(233,30,140,.25); }
+    .kons-badge { background:var(--pink); color:#fff; border-radius:100px; padding:5px 14px; font-size:11px; font-weight:700; display:inline-block; margin-bottom:16px; }
+    .kons-title { font-family:var(--font-heading); font-weight:700; font-size:20px; margin-bottom:10px; }
+    .kons-desc { font-size:14px; color:rgba(255,255,255,.65); line-height:1.65; margin-bottom:24px; }
+    .kons-features { display:flex; flex-direction:column; gap:8px; margin-bottom:24px; }
+    .kons-feature { font-size:13px; color:rgba(255,255,255,.7); display:flex; gap:8px; align-items:center; }
+    .kons-feature::before { content:'✓'; color:var(--pink); font-weight:700; }
+
+    /* Form */
+    .form-card { background:var(--navy-light); border-radius:32px; border:1px solid rgba(255,255,255,.08); padding:48px; }
+    .form-title { font-family:var(--font-heading); font-weight:700; font-size:22px; margin-bottom:8px; }
+    .form-subtitle { font-size:14px; color:rgba(255,255,255,.5); margin-bottom:36px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .form-grid { display:flex; flex-direction:column; gap:20px; }
+    .form-separator { display:flex; align-items:center; gap:16px; margin:8px 0; }
+    .form-separator::before, .form-separator::after { content:''; flex:1; height:1px; background:rgba(255,255,255,.08); }
+    .form-separator span { font-size:12px; color:rgba(255,255,255,.3); }
+
+    /* Budget toggle */
+    .budget-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .budget-opt { background:rgba(255,255,255,.04); border:1.5px solid rgba(255,255,255,.1); border-radius:12px; padding:12px; text-align:center; cursor:pointer; transition:all .22s; }
+    .budget-opt:hover { border-color:rgba(233,30,140,.4); }
+    .budget-opt.selected { background:rgba(233,30,140,.12); border-color:var(--pink); color:var(--pink); }
+    .budget-opt input { display:none; }
+    .budget-label { font-size:13px; font-weight:500; }
+
+    /* Service checkboxes */
+    .services-check { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .svc-opt { display:flex; gap:10px; align-items:center; background:rgba(255,255,255,.03); border:1.5px solid rgba(255,255,255,.08); border-radius:12px; padding:12px 14px; cursor:pointer; transition:all .22s; }
+    .svc-opt:hover { border-color:rgba(233,30,140,.3); }
+    .svc-opt input { display:none; }
+    .svc-opt.checked { background:rgba(233,30,140,.08); border-color:rgba(233,30,140,.4); }
+    .svc-check { width:18px; height:18px; border-radius:4px; border:1.5px solid rgba(255,255,255,.2); display:grid; place-items:center; flex-shrink:0; transition:all .22s; }
+    .svc-opt.checked .svc-check { background:var(--pink); border-color:var(--pink); }
+    .svc-opt.checked .svc-check::after { content:'✓'; font-size:11px; color:#fff; }
+    .svc-name { font-size:13px; }
+
+    /* Map section */
+    .map-section { background:var(--navy); padding:80px 0; }
+    
+    /* Contact Image Section 3D */
+    .contact-visual-section {
+      background: linear-gradient(135deg, #1c1c25 0%, #2d001f 50%, #1a0010 100%);
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .contact-visual-section::before {
+      content: '';
+      position: absolute;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(233,30,140,.12) 0%, transparent 60%);
+      top: -300px;
+      right: -200px;
+      pointer-events: none;
+    }
+    
+    .contact-visual-section::after {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(45,0,31,.4) 0%, transparent 70%);
+      bottom: -200px;
+      left: -100px;
+      pointer-events: none;
+    }
+    
+    .contact-visual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .contact-visual-left {
+      color: #fff;
+    }
+    
+    .contact-visual-left h2 {
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      margin-bottom: 24px;
+      line-height: 1.1;
+    }
+    
+    .contact-visual-left p {
+      font-size: 17px;
+      color: rgba(255,255,255,.65);
+      line-height: 1.8;
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+    
+    .contact-visual-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    
+    .contact-visual-list li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 15px;
+      color: rgba(255,255,255,.8);
+    }
+    
+    .contact-visual-list .cv-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(233,30,140,.15);
+      border: 1px solid rgba(233,30,140,.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    
+    .contact-visual-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .contact-visual-img-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+    }
+    
+    .contact-visual-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      background: linear-gradient(135deg, rgba(233,30,140,.3) 0%, rgba(45,0,31,.5) 100%);
+      border-radius: 24px;
+      transform: perspective(1000px) rotateY(-8deg) rotateX(2deg);
+      filter: blur(30px);
+      opacity: .6;
+      z-index: -1;
+    }
+    
+    .contact-visual-img-wrap img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      display: block;
+      box-shadow: 0 30px 60px rgba(0,0,0,.4);
+    }
+    
+    .office-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px; }
+    .office-card { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); border-radius:24px; padding:28px; }
+    .oc-flag { font-size:32px; margin-bottom:14px; }
+    .oc-city { font-family:var(--font-heading); font-weight:700; font-size:18px; margin-bottom:4px; }
+    .oc-country { font-size:13px; color:rgba(255,255,255,.5); margin-bottom:16px; }
+    .oc-addr { font-size:13px; color:rgba(255,255,255,.6); line-height:1.6; }
+    .oc-badge { display:inline-block; background:rgba(233,30,140,.12); color:var(--pink); border-radius:100px; padding:3px 10px; font-size:10px; font-weight:700; margin-top:10px; }
+
+    @media(max-width:900px) {
+      .kontact-grid { grid-template-columns:1fr; }
+      .info-panel { position:static; }
+      .form-row { grid-template-columns:1fr; }
+      .budget-grid { grid-template-columns:1fr 1fr; }
+      .office-grid { grid-template-columns:1fr; }
+      .contact-visual-grid { grid-template-columns: 1fr; }
+      .contact-visual-img-wrap { height: 300px; }
+    }
+    @media(max-width:600px) {
+      .form-card { padding:28px 20px; }
+      .services-check { grid-template-columns:1fr; }
+      .contact-visual-section { padding: 60px 0; }
+      .contact-visual-grid { gap: 40px; }
+      .contact-visual-img-wrap { height: 250px; }
+    }
+    @media(max-width:480px) {
+      .budget-grid { grid-template-columns:1fr; }
+      .contact-visual-left h2 { font-size: 28px; }
+      .contact-visual-img-wrap {
+        transform: perspective(800px) rotateY(0deg) rotateX(0deg);
+      }
+    }
+  </style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- HERO -->
+<section class="kontact-hero">
+  <div class="container">
+    <p class="label fade-up">On vous attend</p>
+    <h1 class="fade-up d1">Parlons de votre <span class="pink">Projet</span></h1>
+    <p class="fade-up d2">Chaque grande réalisation commence par une conversation. Partagez vos ambitions, nous vous dirons comment les concrétiser.</p>
+  </div>
+</section>
+
+<!-- FORM + INFO -->
+<section class="section" style="background:var(--navy);padding-top:0">
+  <div class="container">
+    <div class="kontact-grid">
+      <!-- INFO PANEL -->
+      <div class="info-panel">
+        <div class="info-card reveal">
+          <h3>Nos coordonnées</h3>
+          <div class="contact-item">
+            <div class="ci-icon">◆</div>
+            <div><div class="ci-label">Siège</div><div class="ci-val">Les Deux-Plateaux<br>Abidjan, Côte d'Ivoire</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">✉</div>
+            <div><div class="ci-label">Email</div><div class="ci-val">hello@lek.agency</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">✆</div>
+            <div><div class="ci-label">WhatsApp / Appel</div><div class="ci-val">+225 07 XX XX XX XX</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">H.</div>
+            <div><div class="ci-label">Disponibilité</div><div class="ci-val">Lun–Sam · 8h–19h GMT</div></div>
+          </div>
+        </div>
+
+        <div class="konsultation-card reveal">
+          <div class="kons-badge">Gratuit</div>
+          <div class="kons-title">Konsultation 30 min</div>
+          <p class="kons-desc">Un échange honnête sur votre situation, vos objectifs et ce que nous pouvons faire ensemble. Zéro engagement, zéro discours de vente.</p>
+          <div class="kons-features">
+            <div class="kons-feature">Audit rapide de votre présence digitale</div>
+            <div class="kons-feature">Recommandations personnalisées</div>
+            <div class="kons-feature">Estimation de budget indicative</div>
+          </div>
+          <a href="#contact-form" class="btn btn-primary" style="width:100%;justify-content:center">Réserver maintenant →</a>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="form-card reveal" id="contact-form-wrapper">
+        <div class="form-title">Envoyez-nous un message</div>
+        <div class="form-subtitle">Réponse garantie sous 24h ouvrables</div>
+
+        <div class="form-success">Votre message a bien été envoyé ! Nous vous répondons dans les 24h.</div>
+
+        <form id="contact-form" class="form-grid" name="contact-lek" data-netlify="true" novalidate>
+          <input type="hidden" name="form-name" value="contact-lek">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Prénom *</label>
+              <input type="text" name="prenom" class="form-input" placeholder="Votre prénom" required>
+              <span class="form-error">Ce champ est requis</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nom *</label>
+              <input type="text" name="nom" class="form-input" placeholder="Votre nom" required>
+              <span class="form-error">Ce champ est requis</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email *</label>
+            <input type="email" name="email" class="form-input" placeholder="votre@email.com" required>
+            <span class="form-error">Email valide requis</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Téléphone / WhatsApp</label>
+              <input type="tel" name="telephone" class="form-input" placeholder="+225 07 ...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Entreprise</label>
+              <input type="text" name="entreprise" class="form-input" placeholder="Votre entreprise">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Pays *</label>
+            <select name="pays" class="form-select form-input" required>
+              <option value="">Sélectionner votre pays</option>
+              <option>Côte d'Ivoire</option>
+              <option>Sénégal</option>
+              <option>Mali</option>
+              <option>Burkina Faso</option>
+              <option>Guinée</option>
+              <option>Cameroun</option>
+              <option>France</option>
+              <option>Autre</option>
+            </select>
+            <span class="form-error">Veuillez sélectionner votre pays</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Services souhaités</label>
+            <div class="services-check">
+              <label class="svc-opt" onclick="toggleSvc(this)">
+                <input type="checkbox" name="services" value="kreative">
+                <div class="svc-check"></div>
+                <span class="svc-name">Kreation visuelle</span>
+              </label>
+              <label class="svc-opt" onclick="toggleSvc(this)">
+                <input type="checkbox" name="services" value="social">
+                <div class="svc-check"></div>
+                <span class="svc-name">Social Media</span>
+              </label>
+              <label class="svc-opt" onclick="toggleSvc(this)">
+                <input type="checkbox" name="services" value="digital">
+                <div class="svc-check"></div>
+                <span class="svc-name">Stratégie Digitale</span>
+              </label>
+              <label class="svc-opt" onclick="toggleSvc(this)">
+                <input type="checkbox" name="services" value="tech">
+                <div class="svc-check"></div>
+                <span class="svc-name">Tech / Dev</span>
+              </label>
+              <label class="svc-opt" onclick="toggleSvc(this)">
+                <input type="checkbox" name="services" value="branding">
+                <div class="svc-check"></div>
+                <span class="svc-name">Branding</span>
+              </label>
+              <label class="svc-opt" onclick="toggleSvc(this)">
+                <input type="checkbox" name="services" value="formation">
+                <div class="svc-check"></div>
+                <span class="svc-name">Formation</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Budget indicatif</label>
+            <div class="budget-grid">
+              <div class="budget-opt" onclick="selectBudget(this,'< 500 000 F')">
+                <div class="budget-label">< 500k F</div>
+              </div>
+              <div class="budget-opt" onclick="selectBudget(this,'500k–2M F')">
+                <div class="budget-label">500k–2M F</div>
+              </div>
+              <div class="budget-opt" onclick="selectBudget(this,'2M–5M F')">
+                <div class="budget-label">2M–5M F</div>
+              </div>
+              <div class="budget-opt" onclick="selectBudget(this,'5M–10M F')">
+                <div class="budget-label">5M–10M F</div>
+              </div>
+              <div class="budget-opt" onclick="selectBudget(this,'> 10M F')">
+                <div class="budget-label">> 10M F</div>
+              </div>
+              <div class="budget-opt" onclick="selectBudget(this,'À définir')">
+                <div class="budget-label">À définir</div>
+              </div>
+            </div>
+            <input type="hidden" id="budget-input" name="budget">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Votre message *</label>
+            <textarea name="message" class="form-textarea form-input" placeholder="Décrivez votre projet, vos objectifs et toute information utile..." rows="5" required></textarea>
+            <span class="form-error">Veuillez décrire votre projet</span>
+          </div>
+
+          <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+            <button type="submit" class="btn btn-primary btn-submit" style="flex:1;justify-content:center">Envoyer mon message →</button>
+          </div>
+          <p style="font-size:12px;color:rgba(255,255,255,.35);text-align:center">
+            En soumettant ce formulaire, vous acceptez notre <a href="#" style="color:var(--pink)">politique de konfidentialité</a>.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT VISUAL SECTION 3D -->
+<section class="contact-visual-section">
+  <div class="container">
+    <div class="contact-visual-grid">
+      <div class="contact-visual-left reveal">
+        <h2>Une équipe présente<br>et <span class="pink">Engagée</span></h2>
+        <p>Nous ne sommes pas juste une agence. Nous sommes des partenaires qui comprennent votre contexte, vos défis et vos ambitions. Notre équipe basée à Abidjan vous accompagne du diagnostic à la performance.</p>
+        <ul class="contact-visual-list">
+          <li>
+            <div class="cv-icon">▸</div>
+            <span>Expertise locale, perspective mondiale</span>
+          </li>
+          <li>
+            <div class="cv-icon">▸</div>
+            <span>Suivi personnalisé et transparent</span>
+          </li>
+          <li>
+            <div class="cv-icon">▸</div>
+            <span>Résultats mesurables et durables</span>
+          </li>
+        </ul>
+      </div>
+      <div class="contact-visual-right reveal">
+        <div class="contact-visual-img-wrap">
+          <img src="assets/images/heroes/expertise-team.png" alt="Notre équipe Le K" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFICES -->
+<section class="map-section" id="support">
+  <div class="container">
+    <div class="text-center reveal">
+      <p class="label" style="justify-content:center">Où nous trouver</p>
+      <h2 class="display-md">Nos <span class="pink">Bureaux</span></h2>
+    </div>
+    <div class="office-grid">
+      <div class="office-card reveal">
+        <div class="oc-flag">CI</div>
+        <div class="oc-city">Abidjan</div>
+        <div class="oc-country">Côte d'Ivoire — Siège</div>
+        <div class="oc-addr">Les Deux-Plateaux<br>Cocody, Abidjan<br>hello@lek.agency</div>
+        <div class="oc-badge">Siège Social</div>
+      </div>
+      <div class="office-card reveal">
+        <div class="oc-flag">SN</div>
+        <div class="oc-city">Dakar</div>
+        <div class="oc-country">Sénégal</div>
+        <div class="oc-addr">Almadies, Dakar<br>Partenariat local<br>dakar@lek.agency</div>
+        <div class="oc-badge">Bureau partenaire</div>
+      </div>
+      <div class="office-card reveal">
+        <div class="oc-flag">UEMOA</div>
+        <div class="oc-city">Zone UEMOA</div>
+        <div class="oc-country">Mali · Burkina · Guinée</div>
+        <div class="oc-addr">Interventions terrain<br>sur demande<br>afrique@lek.agency</div>
+        <div class="oc-badge">Présence mobile</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="js/components.js"></script>
+<script>
+function toggleSvc(el) {
+  el.classList.toggle('checked');
+  el.querySelector('input').checked = !el.querySelector('input').checked;
+}
+function selectBudget(el, val) {
+  document.querySelectorAll('.budget-opt').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('budget-input').value = val;
+}
+
+/* ── Netlify Forms — soumission AJAX ── */
+document.getElementById('contact-form').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var form = this;
+  var btn  = form.querySelector('.btn-submit');
+  var successEl = document.querySelector('.form-success');
+
+  /* Validation */
+  var valid = true;
+  form.querySelectorAll('[required]').forEach(function (field) {
+    var group   = field.closest('.form-group');
+    var errEl   = group ? group.querySelector('.form-error') : null;
+    var isEmpty = field.tagName === 'SELECT'
+      ? field.value === ''
+      : field.value.trim() === '';
+    var badEmail = field.type === 'email' && field.value.trim() !== '' && !field.value.includes('@');
+    if (isEmpty || badEmail) {
+      valid = false;
+      field.classList.add('input-error');
+      if (errEl) errEl.style.display = 'block';
+    } else {
+      field.classList.remove('input-error');
+      if (errEl) errEl.style.display = 'none';
+    }
+  });
+  if (!valid) return;
+
+  btn.disabled = true;
+  btn.textContent = 'Envoi en cours…';
+
+  try {
+    var res = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    });
+    if (res.ok) {
+      form.style.display = 'none';
+      if (successEl) { successEl.style.display = 'block'; }
+    } else {
+      throw new Error('server');
+    }
+  } catch (_) {
+    btn.disabled = false;
+    btn.textContent = 'Envoyer mon message →';
+    alert('Une erreur est survenue. Contactez-nous directement à contact@agence-lek.com');
+  }
+});
+</script>
+</body>
+</html>
